@@ -1,0 +1,69 @@
+{
+ "date": "2026-11-27",
+ "collector_version": 1,
+ "runs": 1000,
+ "conclusions": {
+  "success": 731,
+  "skipped": 119,
+  "failure": 76,
+  "cancelled": 74
+ },
+ "reruns": 0,
+ "events": {
+  "pull_request": 394,
+  "push": 166,
+  "workflow_run": 84,
+  "issue_comment": 117,
+  "pull_request_target": 239
+ },
+ "workflows": {
+  "Build and Test": {
+   "runs": 162,
+   "failure": 76,
+   "success": 84,
+   "duration_s": 591886
+  },
+  "Flag PRs with merge conflicts": {
+   "runs": 164,
+   "failure": 0,
+   "success": 96,
+   "duration_s": 119678
+  },
+  "Integration tests": {
+   "runs": 77,
+   "failure": 0,
+   "success": 75,
+   "duration_s": 107212
+  },
+  "Label PRs with EF migrations": {
+   "runs": 81,
+   "failure": 0,
+   "success": 81,
+   "duration_s": 82829
+  },
+  "PR Surface Report": {
+   "runs": 78,
+   "failure": 0,
+   "success": 76,
+   "duration_s": 78906
+  },
+  "PR Surface Report Comment": {
+   "runs": 84,
+   "failure": 0,
+   "success": 82,
+   "duration_s": 82854
+  },
+  "Preview Database": {
+   "runs": 160,
+   "failure": 0,
+   "success": 160,
+   "duration_s": 4589
+  },
+  "claude-review": {
+   "runs": 194,
+   "failure": 0,
+   "success": 77,
+   "duration_s": 216379
+  }
+ }
+}

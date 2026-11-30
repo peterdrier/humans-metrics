@@ -1,0 +1,42 @@
+{
+ "date": "2026-11-24",
+ "collector_version": 1,
+ "opened": 17,
+ "lanes": {
+  "automation": {
+   "merged": 1,
+   "lines": 3807,
+   "files": 231,
+   "human_comments": 4,
+   "bot_comments": 9,
+   "ttm_hours": [
+    51.3
+   ]
+  },
+  "peter": {
+   "merged": 7,
+   "lines": 13308,
+   "files": 1104,
+   "bot_comments": 40,
+   "human_comments": 18,
+   "closed": 1,
+   "reviews": 9,
+   "changes_requested": 0,
+   "ttm_hours": [
+    31.3,
+    12.1,
+    11.2,
+    1.8,
+    1.6,
+    0.5,
+    0.4
+   ]
+  }
+ },
+ "gate": {},
+ "bots": {
+  "coolify-nuc-humans[bot]": 2,
+  "github-actions[bot]": 31,
+  "chatgpt-codex-connector[bot]": 16
+ }
+}

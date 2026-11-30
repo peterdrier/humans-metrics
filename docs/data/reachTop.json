@@ -219,5 +219,11 @@
   ["2026-11-19", 121, "src/Sections/Humans.Workgroups/Services/CachingWorkgroupService.cs", 11],
   ["2026-11-20", 109, "src/Sections/Humans.Workgroups/Services/CachingWorkgroupService.cs", 11],
   ["2026-11-21", 96, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 24],
-  ["2026-11-22", 96, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 24]
+  ["2026-11-22", 96, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 24],
+  ["2026-11-23", 93, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 27],
+  ["2026-11-24", 93, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 27],
+  ["2026-11-26", 97, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 28],
+  ["2026-11-27", 97, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 28],
+  ["2026-11-28", 98, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 28],
+  ["2026-11-29", 98, "src/Sections/Humans.Expenses/Services/ExpenseReviewService.cs", 28]
 ]

@@ -1,0 +1,113 @@
+{
+ "date": "2026-11-23",
+ "collector_version": 1,
+ "runs": 356,
+ "conclusions": {
+  "success": 266,
+  "skipped": 69,
+  "failure": 13,
+  "cancelled": 8
+ },
+ "reruns": 0,
+ "events": {
+  "workflow_run": 34,
+  "pull_request": 134,
+  "pull_request_target": 87,
+  "push": 32,
+  "issue_comment": 61,
+  "dynamic": 6,
+  "schedule": 2
+ },
+ "workflows": {
+  "Build and Test": {
+   "runs": 51,
+   "failure": 8,
+   "success": 41,
+   "duration_s": 27601
+  },
+  "E2E Tests (QA)": {
+   "runs": 1,
+   "failure": 1,
+   "success": 0,
+   "duration_s": 108
+  },
+  "Flag PRs with merge conflicts": {
+   "runs": 53,
+   "failure": 0,
+   "success": 50,
+   "duration_s": 2025
+  },
+  "Integration tests": {
+   "runs": 36,
+   "failure": 4,
+   "success": 30,
+   "duration_s": 13129
+  },
+  "Label PRs with EF migrations": {
+   "runs": 37,
+   "failure": 0,
+   "success": 37,
+   "duration_s": 599
+  },
+  "PR Surface Report": {
+   "runs": 35,
+   "failure": 0,
+   "success": 33,
+   "duration_s": 9508
+  },
+  "PR Surface Report Comment": {
+   "runs": 34,
+   "failure": 0,
+   "success": 32,
+   "duration_s": 690
+  },
+  "Preview Database": {
+   "runs": 29,
+   "failure": 0,
+   "success": 27,
+   "duration_s": 1439
+  },
+  "claude-review": {
+   "runs": 74,
+   "failure": 0,
+   "success": 10,
+   "duration_s": 1224
+  },
+  "github_actions in /. - Update #1724912415": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "duration_s": 49
+  },
+  "github_actions in /. - Update #1725253333": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "duration_s": 49
+  },
+  "npm_and_yarn in /tests/e2e - Update #1724912402": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "duration_s": 53
+  },
+  "npm_and_yarn in /tests/e2e - Update #1725253351": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "duration_s": 51
+  },
+  "nuget in /. - Update #1724912417": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "duration_s": 1188
+  },
+  "nuget in /. - Update #1725253314": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "duration_s": 1014
+  }
+ }
+}
