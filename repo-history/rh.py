@@ -78,7 +78,7 @@ def cmd_run(a):
                     note.append(f"files {sum(v.get('files', 0) for v in r['totals'].values())} tokens_missing={r['tokens_missing']}")
             if 'churn' in steps:
                 p = os.path.join(a.out, 'churn', f'{d}.json'); r = read(p)
-                if not r or r.get('commit') != c[:12] or r.get('prev') != (prev[1][:12] if prev[1] else None) or a.redo:
+                if not r or r.get('commit') != c[:12] or r.get('version') != VERSION or r.get('prev') != (prev[1][:12] if prev[1] else None) or a.redo:
                     r = churn.collect(a.repo, d, c, prev[0], prev[1], cfg); write(p, r)
                     note.append(f"churn {r['commits']} commits")
             prev = (d, c)
