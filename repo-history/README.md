@@ -27,6 +27,7 @@ winget install --id AlDanial.Cloc -e               # or: scoop install cloc / ch
 winget install --id Microsoft.DotNet.SDK.10 -e     # reforge runs on .NET 10 and loads net8/net10 trees with it
 dotnet tool install --global Reforge --version 0.34.0
 dotnet tool install --global dotnet-coverage        # only for roslyn.tests = true
+winget install --id Microsoft.NuGet -e              # optional: restores packages.config (pre-SDK) trees
 ```
 
 Open a new terminal afterwards so PATH picks them up, then check: `git --version`, `py -3 --version`,
@@ -112,9 +113,12 @@ are cheap. Keep it local: do not commit it to a shared or public repo.
 
 ## How it compares with the Humans series
 
-Run on Humans with `examples/humans.toml`, the Roslyn snapshot rows match `data/reforge/` for the same
-commit, and the file-based figures follow `data/stats/` closely but not exactly: repo-history counts every
-text file by kind, while `collect.py` counts the file types of each assembly. See the PR for the numbers.
+Run on Humans with `examples/humans.toml`: where a snapshot and a `data/stats` day share a commit, C#
+production code lines agree to within a few dozen lines and the comment share to three decimals; the
+Roslyn snapshot row equals the `data/reforge` row for the same commit. Each Roslyn snapshot runs
+`dotnet restore` first: scored without it, reach and fan-out came out about 15% lower, because package
+references did not resolve. repo-history totals count every text file by kind, while `collect.py` counts
+the file types of each assembly, so only the C# figures line up one to one.
 
 ## Known limits
 

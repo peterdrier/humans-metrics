@@ -66,13 +66,15 @@ def build(out, name):
     if newest_ok:
         span, stop = [], None
         for d in reversed(dates):
+            if d > newest_ok[0]: continue
             st = R.get(d, {}).get('status')
             if st in ('ok', 'partial'): span.append(d)
-            elif d < newest_ok[0]:
-                stop = d; break
+            else:
+                stop = d if st else None; break   # untried: older snapshots simply have not been run yet
         avail = {'from': span[-1], 'to': span[0], 'snapshots': len(span), 'stoppedAt': stop,
-                 'stopReason': (R.get(stop, {}).get('error') or R.get(stop, {}).get('status') or 'not tried')[:400] if stop else None,
-                 'stopDotnet': F[stop]['dotnet'] if stop else None}
+                 'stopReason': (R[stop].get('error') or R[stop]['status'])[:400] if stop else None,
+                 'stopDotnet': F[stop]['dotnet'] if stop else None,
+                 'untriedBefore': not stop and any(d < span[-1] for d in dates)}
     latest_r = next((R[d] for d in reversed(dates) if R.get(d, {}).get('status') in ('ok', 'partial')), None)
     meta = {'name': name, 'from': dates[0], 'to': last, 'snapshots': len(dates), 'commit': F[last]['commit'],
             'tokensModel': F[last].get('tokens_model'), 'tokensMissing': F[last].get('tokens_missing'),

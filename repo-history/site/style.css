@@ -45,7 +45,9 @@ th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--bor
 th:first-child, td:first-child { text-align: left; }
 th { color: var(--text-secondary); font-weight: 600; cursor: pointer; }
 .tables3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
-.tables3 td:first-child { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.tables3 table { table-layout: fixed; }
+.tables3 th:first-child, .tables3 td:first-child { width: 55%; overflow: hidden; text-overflow: ellipsis; }
+.tables3 td { overflow: hidden; text-overflow: ellipsis; }
 footer { color: var(--text-secondary); font-size: 12px; padding-bottom: 30px; }
 a { color: var(--s1); }
 @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } .chart { height: 260px; } }

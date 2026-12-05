@@ -66,7 +66,8 @@ const R = meta.roslyn;
 $('roslynNote').innerHTML = !meta.roslynTried ? 'Roslyn metrics were not collected for this repo.'
   : !R ? 'Roslyn could not load any snapshot that was tried.'
   : `Roslyn metrics run from <b>${R.from}</b> to ${R.to} (${R.snapshots} snapshots).` + (R.stoppedAt
-    ? ` The ${R.stoppedAt} snapshot failed: ${esc(R.stopReason).slice(0, 220)}. At that point the repo had ${R.stopDotnet.projects} projects, ${R.stopDotnet.legacy} of them pre-SDK style.` : '');
+    ? ` The ${R.stoppedAt} snapshot failed: ${esc(R.stopReason).slice(0, 220)}. At that point the repo had ${R.stopDotnet.projects} projects, ${R.stopDotnet.legacy} of them pre-SDK style.`
+    : R.untriedBefore ? ' Older snapshots have not been scored yet (the run used --from).' : '');
 function esc(s) { return String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]); }
 if (meta.tokensMissing) $('measureHint').textContent = `${fmt(meta.tokensMissing)} files at the latest snapshot have no token count yet (no API key on the run).`;
 

@@ -99,12 +99,12 @@ def run_roslyn(a, cfg, plan):
     by_commit = {}
     for f in os.listdir(out):
         r = read(os.path.join(out, f)) if f.endswith('.json') else None
-        if r and r.get('reforge_version') == have: by_commit.setdefault(r['commit'], r)
+        if r and r.get('reforge_version') == have and r.get('version') == VERSION: by_commit.setdefault(r['commit'], r)
     fails, limit, t0 = 0, cfg['roslyn']['stop_after_failures'], time.time()
     newest_first = list(reversed(plan))
     for i, (d, c) in enumerate(newest_first, 1):
         p = os.path.join(out, f'{d}.json'); r = read(p)
-        if r and r.get('commit') == c[:12] and r.get('reforge_version') == have and not a.redo: pass
+        if r and r.get('commit') == c[:12] and r.get('reforge_version') == have and r.get('version') == VERSION and not a.redo: pass
         elif c[:12] in by_commit and not a.redo:
             r = {**by_commit[c[:12]], 'date': d, 'reused_from': by_commit[c[:12]]['date']}; write(p, r)
         else:

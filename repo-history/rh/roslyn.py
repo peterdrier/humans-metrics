@@ -1,6 +1,8 @@
 """Roslyn producer: <out>/roslyn/<date>.json from reforge, in a throwaway worktree of the snapshot's commit.
 
 Steps (each timed; the first failure ends the snapshot and is recorded):
+  restore   dotnet restore (and nuget restore for packages.config trees when nuget.exe is on PATH); a
+            failed restore is recorded as restored=false and scoring goes on with what loads
   tests     optional: dotnet build + dotnet test under dotnet-coverage, reduced with ../collect/coverage.py
   snapshot  reforge snapshot: the solution-wide row (size, reach, core, cycles, fan-out, complexity, class sizes)
   assembly  reforge snapshot --by-assembly: one row per project (+ --coverage when tests ran)
@@ -72,6 +74,15 @@ def collect(repo, date, commit, cfg, files_rec, exe, log):
         sln = pick_solution(tree, rc['solution'])
         if not sln: rec['status'] = 'no-solution'; return rec
         rec['solution'] = os.path.relpath(sln, tree).replace('\\', '/')
+        # Restore first: without project.assets.json Roslyn loads the code but not its package references,
+        # which lowers reach and fan-out (on Humans, by about 15%). A restore that fails is recorded, not fatal.
+        code, out, err, s = run(['dotnet', 'restore', sln, '-v', 'quiet', '-nologo', '-p:NuGetAudit=false'], tree, to)
+        rec['seconds']['restore'] = s; rec['restored'] = code == 0
+        if code: rec['restore_error'] = (out + err)[-800:]
+        nuget = shutil.which('nuget')
+        if nuget and glob.glob(os.path.join(tree, '**', 'packages.config'), recursive=True):   # pre-SDK projects restore through nuget.exe
+            code, out, err, s = run([nuget, 'restore', sln, '-NonInteractive'], tree, to)
+            rec['seconds']['nuget_restore'] = s; rec['nuget_restored'] = code == 0
         cov = None
         if rc['tests']:
             cov = tests(rec, tree, sln, rc, to)
