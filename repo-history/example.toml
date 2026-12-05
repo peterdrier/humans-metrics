@@ -1,0 +1,41 @@
+# repo-history config. Copy next to a repo's output as <out>/config.toml (picked up automatically) or pass
+# --config. Every key is optional; the values shown are the defaults unless marked "example".
+
+name = "Contoso Portal"          # example; default is the repo folder's name
+# ref = "origin/main"            # default: origin/HEAD, else origin/main|master|develop, else HEAD
+# first_parent = true
+# start = "2014-01-01"           # default: the first commit
+# weekly_weeks = 52
+# week_day = "sunday"
+
+[sections]
+# mode = "project"   # project: the folder holding a .csproj/.vbproj/.fsproj; top: top-level folder; depth2: src/Foo
+strip = '^Contoso\.'             # example: drop a common prefix from section names
+# fold_tests = true              # Contoso.Billing.Tests counts toward Contoso.Billing, as kind "test"
+# Rules run first, in order; a path no rule matches falls back to `mode`. Regexes, case-insensitive.
+rules = [                        # example
+  { name = "Billing", pattern = '(^|/)Contoso\.Billing[^/]*/' },
+  { name = "Legacy WebForms", pattern = '^OldSite/' },
+]
+
+[classify]
+# Regex lists on the path; the first list that matches decides the kind. Replacing a list replaces the default,
+# so copy the default from rh/config.py and add to it.
+# generated = ['(^|/)Migrations/', '\.Designer\.cs$', ...]
+
+[tokens]
+# enabled = true                 # needs ANTHROPIC_API_KEY in the environment
+# model = "claude-opus-5-5"
+# workers = 8
+
+[roslyn]
+# enabled = true
+# reforge_version = "0.34.0"
+# solution = "src/Contoso.sln"   # default: the biggest .slnx/.sln at the shallowest level
+# by_assembly = true
+# score = false
+# health = true
+# tests = false                  # true: build + test + coverage per snapshot (slow; needs dotnet-coverage)
+# test_filter = "FullyQualifiedName!~Integration"
+# stop_after_failures = 3
+# timeout_minutes = 60

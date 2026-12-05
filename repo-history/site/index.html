@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repo history</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body class="viz-root">
+<header>
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title">Repo history</h1>
+  <p class="lede" id="lede"></p>
+  <div class="tiles" id="tiles"></div>
+  <p class="callout" id="roslynNote"></p>
+</header>
+<nav class="controls">
+  <span>Measure size in</span>
+  <button data-measure="tokens" class="on">Tokens</button>
+  <button data-measure="lines">Lines</button>
+  <span class="hint" id="measureHint"></span>
+</nav>
+<main>
+  <section><h2>Size by kind</h2><p class="sub">Every text file at each snapshot, split by what it is. Generated code (migrations, designer files) is shown in lines only; it is not token-counted.</p><div class="chart"><canvas id="cKinds"></canvas></div></section>
+  <section><h2>Comment share of code</h2><p class="sub">cloc comment lines over comment plus code lines, production code only.</p><div class="chart short"><canvas id="cComment"></canvas></div></section>
+  <section><h2>Sections</h2><p class="sub">Production plus test code per section, largest seven at the latest snapshot; the rest fold into Other.</p><div class="chart"><canvas id="cSections"></canvas></div></section>
+  <section><h2>Target frameworks</h2><p class="sub">Projects per target framework family. A multi-targeting project counts once per framework.</p><div class="chart short"><canvas id="cFrameworks"></canvas></div></section>
+  <section><h2>Churn per week</h2><p class="sub">Lines added and deleted by the commits between snapshots, per week (monthly snapshots are divided by their length). Generated and vendored files are left out.</p><div class="chart short"><canvas id="cChurn"></canvas></div></section>
+  <div class="pair">
+    <section><h2>Commits per week</h2><div class="chart short"><canvas id="cCommits"></canvas></div></section>
+    <section><h2>Active authors per period</h2><div class="chart short"><canvas id="cAuthors"></canvas></div></section>
+  </div>
+  <section id="roslynSec"><h2>Roslyn coverage of the code</h2><p class="sub">Share of the C# lines cloc counts that reforge could load at each snapshot. Bars: ok (80% and up), partial, failed; no bar means the snapshot was not tried.</p><div class="chart short"><canvas id="cSeen"></canvas></div>
+    <div class="grid" id="roslynGrid"></div>
+  </section>
+  <section><h2>Sections at the latest snapshot</h2><div class="tablewrap"><table id="tSections"></table></div></section>
+  <section id="topSec"><h2>Largest and most complex, latest Roslyn snapshot</h2><p class="sub" id="topSub"></p><div class="tables3" id="tTop"></div></section>
+  <section id="asmSec"><h2>Projects, latest Roslyn snapshot</h2><div class="tablewrap"><table id="tAsm"></table></div></section>
+</main>
+<footer id="foot"></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
