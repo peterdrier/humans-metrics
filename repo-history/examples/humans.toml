@@ -1,0 +1,10 @@
+# Humans itself, used to check repo-history against the daily humans-metrics series.
+name = "Humans"
+ref = "origin/main"
+
+[sections]
+strip = '^(Humans|Profiles)\.|\.Contracts$'
+rules = [ { name = "Shell", pattern = '^src/Humans\.Web/' } ]
+
+[roslyn]
+test_filter = "FullyQualifiedName!~Humans.Integration.Tests"

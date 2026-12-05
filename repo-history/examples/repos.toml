@@ -1,0 +1,11 @@
+# repo-history batch list: python rh.py batch --list repos.toml --root D:\repo-history
+# Paths are relative to this file. `clone` is used only when the folder is missing.
+[[repo]]
+name = "portal"
+path = "../clones/portal"
+clone = "https://dev.azure.com/contoso/portal/_git/portal"
+config = "configs/portal.toml"
+
+[[repo]]
+name = "billing"
+path = "../clones/billing"

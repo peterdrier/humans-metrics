@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Repo histories</title><link rel="stylesheet" href="style.css"></head>
+<body class="viz-root">
+<header><div class="eyebrow">Repo history</div><h1>All repos</h1><p class="lede">Latest snapshot of every repo under this folder. Click a column to sort, a name to open its page.</p></header>
+<main><section><div class="tablewrap"><table id="t"></table></div></section></main>
+<script type="module">
+const rows = await fetch('portfolio.json').then(r => r.json());
+const fmt = n => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : Math.round(n).toLocaleString();
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const cols = [['Repo', r => r.name, r => `<a href="${esc(r.href)}">${esc(r.name)}</a>`], ['From', r => r.from], ['To', r => r.to],
+  ['Tokens', r => r.tokens, r => fmt(r.tokens) + (r.tokensMissing ? '*' : '')], ['Code tokens', r => r.codeTokens, r => fmt(r.codeTokens)],
+  ['Test : code', r => r.codeTokens ? r.testTokens / r.codeTokens : null, r => r.codeTokens ? (r.testTokens / r.codeTokens).toFixed(2) : '–'],
+  ['Comment share', r => r.commentShare, r => (100 * r.commentShare).toFixed(1) + '%'], ['Projects', r => r.projects],
+  ['Frameworks', r => Object.keys(r.frameworks || {}).join(' '), r => esc(Object.keys(r.frameworks || {}).sort().join(', '))],
+  ['Roslyn from', r => r.roslynFrom || '']];
+let by = 0, dir = 1;
+const draw = () => {
+  const rs = [...rows].sort((a, b) => dir * ((cols[by][1](a) ?? '') > (cols[by][1](b) ?? '') ? 1 : -1));
+  document.getElementById('t').innerHTML = `<thead><tr>${cols.map((c, i) => `<th data-i="${i}">${c[0]}</th>`).join('')}</tr></thead><tbody>` +
+    rs.map(r => `<tr>${cols.map(c => `<td>${c[2] ? c[2](r) : esc(c[1](r))}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  document.querySelectorAll('th').forEach(th => th.onclick = () => { const i = +th.dataset.i; dir = by === i ? -dir : 1; by = i; draw(); });
+};
+draw();
+</script>
+</body>
+</html>
