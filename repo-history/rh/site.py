@@ -77,7 +77,7 @@ def build(out, name):
                  'untriedBefore': not stop and any(d < span[-1] for d in dates)}
     latest_r = next((R[d] for d in reversed(dates) if R.get(d, {}).get('status') in ('ok', 'partial')), None)
     meta = {'name': name, 'from': dates[0], 'to': last, 'snapshots': len(dates), 'commit': F[last]['commit'],
-            'tokensModel': F[last].get('tokens_model'), 'tokensMissing': F[last].get('tokens_missing'),
+            'tokensModel': F[last].get('tokens_model'), 'tokensMissing': F[last].get('tokens_missing'), 'tokensTooBig': F[last].get('tokens_too_big'),
             'roslyn': avail, 'roslynTried': sum(1 for d in dates if d in R), 'languages': F[last].get('languages', {})}
     top = None
     if latest_r:

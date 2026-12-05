@@ -69,7 +69,10 @@ $('roslynNote').innerHTML = !meta.roslynTried ? 'Roslyn metrics were not collect
     ? ` The ${R.stoppedAt} snapshot failed: ${esc(R.stopReason).slice(0, 220)}. At that point the repo had ${R.stopDotnet.projects} projects, ${R.stopDotnet.legacy} of them pre-SDK style.`
     : R.untriedBefore ? ' Older snapshots have not been scored yet (the run used --from).' : '');
 function esc(s) { return String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]); }
-if (meta.tokensMissing) $('measureHint').textContent = `${fmt(meta.tokensMissing)} files at the latest snapshot have no token count yet (no API key on the run).`;
+const hint = [];
+if (meta.tokensMissing) hint.push(`${fmt(meta.tokensMissing)} files at the latest snapshot have no token count yet (no API key on the run); token totals leave them out`);
+if (meta.tokensTooBig) hint.push(`${fmt(meta.tokensTooBig)} files over the size limit are not token-counted`);
+$('measureHint').textContent = hint.join('. ') + (hint.length ? '. Token figures are never estimated.' : '');
 
 // ---------- size by kind and sections, redrawn when the measure changes
 const KINDS = [['code', 'Production code', S[0]], ['test', 'Tests', S[1]], ['docs', 'Docs', S[2]], ['other', 'Config, data, markup', S[3]], ['generated', 'Generated', OTHER]];

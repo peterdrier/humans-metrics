@@ -41,6 +41,12 @@ Exact token counts use Anthropic's free `count_tokens` endpoint. Set the key for
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 ```
 
+Every token figure is an exact `count_tokens` result for that file version, minus the request's own
+framing (measured once per run as the count of a one-character message, less one: 8 tokens today), so
+a file's figure is its content alone. Nothing is estimated: a file the run could not count is left out of
+the totals and the page says how many. reforge's cache stores counts with the framing included and takes
+it off when it sums, so the two agree per file.
+
 Without it the run still completes and the page measures size in lines; rerun with the key later and only
 the token counts are filled in. Never commit the key or put it in a config file.
 

@@ -23,7 +23,7 @@ DEFAULTS = {
                     r'(^|/)wwwroot/lib/', r'\.min\.(js|css)$', r'\.map$',
                     r'(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|packages\.lock\.json)$'],
         'generated': [r'(^|/)Migrations/', r'\.Designer\.cs$', r'\.g\.(i\.)?cs$', r'(^|/)Generated/',
-                      r'(^|/)Service References/', r'(^|/)Connected Services/', r'Reference\.cs$', r'\.edmx$'],
+                      r'(^|/)Service References/', r'(^|/)Connected Services/', r'(^|/)Reference\.cs$', r'\.edmx$'],
         'test': [r'(^|/)(tests?|specs?)/', r'[.](Unit|Integration|Functional|Acceptance|E2E)?Tests?/', r'\.Specs/',
                  r'(Tests?|Spec)\.(cs|vb|fs|js|ts|tsx)$', r'\.(test|spec)\.(js|ts|tsx|jsx)$'],
         'docs': [r'\.(md|markdown|rst|adoc|txt)$', r'(^|/)docs?/'],
