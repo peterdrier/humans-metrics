@@ -1,5 +1,5 @@
 // Each dataset is docs/data/<key>.json, written by site/build.py.
-const KEYS = ["statsCols", "stats", "refCols", "ref", "modules", "git", "prs", "actions", "secDays", "statsSeconds", "secFailed", "semDeps", "top", "files", "reachTop", "topFiles", "generated", "meta"];
+const KEYS = ["statsCols", "stats", "refCols", "ref", "modules", "git", "prs", "actions", "secDays", "statsSeconds", "secFailed", "semDeps", "top", "files", "churn", "reachTop", "topFiles", "generated", "meta"];
 const D = Object.fromEntries(await Promise.all(KEYS.map(async k => [k, await (await fetch(`data/${k}.json`, {cache: 'no-cache'})).json()])));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const SPLIT = D.meta.split || '';
@@ -89,7 +89,7 @@ function render(){
   line('c-mig', L, [{label:'Migration lines', data:lv(r=>r.mig), slot:1, fill:true}], {log:true});
   line('c-cmt', L, [{label:'Comment share', data:lv(r=>r.cscmt==null? null : r.cscmt/r.cs), slot:1}], {yfmt:pct});
   line('c-docratio', L, [{label:'MD lines per app line', data:lv(r=>r.md/r.app), slot:1}]);
-  renderChurn();
+  renderChurn(); renderWritten();
   line('c-lpc', L, [{label:'App lines per class', data:lv(r=>r.app/r.classes), slot:1}]);
   // One bar per UTC week (Monday start): last level of the week minus last level of the week before. The repo starts empty, so week one counts from zero.
   const wkEnd={}; S.forEach(r=>{wkEnd[weekOf(r.date)]=r.app+r.test;});
@@ -138,6 +138,13 @@ function renderChurn(){
   const show=big.slice(0,4).map(([l,a,d])=>`${l.slice(5)} (+${fmt(a)} / -${fmt(d)})`).join(', ');
   document.getElementById('c-churn-why').textContent='Lines added (up) and removed (down), from git numstat over non-merge commits, all files (migrations and docs included). '
     + `Axis clipped at ${fmt(cap)}, the 95th percentile bar.` + (big.length? ` ${big.length} bar${big.length>1?'s':''} past it, largest ${show}. Hover shows the raw figure.` : '');
+}
+
+// Times written: lines ever added / lines now, cumulative since the first commit (build.py sums data/churn).
+function renderWritten(){
+  const C=D.churn; if(!C||!C.length) return;
+  const T=tl(C), R=T.row(), w=k=>r=>r&&r[k]&&r[k][2]? r[k][0]/r[k][2] : null, x=k=>R.map(r=>r&&r[k]? `+${fmt(r[k][0])} / -${fmt(r[k][1])} of ${fmt(r[k][2])} now` : '');
+  line('c-written', T.L, [{label:'Production', data:T.level(w('prod')), extra:x('prod')},{label:'Tests', data:T.level(w('test')), extra:x('test'), slot:1}], {y:{beginAtZero:false}});
 }
 
 function renderLanes(){

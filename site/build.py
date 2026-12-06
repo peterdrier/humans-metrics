@@ -14,6 +14,7 @@ The data contract (what app.js reads into `D`; its KEYS list must match):
   git               per-day lane/routine/model counts (data/git/*.json)
   prs, actions      per-day PR flow / gate series, and workflow runs
   semDeps           service-interface edges of the latest reforge day, per section: sections and call sites in each direction
+  churn             per day, cumulative added/deleted and current lines per kind (prod, test) from data/churn/*.json
   files             runtime: stored uploads per day, total and by category (data/runtime/files/*.json)
   meta              the target's timeline marks (split date, events, series start dates)
 """
@@ -149,12 +150,21 @@ for d in reforge_days:
 topd = next((d for d in reversed(reforge_days) if d.get('top')), None)
 if topd: top = {'date': topd['date'], 'version': topd.get('structure_version'), **topd['top']}
 
+# --- churn producer (data/churn/*.json): running totals, so the page reads times written = added / lines on any day
+churn, run = [], collections.Counter()
+for p_ in sorted(glob.glob(os.path.join(DATA, 'churn', '*.json'))):
+    j = json.load(open(p_)); row = {'date': j['date']}
+    for k, v in j['kinds'].items():
+        run[k + 'a'] += v['added']; run[k + 'd'] += v['deleted']
+        row[k] = [run[k + 'a'], run[k + 'd'], v['lines']]
+    churn.append(row)
+
 # --- runtime: stored files (app data, not code), its own series
 files = [{k: j[k] for k in ('date', 'count', 'bytes', 'categories')}
          for j in (json.load(open(p)) for p in sorted(glob.glob(os.path.join(DATA, 'runtime', 'files', '*.json'))))]
 
 D = {'statsCols': stats_cols, 'stats': stats, 'refCols': ref_cols, 'ref': ref, 'modules': modules,
-     'git': gitd, 'prs': prs, 'actions': acts, 'secDays': sec_days, 'statsSeconds': [[x['date'], x.get('seconds')] for x in days], 'secFailed': sec_failed, 'semDeps': sem, 'top': top, 'files': files, 'reachTop': reach_top, 'topFiles': top_files,
+     'git': gitd, 'prs': prs, 'actions': acts, 'secDays': sec_days, 'statsSeconds': [[x['date'], x.get('seconds')] for x in days], 'secFailed': sec_failed, 'semDeps': sem, 'top': top, 'files': files, 'churn': churn, 'reachTop': reach_top, 'topFiles': top_files,
      'generated': days[-1]['date'],
      'meta': {'split': T['page'].get('split'), 'splitLabel': T['page'].get('split_label'), 'events': T['page'].get('events', []),
               'gitFrom': T['page'].get('git_from'), 'prsFrom': T['page'].get('prs_from')}}
