@@ -1,0 +1,18 @@
+{
+ "date": "2026-08-11",
+ "commit": "fa8b367373774a8bd0a364632c6f14e96f570985",
+ "collector_version": 1,
+ "commits": 6,
+ "kinds": {
+  "test": {
+   "added": 5823,
+   "deleted": 1500,
+   "lines": 136007
+  },
+  "prod": {
+   "added": 6032,
+   "deleted": 3443,
+   "lines": 234483
+  }
+ }
+}

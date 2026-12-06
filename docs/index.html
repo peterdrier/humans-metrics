@@ -66,6 +66,7 @@
     <div class="panel"><h3>Comment share of C#</h3><p class="why">Comment lines as a share of all C# lines.</p><div class="ph"><canvas id="c-cmt"></canvas></div></div>
     <div class="panel"><h3>Docs per code line</h3><p class="why">Markdown lines per app line. Above 1.0 means more prose than product.</p><div class="ph"><canvas id="c-docratio"></canvas></div></div>
     <div class="panel tall" style="grid-column:1/-1"><h3 data-per="Churn per {per}">Churn per day</h3><p class="why" id="c-churn-why">Lines added (up) and removed (down), from git numstat over non-merge commits, all files (migrations and docs included).</p><div class="ph"><canvas id="c-churn"></canvas></div><div class="legend" id="l-churn"></div></div>
+    <div class="panel"><h3>Times written</h3><p class="why">Lines ever added per line in the tree now (1 + deleted / now), from every non-merge commit on main. Production is src/ code (.cs .cshtml .js .ts .css); migrations, generated and vendored files left out.</p><div class="ph"><canvas id="c-written"></canvas></div><div class="legend" id="l-written"></div></div>
     <div class="panel"><h3>Lines per class</h3><p class="why">Average app lines per declared class. Falling means smaller units.</p><div class="ph"><canvas id="c-lpc"></canvas></div></div>
     <div class="panel"><h3>Net growth per week</h3><p class="why">App plus test lines added net, one bar per UTC week (Monday start). The last bar is the week to date.</p><div class="ph"><canvas id="c-weekly"></canvas></div></div>
   </div>

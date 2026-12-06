@@ -12,6 +12,7 @@ Page: `docs/index.html`, with `style.css`, `app.js` and `data/*.json` beside it 
 |---|---|
 | `data/stats/YYYY-MM-DD.json` | One file per day with a commit on Humans `main`: `commit`, `collector_version`, the solution row, a row per assembly (src and tests), ProjectReference edges. Git and cloc only. |
 | `data/git/<date>.json` | `collect/gitstats.py` | Per-lane PRs, files, lines; routines; models; author count; commit hour histogram. Lanes from `collect/lanes.yml`. |
+| `data/churn/<date>.json` | `collect/churnstats.py`: per kind (prod = `src/` code, test = `tests/` code; migrations, generated and vendored files out) lines added and deleted by the non-merge commits that reached main that day, and raw lines in the tree. The page's Times written is cumulative added / lines now. Git only; kinds can be overridden by a target's `churn` block. |
 | `data/prs/<date>.json` | `collect/prstats.py` | PRs opened; per lane merged, closed, lines, time-to-merge; bot vs human comments; gate series (Peter on others' PRs). Raw per-PR facts cached in `data/prs/raw.jsonl`, cursor in `cursor.json`. |
 | `data/actions/<date>.json` | `collect/actionstats.py` | Workflow runs by conclusion, event, workflow; wall-clock duration; re-runs. |
 | `data/coverage/YYYY-MM-DD.json` | `collect/coverage.py` via the reforge driver: unit-test line coverage per assembly and class as covered/uncovered line ranges, computed once per Humans commit and reused by every rescore (`--retest` recomputes). |

@@ -76,6 +76,7 @@ jobs:
           if [ -n "${{ inputs.from }}" ]; then ARGS="$ARGS --from ${{ inputs.from }}"; fi
           python3 collect/collect.py $ARGS
           python3 collect/gitstats.py --repo ../Humans --out data
+          python3 collect/churnstats.py --repo ../Humans --out data
           python3 collect/prstats.py --repo ../Humans --out data
           python3 collect/actionstats.py --out data
           python3 collect/filestats.py --out data || echo 'file stats unavailable; skipped'
