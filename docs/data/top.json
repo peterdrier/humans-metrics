@@ -1,40 +1,40 @@
 {
-  "date": "2026-11-29",
-  "version": "0.34.0",
+  "date": "2026-12-01",
+  "version": "0.36.0",
   "classes": [
     {"name": "Service", "section": "Finance", "lines": 3320, "methods": 113, "risk": 80},
     {"name": "TicketCheckoutService", "section": "Tickets", "lines": 2812, "methods": 108, "risk": 76},
-    {"name": "TeamService", "section": "Teams", "lines": 2501, "methods": 97, "risk": 91},
+    {"name": "TeamService", "section": "Teams", "lines": 2481, "methods": 97, "risk": 91},
+    {"name": "AssemblyVoteService", "section": "Governance", "lines": 2397, "methods": 93, "risk": 72},
     {"name": "WorkgroupService", "section": "Workgroups", "lines": 2170, "methods": 101, "risk": 61},
     {"name": "CampService", "section": "Camps", "lines": 1840, "methods": 67, "risk": 59},
-    {"name": "AssemblyVoteService", "section": "Governance", "lines": 1773, "methods": 58, "risk": 66},
     {"name": "ShiftManagementService", "section": "Shifts", "lines": 1723, "methods": 63, "risk": 81},
     {"name": "Service", "section": "Store", "lines": 1481, "methods": 54, "risk": 70},
-    {"name": "ExpenseReportService", "section": "Expenses", "lines": 1471, "methods": 62, "risk": 63},
-    {"name": "CampController", "section": "Camps", "lines": 1237, "methods": 48, "risk": 60}
+    {"name": "ExpenseReportService", "section": "Expenses", "lines": 1459, "methods": 62, "risk": 63},
+    {"name": "CampController", "section": "Camps", "lines": 1205, "methods": 48, "risk": 60}
   ],
   "risk": [
-    {"name": "TeamService", "section": "Teams", "lines": 2501, "methods": 97, "risk": 91},
+    {"name": "TeamService", "section": "Teams", "lines": 2481, "methods": 97, "risk": 91},
     {"name": "ShiftManagementService", "section": "Shifts", "lines": 1723, "methods": 63, "risk": 81},
     {"name": "Service", "section": "Finance", "lines": 3320, "methods": 113, "risk": 80},
     {"name": "TicketCheckoutService", "section": "Tickets", "lines": 2812, "methods": 108, "risk": 76},
     {"name": "UserService", "section": "Users", "lines": 1024, "methods": 41, "risk": 74},
+    {"name": "AssemblyVoteService", "section": "Governance", "lines": 2397, "methods": 93, "risk": 72},
     {"name": "EventService", "section": "Events", "lines": 887, "methods": 67, "risk": 71},
     {"name": "CachingUserService", "section": "Users", "lines": 656, "methods": 48, "risk": 71},
     {"name": "Service", "section": "Store", "lines": 1481, "methods": 54, "risk": 70},
-    {"name": "ShiftSignupService", "section": "Shifts", "lines": 1202, "methods": 56, "risk": 69},
-    {"name": "CachingCampService", "section": "Camps", "lines": 811, "methods": 67, "risk": 68}
+    {"name": "ShiftSignupService", "section": "Shifts", "lines": 1202, "methods": 56, "risk": 69}
   ],
   "methods": [
     {"name": "Service.BookOneTransferAsync", "section": "Finance", "cyclomatic": 83, "classLines": 3320},
     {"name": "TicketCheckoutService.StartCheckoutAsync", "section": "Tickets", "cyclomatic": 78, "classLines": 2812},
     {"name": "SurveyDefinitionValidation.ValidateQuestionConfiguration", "section": "Surveys", "cyclomatic": 41, "classLines": 293},
     {"name": "AnthropicClient.StreamAsync", "section": "Agent", "cyclomatic": 37, "classLines": 350},
-    {"name": "SurveyResponseService.AdvanceWizardAsync", "section": "Surveys", "cyclomatic": 36, "classLines": 711},
     {"name": "Service.RecordAdminPaymentAsync", "section": "Store", "cyclomatic": 35, "classLines": 1481},
     {"name": "ProfileCardViewComponent.InvokeAsync", "section": "Users", "cyclomatic": 35, "classLines": 135},
     {"name": "EventBulkImportValidator.ValidateRows", "section": "Events", "cyclomatic": 35, "classLines": 113},
     {"name": "SurveyChangeDescription.DescribeSurveyChanges", "section": "Surveys", "cyclomatic": 34, "classLines": 90},
-    {"name": "BackdoorFinanceController.ProjectReportDetail", "section": "Backdoor", "cyclomatic": 33, "classLines": 585}
+    {"name": "SurveyResponseService.AdvanceWizardAsync", "section": "Surveys", "cyclomatic": 33, "classLines": 715},
+    {"name": "BackdoorFinanceController.ProjectReportDetail", "section": "Backdoor", "cyclomatic": 33, "classLines": 584}
   ]
 }

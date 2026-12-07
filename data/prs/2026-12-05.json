@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-05",
+ "collector_version": 1,
+ "opened": 20,
+ "lanes": {
+  "automation": {
+   "merged": 3,
+   "lines": 18206,
+   "files": 441,
+   "bot_comments": 9,
+   "human_comments": 6,
+   "ttm_hours": [
+    0.9,
+    29.1,
+    29.4
+   ]
+  },
+  "other": {
+   "merged": 1,
+   "lines": 211,
+   "files": 14,
+   "bot_comments": 2,
+   "human_comments": 1,
+   "ttm_hours": [
+    27.4
+   ]
+  },
+  "peter": {
+   "closed": 1,
+   "reviews": 19,
+   "changes_requested": 0,
+   "bot_comments": 92,
+   "human_comments": 48,
+   "merged": 21,
+   "lines": 55510,
+   "files": 1602,
+   "ttm_hours": [
+    1.5,
+    1.7,
+    11.5,
+    1.7,
+    1.3,
+    1.2,
+    0.5,
+    7.0,
+    6.5,
+    1.3,
+    68.2,
+    66.0,
+    65.0,
+    0.5,
+    32.7,
+    0.3,
+    19.9,
+    19.9,
+    19.4,
+    12.2,
+    6.9
+   ]
+  }
+ },
+ "gate": {
+  "review_comments": 1,
+  "merges": 1
+ },
+ "bots": {
+  "github-actions[bot]": 46,
+  "chatgpt-codex-connector[bot]": 56,
+  "coolify-nuc-humans[bot]": 1
+ }
+}

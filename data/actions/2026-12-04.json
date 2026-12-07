@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-04",
+ "collector_version": 1,
+ "runs": 119,
+ "conclusions": {
+  "success": 50,
+  "skipped": 28,
+  "startup_failure": 39,
+  "cancelled": 2
+ },
+ "reruns": 0,
+ "events": {
+  "workflow_run": 13,
+  "issue_comment": 28,
+  "pull_request_target": 39,
+  "pull_request": 38,
+  "push": 1
+ },
+ "workflows": {
+  "Build and Test": {
+   "runs": 14,
+   "failure": 0,
+   "success": 12,
+   "duration_s": 8864
+  },
+  "Flag PRs with merge conflicts": {
+   "runs": 12,
+   "failure": 0,
+   "success": 0,
+   "duration_s": 0
+  },
+  "Label PRs that could merge themselves": {
+   "runs": 30,
+   "failure": 0,
+   "success": 0,
+   "duration_s": 78
+  },
+  "Label PRs with EF migrations": {
+   "runs": 13,
+   "failure": 0,
+   "success": 0,
+   "duration_s": 0
+  },
+  "PR Surface Report": {
+   "runs": 13,
+   "failure": 0,
+   "success": 13,
+   "duration_s": 3784
+  },
+  "PR Surface Report Comment": {
+   "runs": 13,
+   "failure": 0,
+   "success": 13,
+   "duration_s": 1395
+  },
+  "Preview Database": {
+   "runs": 12,
+   "failure": 0,
+   "success": 12,
+   "duration_s": 206
+  },
+  "claude-review": {
+   "runs": 12,
+   "failure": 0,
+   "success": 0,
+   "duration_s": 38
+  }
+ }
+}

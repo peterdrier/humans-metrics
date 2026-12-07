@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-01",
+ "collector_version": 1,
+ "runs": 271,
+ "conclusions": {
+  "success": 217,
+  "skipped": 47,
+  "failure": 2,
+  "cancelled": 5
+ },
+ "reruns": 0,
+ "events": {
+  "workflow_run": 28,
+  "pull_request": 98,
+  "pull_request_target": 67,
+  "issue_comment": 45,
+  "schedule": 2,
+  "push": 30,
+  "dynamic": 1
+ },
+ "workflows": {
+  "Build and Test": {
+   "runs": 44,
+   "failure": 0,
+   "success": 41,
+   "duration_s": 19070
+  },
+  "E2E Tests (QA)": {
+   "runs": 1,
+   "failure": 1,
+   "success": 0,
+   "duration_s": 84
+  },
+  "Flag PRs with merge conflicts": {
+   "runs": 43,
+   "failure": 0,
+   "success": 43,
+   "duration_s": 1197
+  },
+  "Label PRs with EF migrations": {
+   "runs": 27,
+   "failure": 0,
+   "success": 27,
+   "duration_s": 266
+  },
+  "PR Surface Report": {
+   "runs": 28,
+   "failure": 0,
+   "success": 26,
+   "duration_s": 6652
+  },
+  "PR Surface Report Comment": {
+   "runs": 28,
+   "failure": 0,
+   "success": 26,
+   "duration_s": 316
+  },
+  "Preview Database": {
+   "runs": 42,
+   "failure": 1,
+   "success": 41,
+   "duration_s": 488
+  },
+  "claude-review": {
+   "runs": 57,
+   "failure": 0,
+   "success": 12,
+   "duration_s": 1363
+  },
+  "nuget in / for AngleSharp - Update #1746083452": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "duration_s": 1798
+  }
+ }
+}

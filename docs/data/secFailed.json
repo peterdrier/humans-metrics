@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "date": "2026-12-02",
+    "commit": "7d9668b24",
+    "version": null,
+    "build": "ok",
+    "err": "assembly 'netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51'.  (docs)\n  CS0518  CultureInsensitiveTypes.cs:9  Predefined type 'System.Void' is not defined or imported  (docs)\nRestore and build the solution and re-run, or pass --allow-degraded to analyze anyway (exit 0).\n"
+  },
+  {
+    "date": "2026-12-03",
+    "commit": "d5370c34b",
+    "version": null,
+    "build": "ok",
+    "err": "assembly 'netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51'.  (docs)\n  CS0518  CultureInsensitiveTypes.cs:9  Predefined type 'System.Void' is not defined or imported  (docs)\nRestore and build the solution and re-run, or pass --allow-degraded to analyze anyway (exit 0).\n"
+  },
+  {
+    "date": "2026-12-04",
+    "commit": "9f1b722fd",
+    "version": null,
+    "build": "ok",
+    "err": "assembly 'netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51'.  (docs)\n  CS0518  CultureInsensitiveTypes.cs:9  Predefined type 'System.Void' is not defined or imported  (docs)\nRestore and build the solution and re-run, or pass --allow-degraded to analyze anyway (exit 0).\n"
+  },
+  {
+    "date": "2026-12-05",
+    "commit": "78c9eb941",
+    "version": null,
+    "build": "ok",
+    "err": "assembly 'netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51'.  (docs)\n  CS0518  CultureInsensitiveTypes.cs:9  Predefined type 'System.Void' is not defined or imported  (docs)\nRestore and build the solution and re-run, or pass --allow-degraded to analyze anyway (exit 0).\n"
+  },
+  {
+    "date": "2026-12-06",
+    "commit": "c34288fb1",
+    "version": null,
+    "build": "ok",
+    "err": "assembly 'netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51'.  (docs)\n  CS0518  CultureInsensitiveTypes.cs:9  Predefined type 'System.Void' is not defined or imported  (docs)\nRestore and build the solution and re-run, or pass --allow-degraded to analyze anyway (exit 0).\n"
+  }
+]

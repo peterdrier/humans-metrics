@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-05",
+ "commit": "78c9eb941",
+ "collector_version": 1,
+ "lanes": {
+  "automation": {
+   "prs": 2,
+   "files": 17,
+   "added": 520,
+   "deleted": 182
+  },
+  "other": {
+   "prs": 1,
+   "files": 14,
+   "added": 189,
+   "deleted": 22
+  },
+  "peter": {
+   "prs": 21,
+   "files": 2026,
+   "added": 31711,
+   "deleted": 41303
+  }
+ },
+ "routines": {
+  "section-doctor": 2
+ },
+ "models": {
+  "Claude": 22,
+  "Claude Opus 5.5": 1
+ },
+ "authors": 2,
+ "all_commits": 24,
+ "hours": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  8,
+  4,
+  1,
+  0,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  3,
+  0,
+  6
+ ]
+}

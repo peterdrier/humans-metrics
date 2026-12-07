@@ -19,17 +19,17 @@
    "files": 1104,
    "bot_comments": 40,
    "human_comments": 18,
-   "closed": 1,
    "reviews": 9,
    "changes_requested": 0,
+   "closed": 1,
    "ttm_hours": [
     31.3,
+    0.4,
     12.1,
     11.2,
     1.8,
     1.6,
-    0.5,
-    0.4
+    0.5
    ]
   }
  },

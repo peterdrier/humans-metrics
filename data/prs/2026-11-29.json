@@ -17,42 +17,42 @@
    ]
   },
   "peter": {
-   "closed": 1,
+   "merged": 20,
+   "lines": 4754,
+   "files": 239,
    "reviews": 19,
    "changes_requested": 0,
    "bot_comments": 98,
    "human_comments": 42,
-   "merged": 20,
-   "lines": 4754,
-   "files": 239,
+   "closed": 1,
    "ttm_hours": [
-    1.5,
-    1.5,
+    16.2,
+    13.1,
+    12.3,
+    11.7,
+    7.8,
+    4.6,
     0.2,
+    0.6,
+    0.3,
+    0.4,
+    0.2,
+    0.1,
     1.0,
+    0.6,
     0.9,
     0.3,
     1.0,
-    0.6,
-    0.1,
     0.2,
-    0.4,
-    0.3,
-    0.6,
-    0.2,
-    12.3,
-    16.2,
-    13.1,
-    11.7,
-    7.8,
-    4.6
+    1.5,
+    1.5
    ]
   }
  },
  "gate": {},
  "bots": {
-  "chatgpt-codex-connector[bot]": 42,
   "github-actions[bot]": 60,
+  "chatgpt-codex-connector[bot]": 42,
   "coolify-nuc-humans[bot]": 5
  }
 }
