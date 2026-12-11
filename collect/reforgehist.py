@@ -128,6 +128,10 @@ def collect_day(repo, commit, date, outdir, reforge, tests, key, retest=False):
         for f in glob.glob(os.path.join(tree, '**', 'reforge.surface-score.json'), recursive=True): os.remove(f)
         sln = solution_in(tree)
         if not sln: rec['build'] = 'no solution'; return rec
+        dp = os.path.join(tree, 'docs', 'docs.csproj')   # Dec 2-10 trees predate Humans#3039: props add a source file to the framework-less docs project
+        if os.path.exists(dp) and 'CultureInsensitiveTypes' not in open(dp).read() and os.path.exists(os.path.join(tree, 'CultureInsensitiveTypes.cs')):
+            t = open(dp).read()
+            open(dp, 'w').write(t.replace('<ItemGroup>', '<ItemGroup>\n    <Compile Remove="$(MSBuildThisFileDirectory)../CultureInsensitiveTypes.cs" />', 1)); rec['docs_patch'] = True
         gj = os.path.join(tree, 'global.json')
         if os.path.exists(gj):   # early trees pin an exact SDK patch with no rollForward; measure with the installed SDK
             os.remove(gj); rec['sdk_override'] = True
