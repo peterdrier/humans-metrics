@@ -1,6 +1,104 @@
-# Backfilling the reforge history
+# Backfilling Humans metrics
 
-One session per date range, newest first, any number in parallel. Each session:
+## Monthly backfill in Claude Cloud
+
+Give Claude Cloud a prompt such as **“Backfill with 4 workers.”** Replace
+4 with the maximum number of workers to run at once. The coordinator owns
+setup, month assignments, retries, verification and one pull request.
+
+The default job rebuilds **changed-line coverage, code survival and hidden
+coupling**. It reads the full Humans Git history and the committed coverage
+and Reforge snapshots. It needs Python 3.11+, PyYAML and Git. No .NET
+builds, Humans test runs, Reforge commands, API keys or scheduled jobs are
+needed. See [Reforge history](#reforge-history) only for an explicit request
+to collect or rescore the underlying snapshots.
+
+### 1. Prepare the cloud checkout
+
+Start a clean work branch from the latest `origin/main` of humans-metrics.
+Use that same revision for the whole run. From the repository root, prepare
+the sibling Humans clone in the cloud environment and inspect the queue.
+
+```bash
+set -e
+if [ ! -e ../Humans ]; then
+  git clone https://github.com/peterdrier/Humans.git ../Humans
+elif [ "$(git -C ../Humans rev-parse --is-shallow-repository)" = true ]; then
+  git -C ../Humans fetch --unshallow origin main
+else
+  git -C ../Humans fetch origin main
+fi
+python3 collect/backfill.py --plan
+```
+
+The plan lists each available UTC calendar month once, newest first, with
+separate input counts for `data/coverage` and `data/reforge`. It includes
+partial months and skips months without snapshots. Keep the entire input
+history available to every worker. Even the first day of a month can need
+7- and 28-day baselines and an earlier week of additions.
+
+### 2. Process the queue
+
+Choose one dispatch method. For **“Backfill with 4 workers”**, run the
+helper once in the cloud checkout, substituting the requested count.
+
+```bash
+python3 collect/backfill.py --workers 4
+```
+
+The helper runs up to four concurrent workers in this example. Each takes
+one month, runs both Git collectors in sequence, verifies the results and
+takes the next month. It recomputes existing output dates with `--redo`.
+Workers write only their assigned dates under `data/changes` and
+`data/evolution`. They share the read-only Humans clone. They never build
+the site, stage files, push or open PRs.
+
+For **“Backfill with 4 Claude agents”**, use the plan to assign one unique
+month at a time to each agent. Whenever an agent finishes, give it the next
+unclaimed month. Each agent runs only the following command, replacing the
+example month. Use this same command to retry a failed month.
+
+```bash
+python3 collect/backfill.py --month 2026-03
+```
+
+In separate checkouts, give each agent
+the same metrics revision and a full Humans clone. Bring only that month's
+two sets of dated JSON files back to the coordinator branch. In a shared
+checkout, workers leave their outputs in place. Keep completed months when
+a worker fails. Fix the cause and retry the reported months before publishing.
+
+### 3. Verify and publish once
+
+After all workers finish, run the following from the combined checkout.
+
+```bash
+set -e
+python3 collect/backfill.py --check
+python3 -m unittest discover -s tests
+python3 site/build.py
+git add -- data/changes data/evolution docs
+git diff --cached --check
+git diff --cached --stat
+```
+
+The check expects a file for every source date, with a matching commit and
+both windows. A window with a recorded reason is a valid gap. Missing files,
+stale commits and incomplete results fail the check. Report gaps, including
+failed test dates and incomplete graphs, without filling them with zeroes.
+
+Review the staged paths. Leave raw inputs, token caches and the weekly
+schedule untouched. If `main` gained new inputs during the run, integrate
+them, refresh the affected months and repeat verification and the site build.
+Commit and push the coordinator branch, then open or update **one PR against
+`main`**. Return its link, months completed, counts, gaps and test results.
+If the generated files already match `main`, report that outcome.
+
+## Reforge history
+
+This separate operation rebuilds the underlying measurements. Use it only
+when requested. Assign disjoint date ranges to separate cloud checkouts,
+newest first. In each checkout run the following for its assigned dates.
 
 ```bash
 ls ../Humans || git clone https://github.com/peterdrier/Humans ../Humans   # the Humans Stats project checks it out; full history, not shallow
@@ -27,10 +125,12 @@ runs the unit tests under dotnet-coverage, stores coverage as
 token counts and `reforge surface-score` for edges and byRule. Each day writes
 `data/reforge/<date>.json` and appends to `data/reforge/token-cache.txt`.
 
-Commit and push after every few days, not at the end:
+Checkpoint the assigned data on the worker branch every few days.
 
 ```bash
-git pull --rebase && git add data && git commit -m "reforge: 2026-09-21..2026-09-30" && git push
+git add -- data/coverage data/reforge
+git commit -m "reforge: 2026-09-21..2026-09-30"
+git push -u origin HEAD
 ```
 
 The token cache merges by union (`.gitattributes`), day files never collide, so
@@ -64,14 +164,14 @@ snapshots and the full Git history without checking out files, building
 the application or calling an API.
 
 ```bash
-# Whole series, when ready
-python3 collect/change_coverage.py --repo ../Humans --out data --from 2026-02-04 --redo
-python3 collect/evolution.py --repo ../Humans --out data --from 2026-02-04 --redo
-python3 site/build.py
+# Example for a bounded rerun after replacing source snapshots
+python3 collect/change_coverage.py --repo ../Humans --out data --from 2026-02-04 --to 2026-03-31 --redo
+python3 collect/evolution.py --repo ../Humans --out data --from 2026-02-04 --to 2026-03-31 --redo
 ```
 
-For a bounded rerun, add `--to YYYY-MM-DD`. Without dates each collector
-starts with its latest snapshot on the first run, then visits newer dates.
+For the whole series, follow the [monthly workflow](#monthly-backfill-in-claude-cloud).
+Without dates each individual collector starts with its latest snapshot on
+the first run, then visits newer dates.
 Each baseline uses the last available snapshot at or before its cutoff,
 up to seven days earlier. Missing baselines and divergent history produce
 an unavailable window. Invalid tests or mismatched commits also exclude
