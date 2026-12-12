@@ -8,6 +8,7 @@
     "files": "2026-12-06",
     "secDays": "2026-12-10",
     "changes": "2026-12-10",
+    "evolution": "2026-12-10",
     "stats": "2026-12-07",
     "coverage": "2026-12-10"
   },
@@ -388,6 +389,83 @@
           {"path": "src/Sections/Humans.Permissions/Views/Permissions/Admin.cshtml", "section": "Permissions", "added": 197, "measured": 159, "covered": 0, "line": 5},
           {"path": "src/Sections/Humans.Tickets/Views/Tickets/Admin/Sales/Resale.cshtml", "section": "Tickets", "added": 160, "measured": 155, "covered": 0, "line": 5}
         ]
+      }
+    }
+  },
+  "evolution": {
+    "date": "2026-12-10",
+    "commit": "17ea7c4647afe38138b72e31328b7a36a8796f04",
+    "collector_version": 1,
+    "reforge_version": "0.37.0",
+    "config_hash": "b237450f",
+    "windows": {
+      "7": {
+        "baseDate": "2026-12-03",
+        "baseCommit": "d5370c34b536cc800c4eff9414e7f085a25f79da",
+        "ageDays": 7,
+        "survival": {
+          "fromDate": "2026-11-26",
+          "fromCommit": "2c0e3a679bcdbf8f940dad3c1b5b28e4692ff216",
+          "added": 25714,
+          "survived": 23774,
+          "sections": [
+            {"section": "Governance", "added": 4750, "survived": 3683},
+            {"section": "Teams", "added": 551, "survived": 457},
+            {"section": "Budget", "added": 573, "survived": 498},
+            {"section": "Tickets", "added": 2202, "survived": 2134},
+            {"section": "Cron", "added": 1149, "survived": 1086}
+          ]
+        },
+        "coupling": {"commits": 77, "broad": 18, "pairCount": 0, "pairs": []}
+      },
+      "28": {
+        "baseDate": "2026-11-12",
+        "baseCommit": "cbcb61d8bd8cb7c0f8b7795787f840e26a25c708",
+        "ageDays": 28,
+        "survival": {
+          "fromDate": "2026-11-05",
+          "fromCommit": "6cad74bb127d83ac0a8c8160785d81bdb60ee186",
+          "added": 24897,
+          "survived": 6275,
+          "sections": [
+            {"section": "Finance", "added": 2424, "survived": 309},
+            {"section": "Teams", "added": 2276, "survived": 448},
+            {"section": "Expenses", "added": 1784, "survived": 248},
+            {"section": "Shifts", "added": 1834, "survived": 348},
+            {"section": "Workgroups", "added": 1513, "survived": 117}
+          ]
+        },
+        "coupling": {
+          "commits": 319,
+          "broad": 70,
+          "pairCount": 3,
+          "pairs": [
+            {
+              "a": "BoxOffice",
+              "b": "HiEvents",
+              "together": 7,
+              "touchesA": 12,
+              "touchesB": 11,
+              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
+            },
+            {
+              "a": "HiEvents",
+              "b": "Pretix",
+              "together": 8,
+              "touchesA": 11,
+              "touchesB": 25,
+              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
+            },
+            {
+              "a": "BoxOffice",
+              "b": "Pretix",
+              "together": 7,
+              "touchesA": 12,
+              "touchesB": 25,
+              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
+            }
+          ]
+        }
       }
     }
   },

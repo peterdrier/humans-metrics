@@ -86,6 +86,7 @@ jobs:
           export PATH="$HOME/.dotnet/tools:$PATH"
           python3 collect/reforgehist.py --repo ../Humans --out data --forward
           python3 collect/change_coverage.py --repo ../Humans --out data
+          python3 collect/evolution.py --repo ../Humans --out data
 
       - name: Build page
         run: python3 site/build.py

@@ -112,6 +112,38 @@ function flowBox(prs) {
     <p class="caption">Opened to merged, including draft time. Reviews exclude authors, bots and ordinary comments. The latest partial day is omitted.</p>`;
 }
 
+function survivalBox(window) {
+  const row = window.survival;
+  const title = heading('Code survival', row?.fromDate
+    ? `Lines added ${dates(row.fromDate,window.baseDate)} · checked ${window.ageDays} days later on ${day(data.evolution.date)}`
+    : 'Follow one week of production changes', '<a href="#c-survival">History →</a>');
+  if (!row?.added) return title + placeholder(window.reason || row?.reason || 'No production lines added in this period.');
+  return title + `<div class="pair"><b>${rate(row.survived,row.added)} unchanged</b><span>${num(row.survived)} of ${num(row.added)} lines</span></div>
+    <div class="track"><i style="width:${100*row.survived/row.added}%"></i></div>
+    <table class="ranking"><thead><tr><th>Section</th><th>Added</th><th>Reworked</th><th>Kept</th></tr></thead>
+    <tbody>${row.sections.map(r=>`<tr><td>${link(r.section)}</td><td>${num(r.added)}</td><td>${num(r.added-r.survived)}</td><td>${rate(r.survived,r.added)}</td></tr>`).join('')}</tbody></table>
+    <p class="caption">Sections with the most changed or removed lines. Reformatting and moving code between files can count as rework. Each window follows a different week of additions.</p>`;
+}
+
+function couplingBox(window) {
+  const row = window.coupling;
+  const title = heading('Hidden coupling', window.baseDate
+    ? `${dates(window.baseDate,data.evolution.date)} · ${num(row?.commits)} qualifying commits`
+    : 'Sections edited in the same commit', '<a href="#d-pairs">History →</a>');
+  if (!row || row.reason) return title + placeholder(window.reason || row.reason);
+  const examples = shas => !data.repo ? '' : `<small>${shas.map(sha=>
+    `<a target="_blank" rel="noopener" href="https://github.com/${esc(data.repo)}/commit/${esc(sha)}">${esc(sha.slice(0,7))}</a>`).join(' · ')}</small>`;
+  const other = data.evolution.windows['28']?.coupling?.pairCount;
+  const table = row.pairCount ? `<table class="ranking"><thead><tr><th>Pair and sample commits</th><th>Both</th><th>Either</th><th>Overlap</th></tr></thead><tbody>
+    ${row.pairs.map(p=>{
+      const union=p.touchesA+p.touchesB-p.together;
+      return `<tr><td>${link(p.a)} + ${link(p.b)}${examples(p.examples)}</td><td>${p.together}</td><td>${union}</td><td>${rate(p.together,union)}</td></tr>`;
+    }).join('')}</tbody></table>` : `<p class="explain">No pairs qualified in this window.</p>
+    ${period==='7' && other ? `<button type="button" class="plain" data-widen>See ${other} in the 28-day view →</button>` : ''}`;
+  return title + `<p class="explain">Sections edited together in at least three commits, with no direct project reference or Reforge service edge in either direction at the end of the window.</p>
+    ${table}<p class="caption">${row.pairCount>row.pairs.length ? 'Top 10 of '+num(row.pairCount)+' pairs. ' : ''}Overlap is the share of commits touching either section that changed both. Excluded ${num(row.broad)} commits touching more than five sections. Shared work can explain a pair.</p>`;
+}
+
 function boundaryBox(edges) {
   if (!edges) return '';
   const list = (rows, prefix) => rows.map(([n,from,to])=>
@@ -143,6 +175,7 @@ function coverageBox() {
 function showReview() {
   const {ci,score,prs,edges} = data.windows[period];
   const row = data.changes?.windows[period];
+  const evolution = data.evolution?.windows[period];
   const first = score.points[0], last = score.points.at(-1);
   const bad = ci?.counts.startup_failure || 0;
   const valid = row && !row.reason;
@@ -155,6 +188,8 @@ function showReview() {
     <div class="review-grid">
       <section id="misses" class="review-box">${changeBox(row)}</section>
       <section id="score" class="review-box">${scoreBox(score)}</section>
+      ${evolution ? `<section id="survival" class="review-box">${survivalBox(evolution)}</section>
+        <section id="coupling" class="review-box">${couplingBox(evolution)}</section>` : ''}
       <section class="review-box">${ciBox(ci)}</section>
       <section class="review-box">${flowBox(prs)}</section>
     </div>${boundaryBox(edges)}${coverageBox()}`;
@@ -163,7 +198,7 @@ function showReview() {
 
 function showSources() {
   const names = {stats:'Size & modules',git:'Git activity',churn:'Churn',secDays:'Reforge',coverage:'Verified unit coverage',
-    changes:'Changed lines',actions:'GitHub Actions',prs:'Pull requests',files:'Storage'};
+    changes:'Changed lines',evolution:'Code survival & coupling',actions:'GitHub Actions',prs:'Pull requests',files:'Storage'};
   const issues = [...data.coverage.issues, ...data.failed.map(date=>({date,reason:'No Reforge score'}))];
   byId('source-table').innerHTML = `<div class="status-columns"><div>${Object.entries(names).map(([k,v])=>
     `<div class="pair"><span>${v}</span><b>${data.sources[k]||'No records'}</b></div>`).join('')}</div>
@@ -174,7 +209,7 @@ function showSources() {
 }
 
 const chapters = {
-  growth:['growth','slop'], cleanup:['cleanup','modules','deps'], assembly:['focus','assembly','surface'],
+  growth:['growth','slop','c-survival'], cleanup:['cleanup','modules','deps','d-pairs'], assembly:['focus','assembly','surface'],
   flow:['lanes','flow'], ci:['ci'], files:['files']
 };
 let charts, turn=0;
@@ -216,7 +251,9 @@ async function route() {
       const assembly = new URLSearchParams(location.hash.slice(1)).get('assembly');
       explorer.showChapter(chapter,assembly,data);
       if (assembly || hash!==chapter) {
-        byId(hash).scrollIntoView();
+        const panel = byId(hash).closest('.panel');
+        if (panel && !panel.hidden) panel.scrollIntoView({block:'center'});
+        else byId(hash).scrollIntoView();
         return;
       }
     } catch (error) {
@@ -225,7 +262,7 @@ async function route() {
       loader.hidden=false;
       loader.textContent='Historical charts could not load. '+error.message;
     }
-  } else if (['sources','misses','score'].includes(hash)) {
+  } else if (['sources','misses','score','survival','coupling'].includes(hash) && byId(hash)) {
     if (hash==='sources') byId(hash).open=true;
     byId(hash).scrollIntoView();
     return;
@@ -240,11 +277,13 @@ async function start() {
   byId('overview').addEventListener('click',event=>{
     const button=event.target.closest('button');
     if (!button) return;
-    if (button.dataset.period) period=button.dataset.period;
+    if (button.hasAttribute('data-widen')) period='28';
+    else if (button.dataset.period) period=button.dataset.period;
     else if (button.dataset.group) grouping=button.dataset.group;
     else if (button.id!=='more-rows') return;
     expanded=button.id==='more-rows' ? !expanded : false;
     showReview();
+    if (button.hasAttribute('data-widen')) byId('coupling').scrollIntoView({block:'center'});
     if (button.dataset.group) document.querySelector(`[data-group="${grouping}"]`).focus({preventScroll:true});
     if (button.id==='more-rows') byId('more-rows')?.focus({preventScroll:true});
   });

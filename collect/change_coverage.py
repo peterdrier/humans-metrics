@@ -1,25 +1,16 @@
 #!/usr/bin/env python3
 """Measure changed source lines against stored coverage for the same commit."""
 
-import argparse
 import ast
-from bisect import bisect_right
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import timedelta
 import json
-from pathlib import Path
 import re
-import subprocess
-from tempfile import TemporaryDirectory
 
 import coverage
-import target
-
+from snapshot_windows import COMMIT, WINDOWS, ancestry_error, baseline, collect, dates_in, git
 
 VERSION = 1
-WINDOWS = (7, 28)
-BASELINE_SLACK = timedelta(days=7)
-COMMIT = re.compile(r'(?:[a-f0-9]{40}|[a-f0-9]{64})\Z')
 HUNK = re.compile(r'^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@')
 GENERATED = re.compile(r'(^|/)(?:generated|migrations|obj)/|\.(?:g(?:\.i)?|designer|generated)\.(?:cs|cshtml|razor)$', re.I)
 SOURCE_ROOT = re.compile(r'(?:^|/)(?=src/)')
@@ -139,24 +130,17 @@ def snapshot(out, day, settings):
     return doc, None
 
 
-def git(repo, *args):
-    return subprocess.run(['git', '-C', str(repo), *args], capture_output=True)
-
-
 def window(repo, out, dates, day, head, days, settings):
     cutoff = day - timedelta(days=days)
-    i = bisect_right(dates, cutoff) - 1
-    if i < 0 or dates[i] < cutoff - BASELINE_SLACK:
+    base_day = baseline(dates, cutoff)
+    if base_day is None:
         return {'reason': f'No coverage baseline within seven days before {cutoff}'}
-    base_day = dates[i]
     base, error = snapshot(out, base_day, settings)
     if error:
         return {'reason': f'{base_day}: {error}'}
-    ancestor = git(repo, 'merge-base', '--is-ancestor', base['commit'], head['commit'])
-    if ancestor.returncode != 0:
-        if ancestor.returncode == 1:
-            return {'reason': f'{base_day} is not an ancestor of the coverage commit'}
-        return {'reason': f'Could not verify Git ancestry for {base_day}'}
+    error = ancestry_error(repo, base_day, base['commit'], head['commit'])
+    if error:
+        return {'reason': error}
     patch = git(repo, '-c', 'core.quotePath=true', 'diff', '-M', '-U0', '--inter-hunk-context=0',
                 '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/',
                 base['commit'], head['commit'], '--')
@@ -166,60 +150,15 @@ def window(repo, out, dates, day, head, days, settings):
     return dict(baseDate=str(base_day), baseCommit=base['commit'], **measure(changed, head['assemblies'], settings))
 
 
-def dates_in(directory):
-    dates = []
-    for path in directory.glob('*.json'):
-        try:
-            day = date.fromisoformat(path.stem)
-        except ValueError:
-            continue
-        if str(day) == path.stem:
-            dates.append(day)
-    return sorted(dates)
+def measure_day(repo, out, dates, day, settings):
+    head, error = snapshot(out, day, settings)
+    windows = {str(days): {'reason': error} if error else window(repo, out, dates, day, head, days, settings)
+               for days in WINDOWS}
+    return dict(date=str(day), commit=head.get('commit'), collector_version=VERSION, windows=windows)
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--repo', required=True, type=Path)
-    parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--from', dest='start', type=date.fromisoformat)
-    parser.add_argument('--to', dest='end', type=date.fromisoformat)
-    parser.add_argument('--redo', action='store_true')
-    target.add_arg(parser)
-    args = parser.parse_args()
-    if args.start and args.end and args.start > args.end:
-        parser.error('--from must precede or equal --to')
-    if git(args.repo, 'rev-parse', '--git-dir').returncode:
-        parser.error('--repo must name a Git repository')
-    dates = dates_in(args.out / 'coverage')
-    if not dates:
-        print('No stored coverage snapshots')
-        return
-    directory = args.out / 'changes'
-    existing = dates_in(directory)
-    if args.start or args.end:
-        selected = [day for day in dates if (not args.start or day >= args.start) and (not args.end or day <= args.end)]
-    elif not existing:
-        selected = dates[-1:]
-    else:
-        selected = [day for day in dates if day > existing[-1]]
-        if args.redo and existing[-1] in dates:
-            selected.insert(0, existing[-1])
-    settings = target.load(args.target)
-    for day in selected:
-        dest = directory / f'{day}.json'
-        if dest.exists() and not args.redo:
-            continue
-        head, error = snapshot(args.out, day, settings)
-        windows = {str(days): {'reason': error} if error else window(args.repo, args.out, dates, day, head, days, settings)
-                   for days in WINDOWS}
-        record = dict(date=str(day), commit=head.get('commit'), collector_version=VERSION, windows=windows)
-        directory.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(dir=directory) as staging:
-            staged = Path(staging) / dest.name
-            staged.write_text(json.dumps(record, separators=(',', ':')) + '\n', encoding='utf-8')
-            staged.replace(dest)
-        print(f'{day}: ' + ', '.join(f'{key}d {value.get("reason", "collected")}' for key, value in windows.items()))
+    collect(__doc__, 'coverage', 'changes', measure_day)
 
 
 if __name__ == '__main__':

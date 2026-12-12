@@ -11,6 +11,8 @@ GitHub Pages serves [the dashboard](docs/index.html) from `docs/` on `main`. Ope
 The overview loads a single summary. Switch between 7 and 28 days, then open a section for its score, coverage and size history. **Files** links directly to the first uncovered changed line at the measured commit. The historical charts load by topic. **Data sources** lists the last observation for each producer and explains missing measurements.
 
 - **Changes** count added and replacement lines still present at the newer commit. A line enters the coverage denominator only if the unit suite measured it. Unmatched files, comments and other unmeasured lines stay out. Razor and C# are shown separately. A miss can also mean that a view is exercised only by browser or integration tests.
+- **Code survival** follows a week's net production additions, including replacements, and counts how many lines are unchanged 7 or 28 days later. The two windows follow different weeks of additions. Check the dates above the table before interpreting the percentages. Detected file renames preserve unchanged lines. Reformatting and moving a block between files can register as rework, and edits restored by the final snapshot count as surviving. Use the section breakdown to investigate rewrites.
+- **Hidden coupling** finds sections edited together in at least three non-merge commits without a direct project reference or Reforge service edge in either direction at the end of the window. It counts production edits, folds contracts into their sections and ignores Base, Web, Analyzers and commits spanning more than five eligible sections. Pairs rank by the share of commits touching either section that changed both. Follow the sample commits to see whether a feature explains the overlap. The collector reads literal project references without evaluating MSBuild conditions or imports.
 - **Score per 1,000 lines** divides total Reforge score by Reforge production lines. Compare it with the raw score and its surface and implementation components. The overview uses the continuous run with matching Reforge version, configuration hash and token source inside the selected window. A shorter run is labelled with its actual dates. The section change tables apply the same check over at most 30 days.
 - **Section dependencies** compare directed service edges at those two snapshots. Base is excluded and target renames are folded first. A two-way connection is a pair with both directions present. Counts on edges are static call sites.
 - **CI** shows startup failures, failures, cancellations and skipped runs separately. The denominator is all completed runs. The job summary includes days with no observed completions. Older records lack workflow attribution for startup failures. New duration percentiles are nearest-rank statistics for individual days, computed on runs with valid start and update times.
@@ -28,6 +30,7 @@ The overview loads a single summary. Switch between 7 and 28 days, then open a s
 | `data/actions/<date>.json` | `collect/actionstats.py` records workflow outcomes, elapsed durations, daily p50/p90 and re-runs. It revisits the latest saved day to pick up late completions. |
 | `data/coverage/YYYY-MM-DD.json` | `collect/coverage.py` via the reforge driver: unit-test bitmaps per source file, reused for the same commit and compatible suite on a successful run (`--retest` recomputes). |
 | `data/changes/<date>.json` | `collect/change_coverage.py` compares a coverage commit to snapshots 7 and 28 days earlier. It needs a local Git clone and cached coverage only. |
+| `data/evolution/<date>.json` | `collect/evolution.py` uses Git and Reforge snapshots for production line survival by section and the ten highest-ranked pairs that change together. |
 | `data/reforge/YYYY-MM-DD.json` | `collect/reforgehist.py`: build, unit tests with coverage, `reforge snapshot --by-assembly` rows (default config, exact tokens when a key is present) a slim `surface-score` (totals, by rule, edges), the solution-wide `reforge snapshot` row (reach, core, cycles, fan-out, class sizes) and the top ten classes and methods from `reforge health`. `token-cache.txt` beside them is the shared exact-token cache. |
 | `data/surface/<date>-<sha>-reforge<ver>.json` | Three archived manual surface-score readings on older reforge versions. Kept as records; the page no longer draws them, since `data/reforge/` carries the same figures per day on one version. |
 | `data/runtime/files/<date>.json` | `collect/filestats.py`: runtime data, not code. Uploads on the production server per UTC day, total and by folder (count, bytes), from Humans' public `/api/stats/files?asOfDate=`. Asks only for missing days through yesterday; a day counts files present at its end by write time, so later deletions are missing. |
@@ -55,6 +58,9 @@ python3 collect/collect.py --repo ../Humans --out data --from 2026-10-20 --to 20
 # changed-line coverage, latest day on first run, then newer snapshots only
 python3 collect/change_coverage.py --repo ../Humans --out data
 
+# code survival and hidden coupling, same date selection using Reforge snapshots
+python3 collect/evolution.py --repo ../Humans --out data
+
 # validate, render and open locally
 python3 -m unittest discover -s tests
 python3 site/build.py
@@ -80,6 +86,7 @@ python3 collect/prstats.py     --target $T/target.yml --repo ../Burn.Camp --out 
 python3 collect/actionstats.py --target $T/target.yml --out $T/data
 python3 collect/reforgehist.py --target $T/target.yml --repo ../Burn.Camp --out $T/data
 python3 collect/change_coverage.py --target $T/target.yml --repo ../Burn.Camp --out $T/data
+python3 collect/evolution.py    --target $T/target.yml --repo ../Burn.Camp --out $T/data
 python3 site/build.py          --target $T/target.yml --data $T/data --docs $T/docs
 python3 -m http.server -d $T/docs   # then open http://localhost:8000
 ```

@@ -1,7 +1,7 @@
 // Each dataset is docs/data/<key>.json, written by site/build.py.
 const topics = {
-  growth: ['statsCols', 'stats', 'modules', 'git', 'churn'],
-  cleanup: ['refCols', 'ref', 'modules', 'reachTop', 'semDeps'],
+  growth: ['statsCols', 'stats', 'modules', 'git', 'churn', 'evolution'],
+  cleanup: ['refCols', 'ref', 'modules', 'reachTop', 'semDeps', 'evolution'],
   assembly: ['stats','secDays','statsSeconds','secFailed','changes','top','topFiles'],
   flow: ['git','prs'], ci: ['actions'], files: ['files']
 };
@@ -113,7 +113,7 @@ function render(){
   line('c-mig', L, [{label:'Migration lines', data:lv(r=>r.mig), slot:1, fill:true}], {log:true});
   line('c-cmt', L, [{label:'Comment share', data:lv(r=>r.cscmt==null? null : r.cscmt/r.cs), slot:1}], {yfmt:pct});
   line('c-docratio', L, [{label:'MD lines per app line', data:lv(r=>r.md/r.app), slot:1}]);
-  renderChurn(); renderWritten();
+  renderChurn(); renderWritten(); renderEvolution('c-survival', 'survival');
   line('c-lpc', L, [{label:'App lines per class', data:lv(r=>r.app/r.classes), slot:1}]);
   // One bar per UTC week (Monday start): last level of the week minus last level of the week before. The repo starts empty, so week one counts from zero.
   const wkEnd={}; S.forEach(r=>{wkEnd[weekOf(r.date)]=r.app+r.test;});
@@ -123,7 +123,24 @@ function render(){
   bars('c-weekly', WL, [{label:'Net lines', data:wk.map(r=>r.v), extra:wk.map(r=>r.partial?'week to date':''), colors:wk.map(r=>r.v>=0?theme().s[0]:theme().bad)}]);
 }
 
+function renderEvolution(id,key){
+  const T=tl(D.evolution);
+  const isSurvival=key==='survival';
+  document.getElementById(id).closest('.panel').hidden=!T.L.length;
+  if(!T.L.length)return;
+  const series=['7','28'].map(days=>({
+    label:days+' days',
+    data:T.level(d=>{
+      const value=d[key+days];
+      if(!isSurvival)return value??null;
+      return value?.[1]?value[0]/value[1]:null;
+    })
+  }));
+  line(id,T.L,series,{spanGaps:false,...(isSurvival?{yfmt:pct,y:{max:1}}:{})});
+}
+
 function renderArchitecture(){
+  renderEvolution('d-pairs','pairs');
   const TR=tl(R,'commit_date'), RR=TR.row();
   const one=(key,label,yfmt,extraKey,slot=2,log=false)=>line('r-'+key, TR.L, [{label, data:TR.level(x=>x[key]), extra:extraKey? RR.map(x=>x? String(x[extraKey]).replace(/^src\/(Sections\/)?/,'') : '') : null, slot}], {yfmt, log});
   one('avg_reach','Avg reach'); one('p95_reach','p95 reach'); one('max_reach','Max reach',null,'max_reach_file',2,true);

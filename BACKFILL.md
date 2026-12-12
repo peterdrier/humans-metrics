@@ -56,25 +56,34 @@ Missing or incompatible records cause a fresh test run. `--retest` forces one.
 A failed retest leaves the previous good cache in place and records the
 failure on that day's Reforge record.
 
-## Changed-line coverage
+## Changed-line coverage, code survival and hidden coupling
 
-After any coverage changes, regenerate the affected dates and the windows
-that use them as baselines. This step reads Git objects and stored coverage
-only. It does not check out any files, run the tests or call an API.
+After collecting coverage and Reforge snapshots, regenerate the affected
+dates and any later windows that use them. These commands read stored
+snapshots and the full Git history without checking out files, building
+the application or calling an API.
 
 ```bash
 # Whole series, when ready
 python3 collect/change_coverage.py --repo ../Humans --out data --from 2026-02-04 --redo
+python3 collect/evolution.py --repo ../Humans --out data --from 2026-02-04 --redo
 python3 site/build.py
 ```
 
-For a bounded rerun, add `--to YYYY-MM-DD`. With no dates the collector
-starts at the latest coverage snapshot on its first run, then only visits
-newer dates. For each 7- and 28-day comparison it uses the last available
-coverage snapshot at or before the cutoff, up to seven days earlier.
-Missing baselines, invalid tests, mismatched commits and divergent Git
-history produce an unavailable window with a reason. The first days of a
-project naturally have no baseline.
+For a bounded rerun, add `--to YYYY-MM-DD`. Without dates each collector
+starts with its latest snapshot on the first run, then visits newer dates.
+Each baseline uses the last available snapshot at or before its cutoff,
+up to seven days earlier. Missing baselines and divergent history produce
+an unavailable window. Invalid tests or mismatched commits also exclude
+the affected coverage comparisons.
+
+Changed-line coverage uses dates in `data/coverage`. Code survival and
+hidden coupling use commits in `data/reforge` and write `data/evolution`.
+Coupling needs a complete dependency graph on the reporting date and a
+baseline 7 or 28 days earlier. Survival also needs a snapshot a week before
+that baseline to identify the added lines. Expect gaps at the beginning
+of the series until enough history exists. Rerun these steps after filling
+gaps so that older windows pick up the closest eligible snapshots.
 
 ## Adding the structure step to older records
 

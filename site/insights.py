@@ -162,6 +162,41 @@ def changes_summary(root, records, coverage):
     return latest, history
 
 
+def evolution_summary(root, records):
+    """Keep the trends compact and reject data computed against replaced snapshots."""
+    history, latest = [], None
+    for path in sorted((root / 'evolution').glob('????-??-??.json')):
+        day = json.loads(path.read_bytes())
+        key = day['date']
+        head = records.get(key)
+        if not head or day['commit'] != head['commit']:
+            continue
+        point = dict(date=key)
+        for period, row in day['windows'].items():
+            if 'reason' in row:
+                continue
+            if records.get(row['baseDate'], {}).get('commit') != row['baseCommit']:
+                day['windows'][period] = dict(reason='The start snapshot changed. Recompute this window.')
+                continue
+            retention, pairs = row['survival'], row['coupling']
+            if 'reason' not in retention:
+                if records.get(retention['fromDate'], {}).get('commit') != retention['fromCommit']:
+                    row['survival'] = dict(reason='The origin snapshot changed. Recompute this window.')
+                else:
+                    point['survival' + period] = [retention['survived'], retention['added']]
+                    # The complete per-section breakdown stays in the source record.
+                    retention['sections'].sort(key=lambda s: (s['survived'] - s['added'], s['section']))
+                    retention['sections'] = retention['sections'][:5]
+            if (day.get('reforge_version') != head.get('reforge_version')
+                    or day.get('config_hash') != head.get('config_hash') or head.get('edges') is None):
+                row['coupling'] = dict(reason='The dependency graph is missing or has changed.')
+            elif 'reason' not in pairs:
+                point['pairs' + period] = pairs['pairCount']
+        history.append(point)
+        latest = day
+    return latest, history
+
+
 def ci_summary(actions, window):
     if not actions:
         return None
@@ -224,8 +259,10 @@ def overview(data, target, records, datasets):
     coverage = test_summary(root, records, target)
     changes, history = changes_summary(root, records, coverage)
     datasets['changes'] = history
+    by_date = {d['date']: d for d in records}
+    evolution, datasets['evolution'] = evolution_summary(root, by_date)
     sources = {k: datasets[k][-1]['date'] if datasets[k] else None
-               for k in ('git', 'churn', 'prs', 'actions', 'files', 'secDays', 'changes')}
+               for k in ('git', 'churn', 'prs', 'actions', 'files', 'secDays', 'changes', 'evolution')}
     sources.update(stats=datasets['generated'], coverage=coverage.get('date'))
     cursor, raw = root / 'prs' / 'cursor.json', root / 'prs' / 'raw.jsonl'
     updated = json.loads(cursor.read_bytes()).get('pr_updated') if cursor.exists() else None
@@ -234,7 +271,6 @@ def overview(data, target, records, datasets):
         with raw.open(encoding='utf-8') as stream:
             pulls = [json.loads(line) for line in stream if line.strip()]
     windows = {}
-    by_date = {d['date']: d for d in records}
     for window in (7, 28):
         score = score_summary(days, window)
         windows[str(window)] = dict(
@@ -245,7 +281,7 @@ def overview(data, target, records, datasets):
     regime = comparable(days, 30)
     rules = [d for d in regime if d.get('byRule')]
     return dict(repo=target.get('gh'), sources=sources, windows=windows, coverage=coverage,
-                changes=changes, version=last.get('version'), config=last.get('config'),
+                changes=changes, evolution=evolution, version=last.get('version'), config=last.get('config'),
                 tokens=last.get('tokSrc'), failed=[r['date'] for r in datasets['secFailed']],
                 scoreBase=regime[0]['date'] if len(regime) > 1 else None,
                 ruleBase=rules[0]['date'] if len(rules) > 1 else None)

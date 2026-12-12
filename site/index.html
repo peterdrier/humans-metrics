@@ -91,6 +91,7 @@
     <div class="panel"><h3>Times written</h3><p class="why">Lines ever added per line in the tree now (1 + deleted / now), from every non-merge commit on main. Production is src/ code (.cs .cshtml .js .ts .css); migrations, generated and vendored files left out.</p><div class="ph"><canvas id="c-written"></canvas></div><div class="legend" id="l-written"></div></div>
     <div class="panel"><h3>Lines per class</h3><p class="why">Average app lines per declared class. Falling means smaller units.</p><div class="ph"><canvas id="c-lpc"></canvas></div></div>
     <div class="panel"><h3>Net growth per week</h3><p class="why">App plus test lines added net, one bar per UTC week (Monday start). The last bar is the week to date.</p><div class="ph"><canvas id="c-weekly"></canvas></div></div>
+    <div class="panel"><h3>Code survival</h3><p class="why">Share of a week's production additions still unchanged at least 7 or 28 days later. The date is the observation day. A gap means there was no usable comparison.</p><div class="ph"><canvas id="c-survival"></canvas></div><div class="legend" id="l-survival"></div></div>
   </div>
 </section>
 
@@ -136,6 +137,7 @@
   <div class="grid">
     <div class="panel"><h3>Modules and edges</h3><p class="why">Assemblies under src and the edges between them.</p><div class="ph"><canvas id="d-edges"></canvas></div><div class="legend" id="l-edges"></div></div>
     <div class="panel"><h3>Graph density</h3><p class="why">Edges divided by n(n-1). Base and Analyzers are left out.</p><div class="ph"><canvas id="d-density"></canvas></div></div>
+    <div class="panel"><h3>Hidden coupling candidates</h3><p class="why">Pairs changed together in at least three non-merge commits with no direct compile or service edge. Broad edits are excluded. Higher commit volume can surface more pairs.</p><div class="ph"><canvas id="d-pairs"></canvas></div><div class="legend" id="l-pairs"></div></div>
     <div class="panel"><h3>Fan-out per module</h3><p class="why">Average and maximum outgoing references. Hover the max for the module.</p><div class="ph"><canvas id="d-fanout"></canvas></div><div class="legend" id="l-fanout"></div></div>
     <div class="panel"><h3>Max fan-in</h3><p class="why">The most referenced non-Base assembly. Hover for its name.</p><div class="ph"><canvas id="d-fanin"></canvas></div></div>
     <div class="panel xtall"><h3>Who references whom, today</h3><p class="why">Out-degree (orange, references made) and in-degree (blue, referenced by) per assembly, Contracts projects separate.</p><div class="ph"><canvas id="d-today"></canvas></div><div class="legend" id="l-today"></div></div>

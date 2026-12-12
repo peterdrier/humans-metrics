@@ -19,6 +19,7 @@ The data contract (overview.js reads the summary, app.js fetches datasets by top
   meta              the target's timeline marks (split date, events, series start dates)
   overview          compact, independently dated code, coverage, CI and review summaries
   changes           changed-line coverage history, [covered, measured] for each window
+  evolution         surviving / added line counts and hidden coupling pair counts by window
 """
 import argparse, csv, glob, json, os, re, shutil, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
