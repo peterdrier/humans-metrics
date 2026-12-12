@@ -14,6 +14,7 @@ test_filter: 'FullyQualifiedName!~Humans.Integration.Tests'      # dotnet test -
 surface_args: []                                                 # extra reforge surface-score flags, e.g. [--allow-degraded]
 renames:   # old section name -> current; the page folds the old series into the new name
   GoogleIntegration: Google
+  AuditLog: Audit
 lanes: ../collect/lanes.yml                                      # relative to this file
 page:   # timeline marks on the page
   split: '2026-08-08'

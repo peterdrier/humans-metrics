@@ -48,10 +48,42 @@ the range it was told to.
 
 ## Rescoring a range after a reforge release
 
-Same command with `--redo`. Coverage and exact tokens are reused from
-`data/coverage/` and the cache, so a rescore costs the build plus two reforge
-passes. `--retest` forces the tests to run again (only when the test runner or
-the coverage tool changes).
+Same command with `--redo`. A rescore reuses exact tokens and a successful
+coverage report for the exact commit, test filter and assembly prefixes.
+Legacy reports without settings are reusable only for the original Humans
+suite when their pass, failure and measured line counts can be verified.
+Missing or incompatible records cause a fresh test run. `--retest` forces one.
+A failed retest leaves the previous good cache in place and records the
+failure on that day's Reforge record.
+
+## Changed-line coverage, code survival and hidden coupling
+
+After collecting coverage and Reforge snapshots, regenerate the affected
+dates and any later windows that use them. These commands read stored
+snapshots and the full Git history without checking out files, building
+the application or calling an API.
+
+```bash
+# Whole series, when ready
+python3 collect/change_coverage.py --repo ../Humans --out data --from 2026-02-04 --redo
+python3 collect/evolution.py --repo ../Humans --out data --from 2026-02-04 --redo
+python3 site/build.py
+```
+
+For a bounded rerun, add `--to YYYY-MM-DD`. Without dates each collector
+starts with its latest snapshot on the first run, then visits newer dates.
+Each baseline uses the last available snapshot at or before its cutoff,
+up to seven days earlier. Missing baselines and divergent history produce
+an unavailable window. Invalid tests or mismatched commits also exclude
+the affected coverage comparisons.
+
+Changed-line coverage uses dates in `data/coverage`. Code survival and
+hidden coupling use commits in `data/reforge` and write `data/evolution`.
+Coupling needs a complete dependency graph on the reporting date and a
+baseline 7 or 28 days earlier. Survival also needs a snapshot a week before
+that baseline to identify the added lines. Expect gaps at the beginning
+of the series until enough history exists. Rerun these steps after filling
+gaps so that older windows pick up the closest eligible snapshots.
 
 ## Adding the structure step to older records
 
