@@ -9,9 +9,8 @@ Per day, in order; a step that fails marks the record and stops the day:
                 suite excluded; failing tests are recorded, not fatal. The report
                 is reduced to data/coverage/<date>.json (collect/coverage.py,
                 generated code dropped) and that reduced report is what reforge
-                scores, on this run and on every later rescore (reused unless
-                --retest is passed: coverage depends on the Humans commit, not
-                on reforge)
+                scores after a successful test run. Rescores reuse coverage for
+                the same commit and test settings unless --retest is passed.
   3. snapshot   reforge snapshot --by-assembly --format json --coverage <merged>
                 with --count-tokens when ANTHROPIC_API_KEY is set, sharing the
                 token cache at data/reforge/token-cache.txt
@@ -40,7 +39,8 @@ fanOut}]}, top_files_version, seconds: {...}}
 --fill-top-files adds top_files to records that lack it, from a no-score
 by-assembly pass (no build, no rescore of the rows already stored).
 """
-import argparse, collections, datetime as dt, glob, json, os, re, shutil, subprocess, sys, time
+import argparse, collections, datetime as dt, glob, json, os, re, shutil, subprocess, sys, tempfile, time
+from xml.etree.ElementTree import ParseError
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collect import day_commits, git
 import coverage as covmod
@@ -49,6 +49,104 @@ import target as tgt
 T = tgt.load()   # replaced from --target in main()
 
 VERSION = 1
+COVERAGE_FORMAT = 2
+COVERAGE_TOOL = 'dotnet-coverage'
+HUMANS_COVERAGE_SETTINGS = dict(
+    test_filter='FullyQualifiedName!~Humans.Integration.Tests',
+    coverage_prefixes=['Humans', 'Profiles'],
+)
+
+
+def successful_tests(tests):
+    return (
+        type(tests.get('exit')) is int and tests['exit'] == 0
+        and type(tests.get('failed')) is int and tests['failed'] == 0
+        and type(tests.get('passed')) is int and tests['passed'] > 0
+        and not tests.get('error')
+    )
+
+
+def load_coverage_cache(path, commit, settings):
+    try:
+        with open(path, encoding='utf-8') as stream:
+            doc = json.load(stream)
+        if not isinstance(doc, dict) or doc.get('commit') != commit:
+            return None
+        if not re.fullmatch(r'[0-9a-f]{40}(?:[0-9a-f]{24})?', commit):
+            return None
+        if doc.get('format') != COVERAGE_FORMAT or doc.get('tool') != COVERAGE_TOOL:
+            return None
+        if 'coverage_settings' in doc:
+            if doc['coverage_settings'] != settings:
+                return None
+        elif T.get('gh') != 'peterdrier/Humans' or settings != HUMANS_COVERAGE_SETTINGS:
+            return None
+        tests = doc.get('tests')
+        if not isinstance(tests, dict) or not successful_tests(tests) or not isinstance(doc.get('assemblies'), dict):
+            return None
+        covered, lines = covmod.totals(doc)
+        if not lines or (covered, lines) != (tests.get('covered'), tests.get('lines')):
+            return None
+        return doc
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError):
+        return None
+
+
+def save_coverage_cache(path, doc):
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=os.path.dirname(path), delete=False) as stream:
+            temporary_path = stream.name
+            json.dump(doc, stream, separators=(',', ':'))
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path and os.path.exists(temporary_path):
+            os.unlink(temporary_path)
+
+
+def collect_coverage(rec, sln, tree, env, cache_path, retest):
+    settings = dict(test_filter=T.get('test_filter') or '', coverage_prefixes=T['coverage_prefixes'])
+    doc = None if retest else load_coverage_cache(cache_path, rec['commit'], settings)
+    cov = os.path.join(tree, 'coverage.reduced.xml')
+    if doc is not None:
+        source = 'cache' if 'coverage_settings' in doc else 'legacy-cache'
+        rec['tests'] = {**doc['tests'], 'reused': True, 'coverage_source': source}
+        covmod.materialize(doc, cov)
+        return cov
+
+    raw_coverage = os.path.join(tree, 'coverage.cobertura.xml')
+    inner = f'dotnet test "{sln}" --no-build -c Release -v quiet --blame-hang-timeout 5m'
+    if settings['test_filter']:
+        inner += f' --filter "{settings["test_filter"]}"'
+    p, seconds = run([COVERAGE_TOOL, 'collect', '-f', 'cobertura', '-o', raw_coverage, inner], tree, env)
+    totals = collections.Counter()
+    for line in p.stdout.splitlines():   # one Passed!/Failed! line per test assembly
+        for label, count in re.findall(r'(Failed|Passed|Skipped):\s+(\d+)', line):
+            totals[label.lower()] += int(count)
+    tests = rec['tests'] = dict(exit=p.returncode, seconds=seconds, coverage_source='unavailable', **totals)
+    if not successful_tests(tests):
+        tests['error'] = 'The test run did not complete successfully.\n' + (p.stdout + p.stderr)[-1000:]
+        return None
+    if not os.path.exists(raw_coverage):
+        tests['error'] = 'No coverage report was produced.\n' + (p.stdout + p.stderr)[-1000:]
+        return None
+
+    prefixes = tuple(settings['coverage_prefixes'])
+    try:
+        assemblies = covmod.reduce(raw_coverage, keep=lambda n: n.startswith(prefixes) and '.Tests' not in n)
+    except (OSError, ParseError, ValueError, IndexError) as error:
+        tests['error'] = f'Invalid coverage report: {error}'
+        return None
+    doc = dict(date=rec['date'], commit=rec['commit'], tool=COVERAGE_TOOL, format=COVERAGE_FORMAT,
+               coverage_settings=settings, tests=tests, assemblies=assemblies)
+    tests['covered'], tests['lines'] = covmod.totals(doc)
+    if not tests['lines']:
+        tests['error'] = 'No coverage lines matched the configured assembly prefixes.'
+        return None
+    covmod.materialize(doc, cov)
+    tests['coverage_source'] = 'collected'
+    save_coverage_cache(cache_path, doc)
+    return cov
 
 def run(cmd, cwd, env=None, timeout=7200):
     t = time.time()
@@ -140,26 +238,10 @@ def collect_day(repo, commit, date, outdir, reforge, tests, key, retest=False):
         if p.returncode: rec['build'] = 'failed'; rec['build_error'] = (p.stdout + p.stderr)[-2000:]; return rec
         rec['build'] = 'ok'
         cov = None
-        covdir = os.path.join(os.path.dirname(outdir), 'coverage'); os.makedirs(covdir, exist_ok=True)
-        covj = os.path.join(covdir, f'{date}.json')
-        if tests and os.path.exists(covj) and not retest:
-            doc = json.load(open(covj)); rec['tests'] = {**doc['tests'], 'reused': True}
-            cov = os.path.join(tree, 'coverage.cobertura.xml'); covmod.materialize(doc, cov)
-        elif tests:
-            covf = os.path.join(tree, 'coverage.cobertura.xml')
-            inner = f'dotnet test {sln} --no-build -c Release -v quiet --blame-hang-timeout 5m' + (f" --filter {T['test_filter']}" if T.get('test_filter') else '')
-            p, s = run(['dotnet-coverage', 'collect', '-f', 'cobertura', '-o', covf, inner], tree, env)
-            tot = collections.Counter()
-            for l in p.stdout.splitlines():   # one Passed!/Failed! line per test assembly
-                for k, v in re.findall(r'(Failed|Passed|Skipped):\s+(\d+)', l): tot[k.lower()] += int(v)
-            rec['tests'] = dict(exit=p.returncode, seconds=s, **tot)
-            if os.path.exists(covf):
-                doc = dict(date=date, commit=commit, tool='dotnet-coverage', format=2, tests=rec['tests'],
-                           assemblies=covmod.reduce(covf, keep=lambda n: n.startswith(tuple(T['coverage_prefixes'])) and '.Tests' not in n))
-                rec['tests']['covered'], rec['tests']['lines'] = covmod.totals(doc)
-                json.dump(doc, open(covj, 'w'), separators=(',', ':'))
-                cov = os.path.join(tree, 'coverage.reduced.xml'); covmod.materialize(doc, cov)   # score the same reduced report a rescore will reuse
-            else: rec['tests']['error'] = (p.stdout + p.stderr)[-1000:]
+        if tests:
+            covdir = os.path.join(os.path.dirname(outdir), 'coverage')
+            os.makedirs(covdir, exist_ok=True)
+            cov = collect_coverage(rec, sln, tree, env, os.path.join(covdir, f'{date}.json'), retest)
         cmd = [reforge, 'snapshot', '--solution', sln, '--by-assembly', '--format', 'json']
         if cov: cmd += ['--coverage', cov]
         if key: cmd += ['--count-tokens']
@@ -187,7 +269,7 @@ def main():
     ap.add_argument('--days', nargs='*', help='explicit days instead of a range')
     ap.add_argument('--forward', action='store_true', help='oldest first (default newest first)')
     ap.add_argument('--redo', action='store_true', help='recollect days that already have a record')
-    ap.add_argument('--no-tests', action='store_true'); ap.add_argument('--retest', action='store_true', help='rerun tests even when data/coverage has the day'); ap.add_argument('--reforge', default='reforge')
+    ap.add_argument('--no-tests', action='store_true'); ap.add_argument('--retest', action='store_true', help='rerun tests even when compatible coverage is cached'); ap.add_argument('--reforge', default='reforge')
     ap.add_argument('--fill', action='store_true', help='add the structure step (snapshot row, top lists) to existing records in the range that lack it; no build')
     ap.add_argument('--fill-top-files', action='store_true', help='add top_files to existing records in the range that lack it; no build, rows untouched')
     tgt.add_arg(ap)

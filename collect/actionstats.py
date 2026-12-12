@@ -1,55 +1,148 @@
 #!/usr/bin/env python3
-"""Actions producer: one data/actions/<date>.json per day with workflow runs.
+"""Collect daily GitHub Actions workflow runs by UTC creation date.
 
-Runs are listed per day with the API's `created` filter (a single listing
-stops at 1000 results; the busiest day so far had about 600). Duration is updated_at minus run_started_at; billable
-minutes need one call per run and are not collected.
+GitHub lists at most 1,000 results per filtered search. Split busy days into
+smaller time ranges to collect all completed runs. Duration measures elapsed
+wall time from run_started_at to updated_at. Billable minutes are not collected.
 
-Record: {date, collector_version, runs, conclusions: {success, failure,
-cancelled, ...}, reruns, events: {pull_request, push, schedule, ...},
-workflows: {name: {runs, failure, success, duration_s}}}
-
-`success` per workflow is recorded from 2026-08-01 on; earlier records have only `failure`, which cannot tell a
-pass from a cancelled or skipped run.
+Version 2 preserves the daily totals and per-workflow success and failure
+counts. Each workflow adds all conclusions, the number of valid duration
+samples, and nearest-rank p50 and p90 durations in seconds. A workflow with
+no valid duration samples has null percentiles.
 """
-import argparse, collections, datetime as dt, json, os, sys
+import argparse
+from collections import Counter
+import datetime as dt
+from itertools import islice
+import json
+from math import ceil
+import os
+from pathlib import Path
+import sys
+import tempfile
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from prstats import paged, iso
+from prstats import iso, paged
 import target as tgt
 
-VERSION = 1
+VERSION = 2
+SEARCH_LIMIT = 1000
+SECOND = dt.timedelta(seconds=1)
+DAY = dt.timedelta(days=1)
+
+
+def runs_in_range(repo, start, end):
+    created = f'{start.isoformat()}Z..{end.isoformat()}Z'
+    runs = list(islice(paged(f'/repos/{repo}/actions/runs', created=created,
+                           status='completed', key='workflow_runs'), SEARCH_LIMIT))
+    if len(runs) < SEARCH_LIMIT:
+        return runs
+    if start == end:
+        raise RuntimeError(f'Actions search reached {SEARCH_LIMIT} runs at {start.isoformat()}Z')
+
+    midpoint = start + ((end - start) // SECOND // 2) * SECOND
+    return runs_in_range(repo, start, midpoint) + runs_in_range(repo, midpoint + SECOND, end)
+
+
+def wall_seconds(run):
+    started = run.get('run_started_at')
+    updated = run.get('updated_at')
+    if not started or not updated:
+        return None
+    try:
+        elapsed = (iso(updated) - iso(started)).total_seconds()
+    except (TypeError, ValueError):
+        return None
+    return int(elapsed) if elapsed >= 0 else None
+
+
+def day_record(day, runs):
+    conclusions = Counter()
+    events = Counter()
+    workflows = {}
+    reruns = 0
+    count = 0
+    for run in runs:
+        if run['created_at'][:10] != day:
+            continue
+        count += 1
+        conclusion = run['conclusion'] or 'none'
+        conclusions[conclusion] += 1
+        reruns += run['run_attempt'] > 1
+        events[run['event']] += 1
+
+        workflow = workflows.setdefault(run['name'], (Counter(), []))
+        outcomes, durations = workflow
+        outcomes[conclusion] += 1
+        duration = wall_seconds(run)
+        if duration is not None:
+            durations.append(duration)
+
+    summaries = {}
+    for name, (outcomes, durations) in sorted(workflows.items()):
+        durations.sort()
+        samples = len(durations)
+        summary = dict(runs=sum(outcomes.values()), failure=outcomes['failure'],
+                       success=outcomes['success'], conclusions=dict(outcomes),
+                       duration_samples=samples,
+                       duration_p50_s=durations[ceil(0.5 * samples) - 1] if samples else None,
+                       duration_p90_s=durations[ceil(0.9 * samples) - 1] if samples else None)
+        if samples:
+            summary['duration_s'] = sum(durations)
+        summaries[name] = summary
+
+    return dict(date=day, collector_version=VERSION, runs=count, conclusions=dict(conclusions),
+                reruns=reruns, events=dict(events), workflows=summaries)
+
+
+def collect(repo, outdir, start, end):
+    records = []
+    day = start
+    while day <= end:
+        start_time = dt.datetime.combine(day, dt.time.min)
+        runs = runs_in_range(repo, start_time, start_time + DAY - SECOND)
+        record = day_record(day.isoformat(), runs)
+        records.append(record)
+        print(f"  {day}: {record['runs']} runs", file=sys.stderr)
+        day += DAY
+
+    # Fetch the complete requested range before updating any saved files.
+    outdir.mkdir(parents=True, exist_ok=True)
+    for record in records:
+        path = outdir / f"{record['date']}.json"
+        if path.exists() and json.loads(path.read_bytes())['runs'] > record['runs']:
+            # Retention can remove completed runs from historical listings.
+            print(f'  {path.stem}: keeping existing record with more runs', file=sys.stderr)
+            continue
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=outdir,
+                                         delete=False) as output:
+            json.dump(record, output, indent=1)
+        tmp = Path(output.name)
+        try:
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
+    print(f'actions: {len(records)} days {start}..{end}', file=sys.stderr)
+
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--out', required=True); ap.add_argument('--gh', help="owner/repo (default: the target's gh)")
-    ap.add_argument('--from', dest='d_from'); ap.add_argument('--to', dest='d_to')
-    tgt.add_arg(ap)
-    a = ap.parse_args()
-    t = tgt.load(a.target); a.gh = a.gh or t['gh']
-    outdir = os.path.join(a.out, 'actions'); os.makedirs(outdir, exist_ok=True)
-    d_to = dt.date.fromisoformat(a.d_to) if a.d_to else dt.date.today() - dt.timedelta(days=1)
-    if not a.d_from:
-        have = sorted(f[:-5] for f in os.listdir(outdir) if f.endswith('.json'))
-        a.d_from = (dt.date.fromisoformat(have[-1]) + dt.timedelta(days=1)).isoformat() if have else t['start']
-    start = dt.date.fromisoformat(a.d_from)
-    days = collections.defaultdict(lambda: dict(runs=0, conclusions=collections.Counter(), reruns=0, events=collections.Counter(),
-                                                workflows=collections.defaultdict(lambda: collections.Counter())))
-    d = start
-    while d <= d_to:
-        e = d
-        for w in paged(f'/repos/{a.gh}/actions/runs', created=f'{d}..{e}', status='completed', key='workflow_runs'):
-            day = w['created_at'][:10]; rec = days[day]
-            rec['runs'] += 1; rec['conclusions'][w['conclusion'] or 'none'] += 1; rec['reruns'] += w['run_attempt'] > 1
-            rec['events'][w['event']] += 1
-            wf = rec['workflows'][w['name']]; wf['runs'] += 1; wf['failure'] += w['conclusion'] == 'failure'; wf['success'] += w['conclusion'] == 'success'
-            if w.get('run_started_at'): wf['duration_s'] += int((iso(w['updated_at']) - iso(w['run_started_at'])).total_seconds())
-        print(f'  {d}..{e}: {sum(days[x]["runs"] for x in days if d.isoformat() <= x <= e.isoformat())} runs', file=sys.stderr)
-        d = e + dt.timedelta(days=1)
-    for day, rec in days.items():
-        json.dump(dict(date=day, collector_version=VERSION, runs=rec['runs'], conclusions=dict(rec['conclusions']), reruns=rec['reruns'],
-                       events=dict(rec['events']), workflows={k: dict(v) for k, v in sorted(rec['workflows'].items())}),
-                  open(os.path.join(outdir, f'{day}.json'), 'w'), indent=1)
-    print(f'actions: {len(days)} days {start}..{d_to}', file=sys.stderr)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--out', required=True)
+    parser.add_argument('--gh', help="owner/repo (default: the target's gh)")
+    parser.add_argument('--from', dest='d_from')
+    parser.add_argument('--to', dest='d_to')
+    tgt.add_arg(parser)
+    args = parser.parse_args()
+    target = tgt.load(args.target)
+    outdir = Path(args.out) / 'actions'
+    end = dt.date.fromisoformat(args.d_to) if args.d_to else dt.datetime.now(dt.timezone.utc).date() - DAY
+    if args.d_from:
+        start = dt.date.fromisoformat(args.d_from)
+    else:
+        have = sorted(outdir.glob('????-??-??.json'))
+        start = dt.date.fromisoformat(have[-1].stem if have else target['start'])
+    collect(args.gh or target['gh'], outdir, start, end)
+
 
 if __name__ == '__main__':
     main()

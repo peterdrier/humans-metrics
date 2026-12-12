@@ -4,7 +4,7 @@
 Usage: build.py [--target targets/humans.yml] [--data data] [--docs docs]. A private target passes its own data and docs dirs.
 The page fetches its data, so open it over HTTP (python3 -m http.server -d docs), not file://.
 
-The data contract (what app.js reads into `D`; its KEYS list must match):
+The data contract (overview.js reads the summary, app.js fetches datasets by topic):
   statsCols/stats   solution-wide daily rows (data/stats/*.json .solution)
   refCols/ref       reforge snapshot rows (data/reforge/*.json .snapshot, else data/seed/reforge-history.csv)
   reachTop          per day, the file of highest reach once composition roots (Section.cs, Program.cs) are dropped
@@ -17,11 +17,14 @@ The data contract (what app.js reads into `D`; its KEYS list must match):
   churn             per day, cumulative added/deleted and current lines per kind (prod, test) from data/churn/*.json
   files             runtime: stored uploads per day, total and by category (data/runtime/files/*.json)
   meta              the target's timeline marks (split date, events, series start dates)
+  overview          compact, independently dated code, coverage, CI and review summaries
+  changes           changed-line coverage history, [covered, measured] for each window
 """
 import argparse, csv, glob, json, os, re, shutil, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'collect'))
 import target as tgt
+import insights
 ap = argparse.ArgumentParser(); tgt.add_arg(ap)
 ap.add_argument('--data', default=os.path.join(ROOT, 'data')); ap.add_argument('--docs', default=os.path.join(ROOT, 'docs'))
 A = ap.parse_args(); T = tgt.load(A.target); DATA = A.data
@@ -168,6 +171,8 @@ D = {'statsCols': stats_cols, 'stats': stats, 'refCols': ref_cols, 'ref': ref, '
      'generated': days[-1]['date'],
      'meta': {'split': T['page'].get('split'), 'splitLabel': T['page'].get('split_label'), 'events': T['page'].get('events', []),
               'gitFrom': T['page'].get('git_from'), 'prsFrom': T['page'].get('prs_from')}}
+D['overview'] = insights.overview(DATA, T, reforge_days, D)
+
 def dump(v, ind=''):
     # Diff-friendly JSON: a container stays on one line when short, else one child per line, so a new day is a new line.
     flat = json.dumps(v, separators=(', ', ': '))
@@ -178,14 +183,14 @@ def dump(v, ind=''):
     return ('[' if isinstance(v, list) else '{') + '\n' + ',\n'.join(sub + i for i in items) + '\n' + ind + (']' if isinstance(v, list) else '}')
 DOCS = A.docs
 os.makedirs(os.path.join(DOCS, 'data'), exist_ok=True)
-for f in ('style.css', 'app.js'):
+for f in ('style.css', 'app.js', 'overview.js'):
     shutil.copyfile(os.path.join(ROOT, 'site', f), os.path.join(DOCS, f))
-html = open(os.path.join(ROOT, 'site', 'index.html')).read()
-last = max(D['generated'], reforge_days[-1]['date']) if reforge_days else D['generated']
+html = open(os.path.join(ROOT, 'site', 'index.html'), encoding='utf-8').read()
+last = max(d for d in D['overview']['sources'].values() if d)
 html = re.sub(r'<div class="eyebrow">[^<]* · [\d-]+ to [\d-]+', lambda m: f'<div class="eyebrow">{T["eyebrow"]} · {days[0]["date"]} to {last}', html)
 html = re.sub(r'<title>[^<]*</title>', f'<title>{T["title"]}</title>', html, count=1)
 html = re.sub(r'<h1>[^<]*</h1>', f'<h1>{T["title"]}</h1>', html, count=1)
-open(os.path.join(DOCS, 'index.html'), 'w').write(html)
+open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(html)
 for stale in set(os.path.splitext(f)[0] for f in os.listdir(os.path.join(DOCS, 'data'))) - set(D):
     os.remove(os.path.join(DOCS, 'data', stale + '.json'))   # a dataset the page no longer reads
 for k, v in D.items():
