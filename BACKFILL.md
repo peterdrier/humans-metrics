@@ -108,8 +108,31 @@ ANTHROPIC_API_KEY="$REFORGE_ANTHROPIC_API_KEY" \
   python3 collect/reforgehist.py --repo ../Humans --out data --from 2026-09-01 --to 2026-09-30
 ```
 
-Use the `reforge` on PATH: the cloud environment installs the latest release
-at `/usr/local/bin/reforge`, so there is no install step. A release exists
+Pinned version: **reforge 0.38.0**. The cloud image can lag a release (Dec 12:
+`/usr/local/bin/reforge` was 0.37.0 while 0.38.0 was out), so every session
+installs the pin beside it and puts it first on PATH, then checks the version
+and refuses to score unless it prints 0.38.x:
+
+```bash
+dotnet tool install reforge --version 0.38.0 --tool-path /opt/reforge-0.38
+export PATH=/opt/reforge-0.38:$PATH:$HOME/.dotnet/tools
+reforge --version | grep -q '^0\.38\.' || { echo "wrong reforge"; exit 1; }
+apt-get update -qq && apt-get install -y cloc                      # collect.py refuses without cloc
+dotnet tool install --global dotnet-coverage
+(cd ../Humans && git fetch --unshallow; git worktree prune)       # unshallow errors if already full: ignore
+```
+
+Run the collector with `setsid nohup ... < /dev/null & disown` and poll the
+log; a plain `&` in a tool call can be killed with the call. A smoke rescore of
+one day (Dec 10, `--redo`) on 0.38.0 took about 27 min cold (build 213 s, snapshot
+523 s, surface 521 s, structure 377 s; tests reused from cache, so the "tests=0"
+log text is the known misprint). Expect 20 to 30 min per day, so a month is long:
+keep committing every few days. The parent of the run prints nothing until a day
+finishes; a leftover `/tmp/rf-<date>` worktree is removed by the driver, or by
+`git -C ../Humans worktree remove --force /tmp/rf-<date>`.
+
+The rest of this section's "use the `reforge` on PATH" text applies after the
+steps above. A release exists
 because something should be measured differently, and every record names the
 version it was scored with (`reforge --version` shows it up front), so the
 page shows which days still need a rescore.
