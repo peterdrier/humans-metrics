@@ -23,6 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Test metric calculations
+        run: python3 -m unittest discover -s tests
+
       - name: Clone Humans (full history)
         run: git clone --quiet https://github.com/peterdrier/Humans.git ../Humans
 
@@ -82,6 +85,7 @@ jobs:
           python3 collect/filestats.py --out data || echo 'file stats unavailable; skipped'
           export PATH="$HOME/.dotnet/tools:$PATH"
           python3 collect/reforgehist.py --repo ../Humans --out data --forward
+          python3 collect/change_coverage.py --repo ../Humans --out data
 
       - name: Build page
         run: python3 site/build.py

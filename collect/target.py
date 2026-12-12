@@ -6,7 +6,8 @@ DEFAULT = os.path.join(ROOT, 'targets', 'humans.yml')
 
 def load(path=None):
     path = os.path.abspath(path or DEFAULT)
-    t = yaml.safe_load(open(path))
+    with open(path, encoding='utf-8') as stream:
+        t = yaml.safe_load(stream)
     t['lanes'] = os.path.join(os.path.dirname(path), t['lanes'])
     t['start'] = str(t['start'])
     return t

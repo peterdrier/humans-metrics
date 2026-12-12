@@ -48,10 +48,33 @@ the range it was told to.
 
 ## Rescoring a range after a reforge release
 
-Same command with `--redo`. Coverage and exact tokens are reused from
-`data/coverage/` and the cache, so a rescore costs the build plus two reforge
-passes. `--retest` forces the tests to run again (only when the test runner or
-the coverage tool changes).
+Same command with `--redo`. A rescore reuses exact tokens and a successful
+coverage report for the exact commit, test filter and assembly prefixes.
+Legacy reports without settings are reusable only for the original Humans
+suite when their pass, failure and measured line counts can be verified.
+Missing or incompatible records cause a fresh test run. `--retest` forces one.
+A failed retest leaves the previous good cache in place and records the
+failure on that day's Reforge record.
+
+## Changed-line coverage
+
+After any coverage changes, regenerate the affected dates and the windows
+that use them as baselines. This step reads Git objects and stored coverage
+only. It does not check out any files, run the tests or call an API.
+
+```bash
+# Whole series, when ready
+python3 collect/change_coverage.py --repo ../Humans --out data --from 2026-02-04 --redo
+python3 site/build.py
+```
+
+For a bounded rerun, add `--to YYYY-MM-DD`. With no dates the collector
+starts at the latest coverage snapshot on its first run, then only visits
+newer dates. For each 7- and 28-day comparison it uses the last available
+coverage snapshot at or before the cutoff, up to seven days earlier.
+Missing baselines, invalid tests, mismatched commits and divergent Git
+history produce an unavailable window with a reason. The first days of a
+project naturally have no baseline.
 
 ## Adding the structure step to older records
 
