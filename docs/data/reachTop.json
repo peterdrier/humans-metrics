@@ -236,5 +236,6 @@
   ["2026-12-07", 205, "src/Sections/Humans.Shifts/Controllers/ShiftAdminController.cs", 35],
   ["2026-12-08", 205, "src/Sections/Humans.Shifts/Controllers/ShiftAdminController.cs", 35],
   ["2026-12-09", 205, "src/Sections/Humans.Shifts/Controllers/ShiftAdminController.cs", 35],
-  ["2026-12-10", 205, "src/Sections/Humans.Shifts/Controllers/ShiftAdminController.cs", 35]
+  ["2026-12-10", 205, "src/Sections/Humans.Shifts/Controllers/ShiftAdminController.cs", 35],
+  ["2026-12-12", 219, "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", 10]
 ]
