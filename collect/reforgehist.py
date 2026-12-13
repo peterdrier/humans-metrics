@@ -230,6 +230,9 @@ def collect_day(repo, commit, date, outdir, reforge, tests, key, retest=False):
         if os.path.exists(dp) and 'CultureInsensitiveTypes' not in open(dp).read() and os.path.exists(os.path.join(tree, 'CultureInsensitiveTypes.cs')):
             t = open(dp).read()
             open(dp, 'w').write(t.replace('<ItemGroup>', '<ItemGroup>\n    <Compile Remove="$(MSBuildThisFileDirectory)../CultureInsensitiveTypes.cs" />', 1)); rec['docs_patch'] = True
+        if os.path.exists(dp) and 'GenerateTargetFrameworkAttribute' not in open(dp).read():   # May 25-Jun 4 trees predate Humans#890: SDK-generated obj files fail to compile under Roslyn loaders
+            t = open(dp).read()
+            open(dp, 'w').write(t.replace('</PropertyGroup>', '  <GenerateAssemblyInfo>false</GenerateAssemblyInfo>\n    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>\n    <ImplicitUsings>disable</ImplicitUsings>\n  </PropertyGroup>', 1)); rec['docs_patch'] = True
         gj = os.path.join(tree, 'global.json')
         if os.path.exists(gj):   # early trees pin an exact SDK patch with no rollForward; measure with the installed SDK
             os.remove(gj); rec['sdk_override'] = True
