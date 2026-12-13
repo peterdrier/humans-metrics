@@ -16,20 +16,20 @@
     "7": {
       "score": {
         "points": [
-          {"date": "2026-12-03", "loc": 203004, "score": 84379, "surf": 22043, "impl": 62336},
-          {"date": "2026-12-04", "loc": 203025, "score": 84381, "surf": 22043, "impl": 62338},
-          {"date": "2026-12-05", "loc": 204163, "score": 85223, "surf": 22319, "impl": 62904},
-          {"date": "2026-12-06", "loc": 205042, "score": 85913, "surf": 22377, "impl": 63536},
-          {"date": "2026-12-07", "loc": 206107, "score": 86608, "surf": 22745, "impl": 63863},
-          {"date": "2026-12-08", "loc": 205833, "score": 86443, "surf": 22733, "impl": 63710},
-          {"date": "2026-12-09", "loc": 205934, "score": 86501, "surf": 22813, "impl": 63688},
-          {"date": "2026-12-10", "loc": 207481, "score": 87521, "surf": 22797, "impl": 64724}
+          {"date": "2026-12-03", "loc": 218264, "score": 88283, "surf": 22115, "impl": 66168},
+          {"date": "2026-12-04", "loc": 218311, "score": 88293, "surf": 22115, "impl": 66178},
+          {"date": "2026-12-05", "loc": 219704, "score": 89231, "surf": 22391, "impl": 66840},
+          {"date": "2026-12-06", "loc": 220609, "score": 89938, "surf": 22449, "impl": 67489},
+          {"date": "2026-12-07", "loc": 221674, "score": 90635, "surf": 22817, "impl": 67818},
+          {"date": "2026-12-08", "loc": 221400, "score": 90451, "surf": 22805, "impl": 67646},
+          {"date": "2026-12-09", "loc": 221568, "score": 90521, "surf": 22885, "impl": 67636},
+          {"date": "2026-12-10", "loc": 223184, "score": 91584, "surf": 22869, "impl": 68715}
         ],
-        "moves": [{"section": "Surveys", "delta": 586}, {"section": "Finance", "delta": 537}, {"section": "Tickets", "delta": 444}],
+        "moves": [{"section": "Surveys", "delta": 603}, {"section": "Finance", "delta": 547}, {"section": "Tickets", "delta": 477}],
         "rules": [
           {"name": "methodComplexity", "delta": 763},
-          {"name": "sectionSize", "delta": 648},
-          {"name": "methodCount", "delta": 531},
+          {"name": "sectionSize", "delta": 715},
+          {"name": "methodCount", "delta": 603},
           {"name": "crossSectionFullService", "delta": 504}
         ]
       },
@@ -78,38 +78,38 @@
     "28": {
       "score": {
         "points": [
-          {"date": "2026-11-12", "loc": 188187, "score": 73828, "surf": 24386, "impl": 49442},
-          {"date": "2026-11-13", "loc": 188521, "score": 73997, "surf": 24378, "impl": 49619},
-          {"date": "2026-11-15", "loc": 188506, "score": 73958, "surf": 24341, "impl": 49617},
-          {"date": "2026-11-18", "loc": 188507, "score": 73935, "surf": 24341, "impl": 49594},
-          {"date": "2026-11-19", "loc": 190424, "score": 74831, "surf": 24456, "impl": 50375},
-          {"date": "2026-11-20", "loc": 187954, "score": 74726, "surf": 21361, "impl": 53365},
-          {"date": "2026-11-21", "loc": 198904, "score": 81461, "surf": 21602, "impl": 59859},
-          {"date": "2026-11-22", "loc": 198939, "score": 81249, "surf": 21484, "impl": 59765},
-          {"date": "2026-11-23", "loc": 200690, "score": 81910, "surf": 21667, "impl": 60243},
-          {"date": "2026-11-24", "loc": 200623, "score": 81990, "surf": 21675, "impl": 60315},
-          {"date": "2026-11-26", "loc": 202093, "score": 82725, "surf": 21764, "impl": 60961},
-          {"date": "2026-11-27", "loc": 203453, "score": 83394, "surf": 21825, "impl": 61569},
-          {"date": "2026-11-28", "loc": 201934, "score": 83937, "surf": 22570, "impl": 61367},
-          {"date": "2026-11-29", "loc": 201358, "score": 83573, "surf": 22399, "impl": 61174},
-          {"date": "2026-11-30", "loc": 201766, "score": 84017, "surf": 22419, "impl": 61598},
-          {"date": "2026-12-01", "loc": 202573, "score": 84763, "surf": 22391, "impl": 62372},
-          {"date": "2026-12-02", "loc": 203348, "score": 84808, "surf": 22360, "impl": 62448},
-          {"date": "2026-12-03", "loc": 203004, "score": 84379, "surf": 22043, "impl": 62336},
-          {"date": "2026-12-04", "loc": 203025, "score": 84381, "surf": 22043, "impl": 62338},
-          {"date": "2026-12-05", "loc": 204163, "score": 85223, "surf": 22319, "impl": 62904},
-          {"date": "2026-12-06", "loc": 205042, "score": 85913, "surf": 22377, "impl": 63536},
-          {"date": "2026-12-07", "loc": 206107, "score": 86608, "surf": 22745, "impl": 63863},
-          {"date": "2026-12-08", "loc": 205833, "score": 86443, "surf": 22733, "impl": 63710},
-          {"date": "2026-12-09", "loc": 205934, "score": 86501, "surf": 22813, "impl": 63688},
-          {"date": "2026-12-10", "loc": 207481, "score": 87521, "surf": 22797, "impl": 64724}
+          {"date": "2026-11-12", "loc": 197832, "score": 76287, "surf": 24458, "impl": 51829},
+          {"date": "2026-11-13", "loc": 200672, "score": 76887, "surf": 24450, "impl": 52437},
+          {"date": "2026-11-15", "loc": 200657, "score": 76849, "surf": 24413, "impl": 52436},
+          {"date": "2026-11-18", "loc": 200658, "score": 76826, "surf": 24413, "impl": 52413},
+          {"date": "2026-11-19", "loc": 202748, "score": 77782, "surf": 24528, "impl": 53254},
+          {"date": "2026-11-20", "loc": 200498, "score": 77809, "surf": 21433, "impl": 56376},
+          {"date": "2026-11-21", "loc": 212607, "score": 84829, "surf": 21674, "impl": 63155},
+          {"date": "2026-11-22", "loc": 212684, "score": 84629, "surf": 21556, "impl": 63073},
+          {"date": "2026-11-23", "loc": 214584, "score": 85338, "surf": 21739, "impl": 63599},
+          {"date": "2026-11-24", "loc": 214599, "score": 85435, "surf": 21747, "impl": 63688},
+          {"date": "2026-11-26", "loc": 216144, "score": 86177, "surf": 21836, "impl": 64341},
+          {"date": "2026-11-27", "loc": 218074, "score": 87008, "surf": 21897, "impl": 65111},
+          {"date": "2026-11-28", "loc": 216818, "score": 87592, "surf": 22642, "impl": 64950},
+          {"date": "2026-11-29", "loc": 216345, "score": 87243, "surf": 22471, "impl": 64772},
+          {"date": "2026-11-30", "loc": 216823, "score": 87759, "surf": 22491, "impl": 65268},
+          {"date": "2026-12-01", "loc": 217712, "score": 88603, "surf": 22463, "impl": 66140},
+          {"date": "2026-12-02", "loc": 218608, "score": 88711, "surf": 22432, "impl": 66279},
+          {"date": "2026-12-03", "loc": 218264, "score": 88283, "surf": 22115, "impl": 66168},
+          {"date": "2026-12-04", "loc": 218311, "score": 88293, "surf": 22115, "impl": 66178},
+          {"date": "2026-12-05", "loc": 219704, "score": 89231, "surf": 22391, "impl": 66840},
+          {"date": "2026-12-06", "loc": 220609, "score": 89938, "surf": 22449, "impl": 67489},
+          {"date": "2026-12-07", "loc": 221674, "score": 90635, "surf": 22817, "impl": 67818},
+          {"date": "2026-12-08", "loc": 221400, "score": 90451, "surf": 22805, "impl": 67646},
+          {"date": "2026-12-09", "loc": 221568, "score": 90521, "surf": 22885, "impl": 67636},
+          {"date": "2026-12-10", "loc": 223184, "score": 91584, "surf": 22869, "impl": 68715}
         ],
-        "moves": [{"section": "Tickets", "delta": 5752}, {"section": "Finance", "delta": 2314}, {"section": "Governance", "delta": 1945}],
+        "moves": [{"section": "Tickets", "delta": 6061}, {"section": "Finance", "delta": 2468}, {"section": "Governance", "delta": 2233}],
         "rules": [
-          {"name": "classSize", "delta": 6490},
+          {"name": "classSize", "delta": 6494},
           {"name": "methodComplexity", "delta": 4681},
-          {"name": "sectionSize", "delta": 2574},
-          {"name": "crossSectionFullService", "delta": -1456}
+          {"name": "sectionSize", "delta": 3378},
+          {"name": "methodCount", "delta": 1851}
         ]
       },
       "ci": {
@@ -168,17 +168,7 @@
     }
   },
   "coverage": {
-    "issues": [
-      {"date": "2026-04-30", "reason": "Test run failed or incomplete"},
-      {"date": "2026-05-03", "reason": "Test run failed or incomplete"},
-      {"date": "2026-05-05", "reason": "Test run failed or incomplete"},
-      {"date": "2026-05-19", "reason": "Test run failed or incomplete"},
-      {"date": "2026-07-31", "reason": "Test run failed or incomplete"},
-      {"date": "2026-08-02", "reason": "Test run failed or incomplete"},
-      {"date": "2026-08-20", "reason": "Test run failed or incomplete"},
-      {"date": "2026-09-05", "reason": "Test run failed or incomplete"},
-      {"date": "2026-11-29", "reason": "Coverage and Reforge snapshots differ"}
-    ],
+    "issues": [{"date": "2026-05-05", "reason": "Test run failed or incomplete"}],
     "date": "2026-12-10",
     "commit": "17ea7c4647afe38138b72e31328b7a36a8796f04",
     "groups": [
@@ -416,7 +406,7 @@
             {"section": "Cron", "added": 1149, "survived": 1086}
           ]
         },
-        "coupling": {"commits": 77, "broad": 18, "pairCount": 0, "pairs": []}
+        "coupling": {"reason": "The dependency graph is missing or has changed."}
       },
       "28": {
         "baseDate": "2026-11-12",
@@ -435,44 +425,14 @@
             {"section": "Workgroups", "added": 1513, "survived": 117}
           ]
         },
-        "coupling": {
-          "commits": 319,
-          "broad": 70,
-          "pairCount": 3,
-          "pairs": [
-            {
-              "a": "BoxOffice",
-              "b": "HiEvents",
-              "together": 7,
-              "touchesA": 12,
-              "touchesB": 11,
-              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
-            },
-            {
-              "a": "HiEvents",
-              "b": "Pretix",
-              "together": 8,
-              "touchesA": 11,
-              "touchesB": 25,
-              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
-            },
-            {
-              "a": "BoxOffice",
-              "b": "Pretix",
-              "together": 7,
-              "touchesA": 12,
-              "touchesB": 25,
-              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
-            }
-          ]
-        }
+        "coupling": {"reason": "The dependency graph is missing or has changed."}
       }
     }
   },
-  "version": "0.37.0",
-  "config": "b237450f",
+  "version": "0.38.0",
+  "config": "8a164fa8",
   "tokens": "exact",
-  "failed": [],
-  "scoreBase": "2026-11-11",
-  "ruleBase": "2026-11-11"
+  "failed": ["2026-06-01", "2026-06-03", "2026-06-04", "2026-12-11"],
+  "scoreBase": "2026-11-10",
+  "ruleBase": "2026-11-10"
 }

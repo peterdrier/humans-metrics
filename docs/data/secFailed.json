@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "date": "2026-06-01",
+    "commit": "1e787f59c",
+    "version": null,
+    "build": "ok",
+    "err": "y reference?)  (docs)\n  CS0234  docs/obj/Debug/net10.0/docs.GlobalUsings.g.cs:6  The type or namespace name 'Net' does not exist in the namespace 'System' (are you missing an assembly reference?)  (docs)\nRestore and build the solution and re-run, or pass --allow-degraded to analyze anyway (exit 0).\n"
+  },
+  {
+    "date": "2026-06-03",
+    "commit": "c22dc1570",
+    "version": null,
+    "build": "ok",
+    "err": "y reference?)  (docs)\n  CS0234  docs/obj/Debug/net10.0/docs.GlobalUsings.g.cs:6  The type or namespace name 'Net' does not exist in the namespace 'System' (are you missing an assembly reference?)  (docs)\nRestore and build the solution and re-run, or pass --allow-degraded to analyze anyway (exit 0).\n"
+  },
+  {
+    "date": "2026-06-04",
+    "commit": "8aa5d33f2",
+    "version": null,
+    "build": "ok",
+    "err": "y reference?)  (docs)\n  CS0234  docs/obj/Debug/net10.0/docs.GlobalUsings.g.cs:6  The type or namespace name 'Net' does not exist in the namespace 'System' (are you missing an assembly reference?)  (docs)\nRestore and build the solution and re-run, or pass --allow-degraded to analyze anyway (exit 0).\n"
+  },
+  {
+    "date": "2026-12-11",
+    "commit": "286b853a2",
+    "version": null,
+    "build": "failed",
+    "err": "ns.Roles/Humans.Roles.csproj]\n/tmp/rf-2026-12-11/src/Sections/Humans.Roles/Mcp/RoleManagerTool.cs(83,27): error CS1501: No overload for method 'UpdateAsync' takes 4 arguments [/tmp/rf-2026-12-11/src/Sections/Humans.Roles/Humans.Roles.csproj]\n    0 Warning(s)\n    2 Error(s)\n\nTime Elapsed 00:02:03.30\n"
+  }
+]

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "classes": [
     {"name": "Service", "section": "Finance", "lines": 3450, "methods": 117, "risk": 80},
     {"name": "TicketCheckoutService", "section": "Tickets", "lines": 2886, "methods": 113, "risk": 76},

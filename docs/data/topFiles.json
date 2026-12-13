@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "sections": [
     {"section": "Shifts", "file": "src/Sections/Humans.Shifts/Controllers/ShiftAdminController.cs", "reach": 205, "fanOut": 35},
     {"section": "Surveys", "file": "src/Sections/Humans.Surveys/Controllers/SurveyAdminController.cs", "reach": 189, "fanOut": 29},
