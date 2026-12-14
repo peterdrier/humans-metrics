@@ -375,5 +375,96 @@
       "profile-pictures": {"bytes": 153793198, "count": 1152},
       "surveys": {"bytes": 11381346, "count": 19}
     }
+  },
+  {
+    "date": "2026-12-07",
+    "count": 2672,
+    "bytes": 1243367962,
+    "categories": {
+      "camps": {"bytes": 155574150, "count": 86},
+      "containers": {"bytes": 78283869, "count": 56},
+      "expense-attachments": {"bytes": 839725410, "count": 1346},
+      "issues": {"bytes": 4609989, "count": 13},
+      "profile-pictures": {"bytes": 153793198, "count": 1152},
+      "surveys": {"bytes": 11381346, "count": 19}
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "count": 2672,
+    "bytes": 1243367962,
+    "categories": {
+      "camps": {"bytes": 155574150, "count": 86},
+      "containers": {"bytes": 78283869, "count": 56},
+      "expense-attachments": {"bytes": 839725410, "count": 1346},
+      "issues": {"bytes": 4609989, "count": 13},
+      "profile-pictures": {"bytes": 153793198, "count": 1152},
+      "surveys": {"bytes": 11381346, "count": 19}
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "count": 2672,
+    "bytes": 1243367962,
+    "categories": {
+      "camps": {"bytes": 155574150, "count": 86},
+      "containers": {"bytes": 78283869, "count": 56},
+      "expense-attachments": {"bytes": 839725410, "count": 1346},
+      "issues": {"bytes": 4609989, "count": 13},
+      "profile-pictures": {"bytes": 153793198, "count": 1152},
+      "surveys": {"bytes": 11381346, "count": 19}
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "count": 2672,
+    "bytes": 1243367962,
+    "categories": {
+      "camps": {"bytes": 155574150, "count": 86},
+      "containers": {"bytes": 78283869, "count": 56},
+      "expense-attachments": {"bytes": 839725410, "count": 1346},
+      "issues": {"bytes": 4609989, "count": 13},
+      "profile-pictures": {"bytes": 153793198, "count": 1152},
+      "surveys": {"bytes": 11381346, "count": 19}
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "count": 2672,
+    "bytes": 1243367962,
+    "categories": {
+      "camps": {"bytes": 155574150, "count": 86},
+      "containers": {"bytes": 78283869, "count": 56},
+      "expense-attachments": {"bytes": 839725410, "count": 1346},
+      "issues": {"bytes": 4609989, "count": 13},
+      "profile-pictures": {"bytes": 153793198, "count": 1152},
+      "surveys": {"bytes": 11381346, "count": 19}
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "count": 2672,
+    "bytes": 1243367962,
+    "categories": {
+      "camps": {"bytes": 155574150, "count": 86},
+      "containers": {"bytes": 78283869, "count": 56},
+      "expense-attachments": {"bytes": 839725410, "count": 1346},
+      "issues": {"bytes": 4609989, "count": 13},
+      "profile-pictures": {"bytes": 153793198, "count": 1152},
+      "surveys": {"bytes": 11381346, "count": 19}
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "count": 2673,
+    "bytes": 1243387069,
+    "categories": {
+      "camps": {"bytes": 155574150, "count": 86},
+      "containers": {"bytes": 78283869, "count": 56},
+      "expense-attachments": {"bytes": 839744517, "count": 1347},
+      "issues": {"bytes": 4609989, "count": 13},
+      "profile-pictures": {"bytes": 153793198, "count": 1152},
+      "surveys": {"bytes": 11381346, "count": 19}
+    }
   }
 ]

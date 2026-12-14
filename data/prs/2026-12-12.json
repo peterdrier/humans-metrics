@@ -1,0 +1,109 @@
+{
+ "date": "2026-12-12",
+ "collector_version": 1,
+ "opened": 45,
+ "lanes": {
+  "automation": {
+   "merged": 18,
+   "lines": 8024,
+   "files": 260,
+   "human_comments": 27,
+   "bot_comments": 49,
+   "ttm_hours": [
+    1.1,
+    0.9,
+    6.6,
+    0.2,
+    0.2,
+    0.2,
+    2.3,
+    0.2,
+    0.3,
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.0,
+    0.1
+   ]
+  },
+  "other": {
+   "merged": 4,
+   "lines": 2316,
+   "files": 74,
+   "human_comments": 10,
+   "bot_comments": 13,
+   "reviews": 6,
+   "changes_requested": 0,
+   "ttm_hours": [
+    132.3,
+    132.2,
+    131.7,
+    125.0
+   ]
+  },
+  "peter": {
+   "merged": 40,
+   "lines": 39677,
+   "files": 1343,
+   "human_comments": 70,
+   "bot_comments": 147,
+   "reviews": 16,
+   "changes_requested": 0,
+   "closed": 1,
+   "ttm_hours": [
+    0.9,
+    0.2,
+    4.5,
+    4.6,
+    3.7,
+    4.2,
+    3.4,
+    3.6,
+    14.3,
+    3.5,
+    4.2,
+    10.4,
+    2.1,
+    9.7,
+    0.2,
+    0.2,
+    2.8,
+    0.3,
+    0.2,
+    0.8,
+    0.6,
+    0.7,
+    0.9,
+    1.8,
+    8.2,
+    2.6,
+    0.3,
+    1.3,
+    1.4,
+    1.8,
+    1.6,
+    1.6,
+    1.9,
+    8.5,
+    1.4,
+    1.5,
+    2.6,
+    7.9,
+    8.2,
+    0.1
+   ]
+  }
+ },
+ "gate": {
+  "review_comments": 4,
+  "merges": 4
+ },
+ "bots": {
+  "chatgpt-codex-connector[bot]": 127,
+  "github-actions[bot]": 82
+ }
+}

@@ -1,235 +1,419 @@
 {
   "repo": "peterdrier/Humans",
   "sources": {
-    "git": "2026-12-07",
-    "churn": "2026-12-07",
-    "prs": "2026-12-07",
-    "actions": "2026-12-06",
-    "files": "2026-12-06",
-    "secDays": "2026-12-12",
-    "changes": "2026-12-10",
-    "evolution": "2026-12-10",
-    "stats": "2026-12-07",
-    "coverage": "2026-12-12"
+    "git": "2026-12-14",
+    "churn": "2026-12-14",
+    "prs": "2026-12-14",
+    "actions": "2026-12-13",
+    "files": "2026-12-13",
+    "secDays": "2026-12-13",
+    "changes": "2026-12-13",
+    "evolution": "2026-12-13",
+    "stats": "2026-12-14",
+    "coverage": "2026-12-13"
   },
   "windows": {
     "7": {
-      "score": {
-        "points": [
-          {"date": "2026-12-05", "loc": 219704, "score": 89231, "surf": 22391, "impl": 66840},
-          {"date": "2026-12-06", "loc": 220609, "score": 89938, "surf": 22449, "impl": 67489},
-          {"date": "2026-12-07", "loc": 221674, "score": 90635, "surf": 22817, "impl": 67818},
-          {"date": "2026-12-08", "loc": 221400, "score": 90451, "surf": 22805, "impl": 67646},
-          {"date": "2026-12-09", "loc": 221568, "score": 90521, "surf": 22885, "impl": 67636},
-          {"date": "2026-12-10", "loc": 223184, "score": 91584, "surf": 22869, "impl": 68715},
-          {"date": "2026-12-12", "loc": 228434, "score": 96434, "surf": 24243, "impl": 72191}
-        ],
-        "moves": [{"section": "Finance", "delta": 1972}, {"section": "Shifts", "delta": 925}, {"section": "Analyzers", "delta": 874}],
-        "rules": [
-          {"name": "methodComplexity", "delta": 2164},
-          {"name": "sectionSize", "delta": 1225},
-          {"name": "crossSectionFullService", "delta": 1064},
-          {"name": "methodCount", "delta": 1041}
-        ]
-      },
+      "score": {"points": [{"date": "2026-12-13", "loc": 228442, "score": 96440, "surf": 24244, "impl": 72196}], "moves": [], "rules": []},
       "ci": {
-        "start": "2026-11-30",
-        "end": "2026-12-06",
+        "start": "2026-12-07",
+        "end": "2026-12-13",
         "days": 7,
-        "runs": 2146,
-        "counts": {"success": 1110, "skipped": 526, "cancelled": 75, "failure": 21, "startup_failure": 414},
+        "runs": 4681,
+        "counts": {"success": 1666, "cancelled": 221, "startup_failure": 1312, "skipped": 1399, "failure": 83},
         "jobs": [
-          {"name": "Build and Test", "last": "2026-12-06", "passed": "2026-12-06", "runs": 300, "failed": 14},
+          {"name": "Build and Test", "last": "2026-12-13", "passed": "2026-12-13", "runs": 608, "failed": 72},
           {"name": "Integration tests", "last": "2026-11-29", "passed": "2026-11-29", "runs": 0, "failed": 0},
-          {"name": "E2E Tests (QA)", "last": "2026-12-06", "passed": "2026-11-30", "runs": 4, "failed": 3}
+          {"name": "E2E Tests (QA)", "last": "2026-12-13", "passed": "2026-12-13", "runs": 7, "failed": 3}
         ],
-        "startupByWorkflow": [],
-        "unattributed": 414
+        "startupByWorkflow": [
+          ["Label PRs that could merge themselves", 429],
+          ["Label PRs with EF migrations", 329],
+          ["Flag PRs with merge conflicts", 328],
+          ["claude-review", 220],
+          ["Build and Test", 3],
+          ["Preview Database", 2],
+          ["PR Surface Report", 1]
+        ],
+        "unattributed": 0
       },
-      "edges": {
-        "start": "2026-12-05",
-        "end": "2026-12-12",
-        "before": 259,
-        "after": 282,
-        "added": 40,
-        "removed": 17,
-        "newEdges": [[18, "MailingList", "Shifts"], [17, "Shifts", "Roles"], [17, "MailingList", "Tickets"]],
-        "growth": [[122, "Finance", "Holded"], [50, "Teams", "Roles"], [45, "Shifts", "Teams"]],
-        "mutual": 25,
-        "gained": [],
-        "lost": [["Auth", "Notifications"], ["Budget", "Tickets"], ["Finance", "Tickets"], ["Roles", "Teams"]]
-      },
+      "edges": null,
       "prs": {
-        "start": "2026-11-30",
-        "end": "2026-12-06",
+        "start": "2026-12-07",
+        "end": "2026-12-13",
         "lanes": {
-          "automation": {"merged": 12, "reviewed": 0, "approved": 0, "median": 10.22, "p90": 29.14},
-          "other": {"merged": 2, "reviewed": 0, "approved": 0, "median": 14.05, "p90": 27.39},
-          "peter": {"merged": 75, "reviewed": 0, "approved": 0, "median": 1.91, "p90": 28.61}
+          "automation": {"merged": 45, "reviewed": 0, "approved": 0, "median": 0.19, "p90": 11.05},
+          "other": {"merged": 4, "reviewed": 0, "approved": 0, "median": 131.93, "p90": 132.28},
+          "peter": {"merged": 129, "reviewed": 0, "approved": 0, "median": 2.1, "p90": 16.99}
         },
-        "merged": 89,
+        "merged": 178,
         "reviewed": 0,
         "approved": 0,
-        "median": 4.36,
-        "p90": 29.14
+        "median": 1.6,
+        "p90": 16.96
       }
     },
     "28": {
-      "score": {
-        "points": [
-          {"date": "2026-11-15", "loc": 200657, "score": 76849, "surf": 24413, "impl": 52436},
-          {"date": "2026-11-18", "loc": 200658, "score": 76826, "surf": 24413, "impl": 52413},
-          {"date": "2026-11-19", "loc": 202748, "score": 77782, "surf": 24528, "impl": 53254},
-          {"date": "2026-11-20", "loc": 200498, "score": 77809, "surf": 21433, "impl": 56376},
-          {"date": "2026-11-21", "loc": 212607, "score": 84829, "surf": 21674, "impl": 63155},
-          {"date": "2026-11-22", "loc": 212684, "score": 84629, "surf": 21556, "impl": 63073},
-          {"date": "2026-11-23", "loc": 214584, "score": 85338, "surf": 21739, "impl": 63599},
-          {"date": "2026-11-24", "loc": 214599, "score": 85435, "surf": 21747, "impl": 63688},
-          {"date": "2026-11-26", "loc": 216144, "score": 86177, "surf": 21836, "impl": 64341},
-          {"date": "2026-11-27", "loc": 218074, "score": 87008, "surf": 21897, "impl": 65111},
-          {"date": "2026-11-28", "loc": 216818, "score": 87592, "surf": 22642, "impl": 64950},
-          {"date": "2026-11-29", "loc": 216345, "score": 87243, "surf": 22471, "impl": 64772},
-          {"date": "2026-11-30", "loc": 216823, "score": 87759, "surf": 22491, "impl": 65268},
-          {"date": "2026-12-01", "loc": 217712, "score": 88603, "surf": 22463, "impl": 66140},
-          {"date": "2026-12-02", "loc": 218608, "score": 88711, "surf": 22432, "impl": 66279},
-          {"date": "2026-12-03", "loc": 218264, "score": 88283, "surf": 22115, "impl": 66168},
-          {"date": "2026-12-04", "loc": 218311, "score": 88293, "surf": 22115, "impl": 66178},
-          {"date": "2026-12-05", "loc": 219704, "score": 89231, "surf": 22391, "impl": 66840},
-          {"date": "2026-12-06", "loc": 220609, "score": 89938, "surf": 22449, "impl": 67489},
-          {"date": "2026-12-07", "loc": 221674, "score": 90635, "surf": 22817, "impl": 67818},
-          {"date": "2026-12-08", "loc": 221400, "score": 90451, "surf": 22805, "impl": 67646},
-          {"date": "2026-12-09", "loc": 221568, "score": 90521, "surf": 22885, "impl": 67636},
-          {"date": "2026-12-10", "loc": 223184, "score": 91584, "surf": 22869, "impl": 68715},
-          {"date": "2026-12-12", "loc": 228434, "score": 96434, "surf": 24243, "impl": 72191}
-        ],
-        "moves": [{"section": "Tickets", "delta": 5281}, {"section": "Finance", "delta": 3790}, {"section": "Governance", "delta": 2182}],
-        "rules": [
-          {"name": "classSize", "delta": 6827},
-          {"name": "methodComplexity", "delta": 6274},
-          {"name": "sectionSize", "delta": 3535},
-          {"name": "methodCount", "delta": 2472}
-        ]
-      },
+      "score": {"points": [{"date": "2026-12-13", "loc": 228442, "score": 96440, "surf": 24244, "impl": 72196}], "moves": [], "rules": []},
       "ci": {
-        "start": "2026-11-09",
-        "end": "2026-12-06",
+        "start": "2026-11-16",
+        "end": "2026-12-13",
         "days": 28,
-        "runs": 9978,
-        "counts": {"success": 6849, "skipped": 1909, "cancelled": 534, "startup_failure": 458, "failure": 228},
+        "runs": 13458,
+        "counts": {"success": 7674, "skipped": 3044, "startup_failure": 1741, "cancelled": 707, "failure": 292},
         "jobs": [
-          {"name": "Build and Test", "last": "2026-12-06", "passed": "2026-12-06", "runs": 1450, "failed": 173},
-          {"name": "Integration tests", "last": "2026-11-29", "passed": "2026-11-29", "runs": 663, "failed": 22},
-          {"name": "E2E Tests (QA)", "last": "2026-12-06", "passed": "2026-11-30", "runs": 23, "failed": 13}
+          {"name": "Build and Test", "last": "2026-12-13", "passed": "2026-12-13", "runs": 1877, "failed": 237},
+          {"name": "Integration tests", "last": "2026-11-29", "passed": "2026-11-29", "runs": 632, "failed": 17},
+          {"name": "E2E Tests (QA)", "last": "2026-12-13", "passed": "2026-12-13", "runs": 23, "failed": 12}
         ],
-        "startupByWorkflow": [],
-        "unattributed": 458
+        "startupByWorkflow": [
+          ["Label PRs that could merge themselves", 473],
+          ["Flag PRs with merge conflicts", 370],
+          ["Label PRs with EF migrations", 370],
+          ["claude-review", 246],
+          ["Build and Test", 3],
+          ["Preview Database", 2],
+          ["PR Surface Report", 1]
+        ],
+        "unattributed": 276
       },
-      "edges": {
-        "start": "2026-11-15",
-        "end": "2026-12-12",
-        "before": 259,
-        "after": 282,
-        "added": 69,
-        "removed": 46,
-        "newEdges": [[112, "Tasks", "Teams"], [99, "Pretix", "Tickets"], [79, "BoxOffice", "Tickets"]],
-        "growth": [[152, "Finance", "Holded"], [95, "Tickets", "Settings"], [89, "Store", "Holded"]],
-        "mutual": 25,
-        "gained": [["Finance", "Stripe"], ["Gate", "Tickets"]],
-        "lost": [
-          ["Auth", "Notifications"],
-          ["Budget", "Tickets"],
-          ["Camps", "Notifications"],
-          ["Cantina", "Shifts"],
-          ["Consent", "Governance"],
-          ["Consent", "Notifications"],
-          ["EarlyEntry", "Shifts"],
-          ["Finance", "Tickets"],
-          ["Google", "Notifications"],
-          ["Governance", "Notifications"],
-          ["Governance", "Teams"],
-          ["Notifications", "Shifts"],
-          ["Notifications", "Teams"],
-          ["Shifts", "Teams"]
-        ]
-      },
+      "edges": null,
       "prs": {
-        "start": "2026-11-09",
-        "end": "2026-12-06",
+        "start": "2026-11-16",
+        "end": "2026-12-13",
         "lanes": {
-          "automation": {"merged": 133, "reviewed": 0, "approved": 0, "median": 0.19, "p90": 22.67},
-          "other": {"merged": 7, "reviewed": 2, "approved": 0, "median": 3.14, "p90": 72.54},
-          "peter": {"merged": 357, "reviewed": 0, "approved": 0, "median": 1.88, "p90": 29.49}
+          "automation": {"merged": 162, "reviewed": 0, "approved": 0, "median": 0.18, "p90": 13.19},
+          "other": {"merged": 11, "reviewed": 2, "approved": 0, "median": 27.39, "p90": 132.2},
+          "peter": {"merged": 446, "reviewed": 0, "approved": 0, "median": 1.91, "p90": 20.96}
         },
-        "merged": 497,
+        "merged": 619,
         "reviewed": 2,
         "approved": 0,
-        "median": 1.42,
-        "p90": 28.61
+        "median": 1.33,
+        "p90": 20.36
       }
     }
   },
   "coverage": {
     "issues": [{"date": "2026-05-05", "reason": "Test run failed or incomplete"}],
-    "date": "2026-12-12",
-    "commit": "4cf07d3ec549900f565826fefe46b744c0f903e7",
+    "date": "2026-12-13",
+    "commit": "343906fccb47a1c263397ee0cf4304c963fc3ee2",
     "groups": [
-      {"name": "Razor", "measured": 33522, "covered": 7714},
-      {"name": "Other source", "measured": 103326, "covered": 90474},
-      {"name": "Controllers", "measured": 15450, "covered": 10258}
+      {"name": "Razor", "measured": 33524, "covered": 7716},
+      {"name": "Other source", "measured": 103325, "covered": 90475},
+      {"name": "Controllers", "measured": 15452, "covered": 10260}
     ]
   },
-  "changes": null,
-  "evolution": {
-    "date": "2026-12-10",
-    "commit": "17ea7c4647afe38138b72e31328b7a36a8796f04",
+  "changes": {
+    "date": "2026-12-13",
+    "commit": "343906fccb47a1c263397ee0cf4304c963fc3ee2",
     "collector_version": 1,
-    "reforge_version": "0.37.0",
-    "config_hash": "b237450f",
     "windows": {
       "7": {
-        "baseDate": "2026-12-03",
-        "baseCommit": "d5370c34b536cc800c4eff9414e7f085a25f79da",
-        "ageDays": 7,
-        "survival": {
-          "fromDate": "2026-11-26",
-          "fromCommit": "2c0e3a679bcdbf8f940dad3c1b5b28e4692ff216",
-          "added": 25714,
-          "survived": 23774,
-          "sections": [
-            {"section": "Governance", "added": 4750, "survived": 3683},
-            {"section": "Teams", "added": 551, "survived": 457},
-            {"section": "Budget", "added": 573, "survived": 498},
-            {"section": "Tickets", "added": 2202, "survived": 2134},
-            {"section": "Cron", "added": 1149, "survived": 1086}
-          ]
-        },
-        "coupling": {"reason": "The dependency graph is missing or has changed."}
+        "baseDate": "2026-12-06",
+        "baseCommit": "c34288fb136425caebac00df4e7522df0bb43455",
+        "added": 30030,
+        "measured": 16348,
+        "covered": 11063,
+        "unmatchedFiles": 87,
+        "byKind": {"C#": {"added": 22430, "measured": 12147, "covered": 10439}, "Razor": {"added": 7600, "measured": 4201, "covered": 624}},
+        "sections": [
+          {"section": "Agent", "added": 204, "measured": 124, "covered": 98, "files": 19},
+          {"section": "Analyzers", "added": 1875, "measured": 992, "covered": 935, "files": 14},
+          {"section": "Audit", "added": 100, "measured": 73, "covered": 34, "files": 11},
+          {"section": "Auth", "added": 547, "measured": 282, "covered": 155, "files": 22},
+          {"section": "Backdoor", "added": 566, "measured": 276, "covered": 262, "files": 21},
+          {"section": "Base", "added": 1342, "measured": 428, "covered": 209, "files": 68},
+          {"section": "BoxOffice", "added": 3, "measured": 2, "covered": 2, "files": 1},
+          {"section": "Budget", "added": 435, "measured": 298, "covered": 251, "files": 22},
+          {"section": "Calendar", "added": 149, "measured": 105, "covered": 82, "files": 15},
+          {"section": "Campaigns", "added": 63, "measured": 36, "covered": 31, "files": 6},
+          {"section": "Camps", "added": 1341, "measured": 667, "covered": 522, "files": 39},
+          {"section": "Cantina", "added": 36, "measured": 20, "covered": 19, "files": 6},
+          {"section": "CityPlanning", "added": 289, "measured": 129, "covered": 108, "files": 14},
+          {"section": "Consent", "added": 241, "measured": 169, "covered": 121, "files": 32},
+          {"section": "Containers", "added": 516, "measured": 291, "covered": 147, "files": 16},
+          {"section": "Cron", "added": 134, "measured": 80, "covered": 49, "files": 12},
+          {"section": "Debug", "added": 832, "measured": 317, "covered": 147, "files": 18},
+          {"section": "Development", "added": 1807, "measured": 704, "covered": 137, "files": 70},
+          {"section": "Didit", "added": 314, "measured": 107, "covered": 86, "files": 8},
+          {"section": "EarlyEntry", "added": 254, "measured": 107, "covered": 86, "files": 12},
+          {"section": "Email", "added": 211, "measured": 120, "covered": 99, "files": 19},
+          {"section": "Events", "added": 294, "measured": 180, "covered": 135, "files": 38},
+          {"section": "Expenses", "added": 602, "measured": 353, "covered": 296, "files": 20},
+          {"section": "Finance", "added": 3559, "measured": 2391, "covered": 1394, "files": 38},
+          {"section": "Gate", "added": 94, "measured": 47, "covered": 45, "files": 8},
+          {"section": "Gdpr", "added": 4, "measured": 4, "covered": 3, "files": 4},
+          {"section": "Google", "added": 434, "measured": 253, "covered": 209, "files": 39},
+          {"section": "Governance", "added": 1927, "measured": 1087, "covered": 432, "files": 65},
+          {"section": "Grants", "added": 90, "measured": 44, "covered": 37, "files": 9},
+          {"section": "Guide", "added": 29, "measured": 19, "covered": 19, "files": 5},
+          {"section": "HiEvents", "added": 3, "measured": 2, "covered": 2, "files": 1},
+          {"section": "Holded", "added": 127, "measured": 70, "covered": 56, "files": 7},
+          {"section": "Issues", "added": 373, "measured": 229, "covered": 198, "files": 15},
+          {"section": "LLMs", "added": 295, "measured": 172, "covered": 129, "files": 9},
+          {"section": "LowIncome", "added": 46, "measured": 20, "covered": 20, "files": 3},
+          {"section": "MailerLite", "added": 152, "measured": 93, "covered": 46, "files": 13},
+          {"section": "MailingList", "added": 225, "measured": 78, "covered": 77, "files": 17},
+          {"section": "Monitor", "added": 10, "measured": 8, "covered": 8, "files": 1},
+          {"section": "Notifications", "added": 465, "measured": 257, "covered": 178, "files": 28},
+          {"section": "Onboarding", "added": 57, "measured": 38, "covered": 33, "files": 8},
+          {"section": "Permissions", "added": 845, "measured": 507, "covered": 342, "files": 11},
+          {"section": "Pleo", "added": 9, "measured": 6, "covered": 6, "files": 3},
+          {"section": "Preapprovals", "added": 259, "measured": 179, "covered": 133, "files": 13},
+          {"section": "Pretix", "added": 8, "measured": 7, "covered": 7, "files": 2},
+          {"section": "Problems", "added": 128, "measured": 45, "covered": 34, "files": 6},
+          {"section": "Rideshare", "added": 174, "measured": 110, "covered": 86, "files": 12},
+          {"section": "Roles", "added": 353, "measured": 171, "covered": 132, "files": 11},
+          {"section": "Scanner", "added": 9, "measured": 4, "covered": 3, "files": 2},
+          {"section": "Search", "added": 51, "measured": 25, "covered": 25, "files": 3},
+          {"section": "Settings", "added": 99, "measured": 60, "covered": 21, "files": 11},
+          {"section": "Shifts", "added": 1548, "measured": 884, "covered": 644, "files": 61},
+          {"section": "Store", "added": 398, "measured": 252, "covered": 225, "files": 22},
+          {"section": "Stripe", "added": 182, "measured": 132, "covered": 54, "files": 10},
+          {"section": "Surveys", "added": 616, "measured": 353, "covered": 265, "files": 33},
+          {"section": "Tasks", "added": 783, "measured": 341, "covered": 317, "files": 19},
+          {"section": "Teams", "added": 980, "measured": 638, "covered": 409, "files": 42},
+          {"section": "TicketTailor", "added": 8, "measured": 5, "covered": 5, "files": 2},
+          {"section": "Tickets", "added": 1053, "measured": 639, "covered": 558, "files": 55},
+          {"section": "Tour", "added": 1, "measured": 0, "covered": 0, "files": 1},
+          {"section": "Users", "added": 998, "measured": 566, "covered": 420, "files": 71},
+          {"section": "Web", "added": 534, "measured": 275, "covered": 146, "files": 44},
+          {"section": "Workgroups", "added": 609, "measured": 349, "covered": 269, "files": 20},
+          {"section": "YoungAdult", "added": 340, "measured": 128, "covered": 65, "files": 10}
+        ],
+        "top": [
+          {"path": "src/Sections/Humans.Finance/Views/Finance/Statements.cshtml", "section": "Finance", "added": 335, "measured": 221, "covered": 0, "line": 3},
+          {"path": "src/Sections/Humans.Finance/Views/Finance/TaxForms.cshtml", "section": "Finance", "added": 265, "measured": 186, "covered": 0, "line": 3},
+          {"path": "src/Sections/Humans.Finance/Views/Finance/Pleo.cshtml", "section": "Finance", "added": 169, "measured": 164, "covered": 0, "line": 29},
+          {"path": "src/Sections/Humans.Finance/Views/Finance/SupplierRecon.cshtml", "section": "Finance", "added": 167, "measured": 163, "covered": 0, "line": 3},
+          {"path": "src/Sections/Humans.Permissions/Views/Permissions/Admin.cshtml", "section": "Permissions", "added": 197, "measured": 159, "covered": 0, "line": 5},
+          {
+            "path": "src/Sections/Humans.Governance/Views/Governance/Assembly/_ElectionResult.cshtml",
+            "section": "Governance",
+            "added": 153,
+            "measured": 132,
+            "covered": 0,
+            "line": 5
+          },
+          {
+            "path": "src/Sections/Humans.Governance/Views/Governance/Assembly/Admin/Edit.cshtml",
+            "section": "Governance",
+            "added": 123,
+            "measured": 123,
+            "covered": 0,
+            "line": 13
+          },
+          {
+            "path": "src/Sections/Humans.Development/Views/Development/Components.cshtml",
+            "section": "Development",
+            "added": 165,
+            "measured": 121,
+            "covered": 0,
+            "line": 5
+          },
+          {"path": "src/Sections/Humans.Teams/Views/Team/Summary.cshtml", "section": "Teams", "added": 121, "measured": 119, "covered": 0, "line": 6},
+          {"path": "src/Humans.Base/Hosting/DatabaseMigrationHostedService.cs", "section": "Base", "added": 212, "measured": 93, "covered": 0, "line": 26}
+        ]
       },
       "28": {
-        "baseDate": "2026-11-12",
-        "baseCommit": "cbcb61d8bd8cb7c0f8b7795787f840e26a25c708",
-        "ageDays": 28,
+        "baseDate": "2026-11-15",
+        "baseCommit": "478e25bb43c159dad36b96740aa418fa0e122357",
+        "added": 127492,
+        "measured": 68996,
+        "covered": 51883,
+        "unmatchedFiles": 267,
+        "byKind": {"C#": {"added": 105643, "measured": 58757, "covered": 50298}, "Razor": {"added": 21849, "measured": 10239, "covered": 1585}},
+        "sections": [
+          {"section": "Agent", "added": 977, "measured": 600, "covered": 510, "files": 55},
+          {"section": "Analyzers", "added": 2540, "measured": 1335, "covered": 1268, "files": 33},
+          {"section": "Audit", "added": 1705, "measured": 818, "covered": 633, "files": 33},
+          {"section": "Auth", "added": 2556, "measured": 1114, "covered": 851, "files": 42},
+          {"section": "Backdoor", "added": 3302, "measured": 1543, "covered": 1224, "files": 51},
+          {"section": "Base", "added": 2463, "measured": 707, "covered": 465, "files": 121},
+          {"section": "BoxOffice", "added": 526, "measured": 287, "covered": 268, "files": 3},
+          {"section": "Budget", "added": 1673, "measured": 1033, "covered": 848, "files": 38},
+          {"section": "Calendar", "added": 757, "measured": 491, "covered": 448, "files": 32},
+          {"section": "Campaigns", "added": 663, "measured": 430, "covered": 395, "files": 19},
+          {"section": "Camps", "added": 4378, "measured": 2612, "covered": 2275, "files": 70},
+          {"section": "Cantina", "added": 164, "measured": 88, "covered": 78, "files": 17},
+          {"section": "CityPlanning", "added": 1125, "measured": 595, "covered": 433, "files": 31},
+          {"section": "Consent", "added": 1645, "measured": 1035, "covered": 841, "files": 62},
+          {"section": "Containers", "added": 869, "measured": 483, "covered": 293, "files": 24},
+          {"section": "Cron", "added": 1324, "measured": 657, "covered": 283, "files": 23},
+          {"section": "Debug", "added": 1495, "measured": 480, "covered": 193, "files": 25},
+          {"section": "Development", "added": 4386, "measured": 1259, "covered": 237, "files": 83},
+          {"section": "Didit", "added": 314, "measured": 107, "covered": 86, "files": 8},
+          {"section": "EarlyEntry", "added": 277, "measured": 111, "covered": 92, "files": 15},
+          {"section": "Email", "added": 615, "measured": 381, "covered": 320, "files": 51},
+          {"section": "Events", "added": 1551, "measured": 1008, "covered": 814, "files": 58},
+          {"section": "Expenses", "added": 2839, "measured": 1699, "covered": 1560, "files": 36},
+          {"section": "Finance", "added": 8361, "measured": 5304, "covered": 3843, "files": 74},
+          {"section": "Gate", "added": 811, "measured": 450, "covered": 332, "files": 22},
+          {"section": "Gdpr", "added": 48, "measured": 36, "covered": 33, "files": 8},
+          {"section": "Google", "added": 3260, "measured": 2032, "covered": 1558, "files": 115},
+          {"section": "Governance", "added": 10073, "measured": 4910, "covered": 2967, "files": 128},
+          {"section": "Grants", "added": 781, "measured": 493, "covered": 455, "files": 19},
+          {"section": "Guide", "added": 70, "measured": 43, "covered": 42, "files": 14},
+          {"section": "HiEvents", "added": 837, "measured": 458, "covered": 442, "files": 6},
+          {"section": "Holded", "added": 2375, "measured": 1379, "covered": 1198, "files": 38},
+          {"section": "Issues", "added": 1018, "measured": 618, "covered": 512, "files": 22},
+          {"section": "LLMs", "added": 1375, "measured": 675, "covered": 508, "files": 23},
+          {"section": "LowIncome", "added": 57, "measured": 25, "covered": 25, "files": 3},
+          {"section": "MailerLite", "added": 427, "measured": 296, "covered": 215, "files": 24},
+          {"section": "MailingList", "added": 478, "measured": 162, "covered": 155, "files": 17},
+          {"section": "Monitor", "added": 153, "measured": 89, "covered": 78, "files": 5},
+          {"section": "Notifications", "added": 621, "measured": 325, "covered": 237, "files": 30},
+          {"section": "Onboarding", "added": 175, "measured": 97, "covered": 75, "files": 18},
+          {"section": "Permissions", "added": 936, "measured": 532, "covered": 366, "files": 11},
+          {"section": "Pleo", "added": 752, "measured": 498, "covered": 425, "files": 20},
+          {"section": "Preapprovals", "added": 1175, "measured": 790, "covered": 732, "files": 25},
+          {"section": "Pretix", "added": 1073, "measured": 602, "covered": 574, "files": 5},
+          {"section": "Problems", "added": 128, "measured": 45, "covered": 34, "files": 6},
+          {"section": "Rideshare", "added": 597, "measured": 379, "covered": 335, "files": 22},
+          {"section": "Roles", "added": 2474, "measured": 1160, "covered": 712, "files": 37},
+          {"section": "Scanner", "added": 22, "measured": 14, "covered": 13, "files": 2},
+          {"section": "Search", "added": 127, "measured": 69, "covered": 55, "files": 9},
+          {"section": "Settings", "added": 435, "measured": 207, "covered": 149, "files": 26},
+          {"section": "Shifts", "added": 6471, "measured": 3869, "covered": 3115, "files": 120},
+          {"section": "Store", "added": 4956, "measured": 2920, "covered": 2328, "files": 64},
+          {"section": "Stripe", "added": 801, "measured": 494, "covered": 331, "files": 18},
+          {"section": "Surveys", "added": 5274, "measured": 3033, "covered": 2235, "files": 72},
+          {"section": "Tasks", "added": 4791, "measured": 2114, "covered": 1542, "files": 52},
+          {"section": "Teams", "added": 4343, "measured": 2728, "covered": 2191, "files": 66},
+          {"section": "TicketTailor", "added": 46, "measured": 25, "covered": 23, "files": 3},
+          {"section": "Tickets", "added": 13331, "measured": 7379, "covered": 5112, "files": 134},
+          {"section": "Tour", "added": 6, "measured": 0, "covered": 0, "files": 3},
+          {"section": "Users", "added": 5864, "measured": 3235, "covered": 2472, "files": 130},
+          {"section": "Web", "added": 1828, "measured": 823, "covered": 463, "files": 74},
+          {"section": "Workgroups", "added": 2658, "measured": 1687, "covered": 1521, "files": 30},
+          {"section": "YoungAdult", "added": 340, "measured": 128, "covered": 65, "files": 10}
+        ],
+        "top": [
+          {
+            "path": "src/Sections/Humans.Governance/Views/Governance/Assembly/Admin/Edit.cshtml",
+            "section": "Governance",
+            "added": 395,
+            "measured": 342,
+            "covered": 0,
+            "line": 4
+          },
+          {"path": "src/Sections/Humans.Tickets/Views/Tickets/Admin/Sales/Recon.cshtml", "section": "Tickets", "added": 347, "measured": 317, "covered": 0, "line": 4},
+          {
+            "path": "src/Sections/Humans.Development/Views/Development/Components.cshtml",
+            "section": "Development",
+            "added": 1217,
+            "measured": 267,
+            "covered": 0,
+            "line": 5
+          },
+          {"path": "src/Sections/Humans.Finance/Views/Finance/Pleo.cshtml", "section": "Finance", "added": 289, "measured": 229, "covered": 0, "line": 11},
+          {"path": "src/Sections/Humans.Finance/Views/Finance/Statements.cshtml", "section": "Finance", "added": 335, "measured": 221, "covered": 0, "line": 3},
+          {"path": "src/Sections/Humans.Tickets/Data/TicketCheckoutRepository.cs", "section": "Tickets", "added": 348, "measured": 210, "covered": 1, "line": 12},
+          {"path": "src/Sections/Humans.Finance/Views/Finance/TaxForms.cshtml", "section": "Finance", "added": 265, "measured": 186, "covered": 0, "line": 3},
+          {
+            "path": "src/Sections/Humans.Tickets/Services/Checkout/TicketCheckoutService.cs",
+            "section": "Tickets",
+            "added": 2941,
+            "measured": 2061,
+            "covered": 1881,
+            "line": 72
+          },
+          {"path": "src/Sections/Humans.Cron/Views/Cron/Index.cshtml", "section": "Cron", "added": 183, "measured": 172, "covered": 0, "line": 4},
+          {"path": "src/Sections/Humans.Finance/Views/Finance/SupplierRecon.cshtml", "section": "Finance", "added": 167, "measured": 163, "covered": 0, "line": 3}
+        ]
+      }
+    }
+  },
+  "evolution": {
+    "date": "2026-12-13",
+    "commit": "343906fccb47a1c263397ee0cf4304c963fc3ee2",
+    "collector_version": 1,
+    "reforge_version": "0.38.0",
+    "config_hash": "8a164fa8",
+    "windows": {
+      "7": {
+        "baseDate": "2026-12-06",
+        "baseCommit": "c34288fb136425caebac00df4e7522df0bb43455",
+        "ageDays": 7,
         "survival": {
-          "fromDate": "2026-11-05",
-          "fromCommit": "6cad74bb127d83ac0a8c8160785d81bdb60ee186",
-          "added": 24897,
-          "survived": 6275,
+          "fromDate": "2026-11-29",
+          "fromCommit": "a5484b225ed969f35b32e79ab81381969233ec44",
+          "added": 19545,
+          "survived": 17346,
           "sections": [
-            {"section": "Finance", "added": 2424, "survived": 309},
-            {"section": "Teams", "added": 2276, "survived": 448},
-            {"section": "Expenses", "added": 1784, "survived": 248},
-            {"section": "Shifts", "added": 1834, "survived": 348},
-            {"section": "Workgroups", "added": 1513, "survived": 117}
+            {"section": "Governance", "added": 5325, "survived": 4657},
+            {"section": "Users", "added": 994, "survived": 886},
+            {"section": "Expenses", "added": 215, "survived": 109},
+            {"section": "Issues", "added": 276, "survived": 181},
+            {"section": "Backdoor", "added": 708, "survived": 625}
           ]
         },
-        "coupling": {"reason": "The dependency graph is missing or has changed."}
+        "coupling": {"commits": 94, "broad": 18, "pairCount": 0, "pairs": []}
+      },
+      "28": {
+        "baseDate": "2026-11-15",
+        "baseCommit": "478e25bb43c159dad36b96740aa418fa0e122357",
+        "ageDays": 28,
+        "survival": {
+          "fromDate": "2026-11-08",
+          "fromCommit": "d6802bf58631e6c438c4fa0e710fbe18e7c9cd1b",
+          "added": 23315,
+          "survived": 5269,
+          "sections": [
+            {"section": "Finance", "added": 2319, "survived": 308},
+            {"section": "Teams", "added": 2027, "survived": 251},
+            {"section": "Expenses", "added": 1717, "survived": 193},
+            {"section": "Workgroups", "added": 1513, "survived": 119},
+            {"section": "Shifts", "added": 2165, "survived": 807}
+          ]
+        },
+        "coupling": {
+          "commits": 353,
+          "broad": 77,
+          "pairCount": 4,
+          "pairs": [
+            {
+              "a": "BoxOffice",
+              "b": "HiEvents",
+              "together": 7,
+              "touchesA": 12,
+              "touchesB": 11,
+              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
+            },
+            {
+              "a": "HiEvents",
+              "b": "Pretix",
+              "together": 8,
+              "touchesA": 11,
+              "touchesB": 25,
+              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
+            },
+            {
+              "a": "BoxOffice",
+              "b": "Pretix",
+              "together": 7,
+              "touchesA": 12,
+              "touchesB": 25,
+              "examples": ["61b0c739b842f61cd1e158477b63f5740d935981", "18e8f4bbc2ef75dd6a6132a60e2648c84c297e07", "a134b25d1e090fe5fd9846154cb11e52a39d88bb"]
+            },
+            {
+              "a": "Permissions",
+              "b": "Teams",
+              "together": 3,
+              "touchesA": 7,
+              "touchesB": 23,
+              "examples": ["860f06f8c8deb70a58cdff3689f08e8548e531fa", "82950a399e9e55bc95fff553a370e6c68d7b563f", "5c394cd96c09b3e5d311de8a2439cd89427c8429"]
+            }
+          ]
+        }
       }
     }
   },
   "version": "0.38.0",
   "config": "8a164fa8",
-  "tokens": "exact",
+  "tokens": "mixed",
   "failed": ["2026-12-11"],
-  "scoreBase": "2026-11-12",
-  "ruleBase": "2026-11-12"
+  "scoreBase": null,
+  "ruleBase": null
 }

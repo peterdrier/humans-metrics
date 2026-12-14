@@ -1,0 +1,155 @@
+{
+ "date": "2026-12-11",
+ "collector_version": 2,
+ "runs": 1456,
+ "conclusions": {
+  "success": 418,
+  "startup_failure": 456,
+  "skipped": 493,
+  "failure": 28,
+  "cancelled": 61
+ },
+ "reruns": 2,
+ "events": {
+  "pull_request": 366,
+  "pull_request_target": 456,
+  "issue_comment": 478,
+  "workflow_run": 63,
+  "push": 90,
+  "workflow_dispatch": 1,
+  "schedule": 2
+ },
+ "workflows": {
+  "Build and Test": {
+   "runs": 177,
+   "failure": 26,
+   "success": 95,
+   "conclusions": {
+    "success": 95,
+    "failure": 26,
+    "cancelled": 56
+   },
+   "duration_samples": 177,
+   "duration_p50_s": 424,
+   "duration_p90_s": 540,
+   "duration_s": 59883
+  },
+  "E2E Tests (QA)": {
+   "runs": 1,
+   "failure": 1,
+   "success": 0,
+   "conclusions": {
+    "failure": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 90,
+   "duration_p90_s": 90,
+   "duration_s": 90
+  },
+  "Flag PRs with merge conflicts": {
+   "runs": 174,
+   "failure": 0,
+   "success": 40,
+   "conclusions": {
+    "startup_failure": 129,
+    "success": 40,
+    "cancelled": 5
+   },
+   "duration_samples": 174,
+   "duration_p50_s": 0,
+   "duration_p90_s": 91,
+   "duration_s": 3515
+  },
+  "Label PRs that could merge themselves": {
+   "runs": 408,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "startup_failure": 134,
+    "skipped": 273,
+    "success": 1
+   },
+   "duration_samples": 408,
+   "duration_p50_s": 1,
+   "duration_p90_s": 8,
+   "duration_s": 793
+  },
+  "Label PRs with EF migrations": {
+   "runs": 129,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "startup_failure": 129
+   },
+   "duration_samples": 129,
+   "duration_p50_s": 0,
+   "duration_p90_s": 0,
+   "duration_s": 0
+  },
+  "Localization coverage sweep": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 208,
+   "duration_p90_s": 208,
+   "duration_s": 208
+  },
+  "PR Surface Report": {
+   "runs": 64,
+   "failure": 1,
+   "success": 58,
+   "conclusions": {
+    "success": 58,
+    "skipped": 5,
+    "failure": 1
+   },
+   "duration_samples": 64,
+   "duration_p50_s": 405,
+   "duration_p90_s": 518,
+   "duration_s": 24934
+  },
+  "PR Surface Report Comment": {
+   "runs": 63,
+   "failure": 0,
+   "success": 57,
+   "conclusions": {
+    "success": 57,
+    "skipped": 6
+   },
+   "duration_samples": 63,
+   "duration_p50_s": 10,
+   "duration_p90_s": 23,
+   "duration_s": 850
+  },
+  "Preview Database": {
+   "runs": 171,
+   "failure": 0,
+   "success": 166,
+   "conclusions": {
+    "success": 166,
+    "skipped": 5
+   },
+   "duration_samples": 171,
+   "duration_p50_s": 10,
+   "duration_p90_s": 16,
+   "duration_s": 2018
+  },
+  "claude-review": {
+   "runs": 268,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "skipped": 204,
+    "startup_failure": 64
+   },
+   "duration_samples": 268,
+   "duration_p50_s": 1,
+   "duration_p90_s": 10,
+   "duration_s": 765
+  }
+ }
+}

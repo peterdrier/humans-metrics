@@ -1,6 +1,6 @@
 {
  "date": "2026-12-06",
- "collector_version": 1,
+ "collector_version": 2,
  "runs": 509,
  "conclusions": {
   "startup_failure": 153,
@@ -24,54 +24,119 @@
    "runs": 69,
    "failure": 7,
    "success": 48,
+   "conclusions": {
+    "success": 48,
+    "cancelled": 14,
+    "failure": 7
+   },
+   "duration_samples": 69,
+   "duration_p50_s": 441,
+   "duration_p90_s": 523,
    "duration_s": 26426
   },
   "E2E Tests (QA)": {
    "runs": 1,
    "failure": 1,
    "success": 0,
+   "conclusions": {
+    "failure": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 73,
+   "duration_p90_s": 73,
    "duration_s": 73
   },
   "Flag PRs with merge conflicts": {
    "runs": 70,
    "failure": 0,
    "success": 27,
+   "conclusions": {
+    "startup_failure": 42,
+    "success": 27,
+    "cancelled": 1
+   },
+   "duration_samples": 70,
+   "duration_p50_s": 0,
+   "duration_p90_s": 53,
    "duration_s": 1155
   },
   "Label PRs that could merge themselves": {
    "runs": 132,
    "failure": 0,
    "success": 1,
+   "conclusions": {
+    "startup_failure": 44,
+    "skipped": 87,
+    "success": 1
+   },
+   "duration_samples": 132,
+   "duration_p50_s": 1,
+   "duration_p90_s": 7,
    "duration_s": 213
   },
   "Label PRs with EF migrations": {
    "runs": 41,
    "failure": 0,
    "success": 0,
+   "conclusions": {
+    "startup_failure": 41
+   },
+   "duration_samples": 41,
+   "duration_p50_s": 0,
+   "duration_p90_s": 0,
    "duration_s": 0
   },
   "PR Surface Report": {
    "runs": 23,
    "failure": 0,
    "success": 21,
+   "conclusions": {
+    "success": 21,
+    "skipped": 2
+   },
+   "duration_samples": 23,
+   "duration_p50_s": 353,
+   "duration_p90_s": 416,
    "duration_s": 7617
   },
   "PR Surface Report Comment": {
    "runs": 23,
    "failure": 0,
    "success": 21,
+   "conclusions": {
+    "success": 21,
+    "skipped": 2
+   },
+   "duration_samples": 23,
+   "duration_p50_s": 10,
+   "duration_p90_s": 11,
    "duration_s": 210
   },
   "Preview Database": {
    "runs": 61,
    "failure": 2,
    "success": 48,
+   "conclusions": {
+    "success": 48,
+    "failure": 2,
+    "skipped": 11
+   },
+   "duration_samples": 61,
+   "duration_p50_s": 9,
+   "duration_p90_s": 13,
    "duration_s": 575
   },
   "claude-review": {
    "runs": 89,
    "failure": 0,
    "success": 0,
+   "conclusions": {
+    "startup_failure": 26,
+    "skipped": 63
+   },
+   "duration_samples": 89,
+   "duration_p50_s": 1,
+   "duration_p90_s": 9,
    "duration_s": 211
   }
  }

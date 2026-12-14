@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "version": "0.38.0",
   "sections": [
     {"section": "Camps", "file": "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", "reach": 219, "fanOut": 10},
