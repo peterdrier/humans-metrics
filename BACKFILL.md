@@ -22,8 +22,11 @@ the sibling Humans clone in the cloud environment and inspect the queue.
 ```bash
 set -e
 if [ ! -e ../Humans ]; then
-  git clone https://github.com/peterdrier/Humans.git ../Humans
-elif [ "$(git -C ../Humans rev-parse --is-shallow-repository)" = true ]; then
+  git clone https://github.com/nobodies-collective/Humans.git ../Humans
+else   # main repo since 2026-12-19; an older clone points at the peterdrier/Humans fork
+  git -C ../Humans remote set-url origin https://github.com/nobodies-collective/Humans.git
+fi
+if [ "$(git -C ../Humans rev-parse --is-shallow-repository)" = true ]; then
   git -C ../Humans fetch --unshallow origin main
 else
   git -C ../Humans fetch origin main
@@ -101,7 +104,7 @@ when requested. Assign disjoint date ranges to separate cloud checkouts,
 newest first. In each checkout run the following for its assigned dates.
 
 ```bash
-ls ../Humans || git clone https://github.com/peterdrier/Humans ../Humans   # the Humans Stats project checks it out; full history, not shallow
+ls ../Humans || git clone https://github.com/nobodies-collective/Humans ../Humans   # the Humans Stats project checks it out; full history, not shallow
 dotnet tool install --global dotnet-coverage
 export PATH="$PATH:$HOME/.dotnet/tools"                            # for dotnet-coverage; appended so PATH reforge wins
 ANTHROPIC_API_KEY="$REFORGE_ANTHROPIC_API_KEY" \

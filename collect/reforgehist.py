@@ -51,6 +51,7 @@ T = tgt.load()   # replaced from --target in main()
 VERSION = 1
 COVERAGE_FORMAT = 2
 COVERAGE_TOOL = 'dotnet-coverage'
+HUMANS_REPOS = ('peterdrier/Humans', 'nobodies-collective/Humans')   # legacy caches predate coverage_settings
 HUMANS_COVERAGE_SETTINGS = dict(
     test_filter='FullyQualifiedName!~Humans.Integration.Tests',
     coverage_prefixes=['Humans', 'Profiles'],
@@ -79,7 +80,7 @@ def load_coverage_cache(path, commit, settings):
         if 'coverage_settings' in doc:
             if doc['coverage_settings'] != settings:
                 return None
-        elif T.get('gh') != 'peterdrier/Humans' or settings != HUMANS_COVERAGE_SETTINGS:
+        elif T.get('gh') not in HUMANS_REPOS or settings != HUMANS_COVERAGE_SETTINGS:
             return None
         tests = doc.get('tests')
         if not isinstance(tests, dict) or not successful_tests(tests) or not isinstance(doc.get('assemblies'), dict):
