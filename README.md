@@ -1,8 +1,10 @@
 # humans-metrics
 
-Codebase timeline for [peterdrier/Humans](https://github.com/peterdrier/Humans): one record per day of
+Codebase timeline for [nobodies-collective/Humans](https://github.com/nobodies-collective/Humans): one record per day of
 solution-wide and per-assembly stats, reforge structure metrics, and surface-score readings, rendered as a
 static page. Built to watch growth, slop and cleanup over an agent-driven project's life.
+Work moved there from the peterdrier/Humans fork on 2026-12-19. Every earlier fork commit is in its history,
+so git-based days are unchanged; PRs and Actions runs before the move come from the fork.
 
 GitHub Pages serves [the dashboard](docs/index.html) from `docs/` on `main`. Open it over HTTP so it can load the JSON files.
 
@@ -26,7 +28,7 @@ The overview loads a single summary. Switch between 7 and 28 days, then open a s
 | `data/stats/YYYY-MM-DD.json` | One file per day with a commit on Humans `main`: `commit`, `collector_version`, the solution row, a row per assembly (src and tests), ProjectReference edges. Git and cloc only. |
 | `data/git/<date>.json` | `collect/gitstats.py` records non-merge commits, files, lines, routines, models, daily author counts and commit hours. Lanes come from `collect/lanes.yml`. |
 | `data/churn/<date>.json` | `collect/churnstats.py`: per kind (prod = `src/` code, test = `tests/` code; migrations, generated and vendored files out) lines added and deleted by the non-merge commits that reached main that day, and raw lines in the tree. The page's Times written is cumulative added / lines now. Git only; kinds can be overridden by a target's `churn` block. |
-| `data/prs/<date>.json` | `collect/prstats.py` records PR counts, size, merge time, comments and reviews. Raw facts are cached in `data/prs/raw.jsonl` with the cursor in `cursor.json`. |
+| `data/prs/<date>.json` | `collect/prstats.py` records PR counts, size, merge time, comments and reviews. Raw facts are cached in `data/prs/raw.jsonl` with the cursor in `cursor.json`; after a repo move (the target's `moved` key) the new repo gets its own `raw-<owner>-<repo>.jsonl` pair, and PRs opened from the old repo are not counted twice. |
 | `data/actions/<date>.json` | `collect/actionstats.py` records workflow outcomes, elapsed durations, daily p50/p90 and re-runs. It revisits the latest saved day to pick up late completions. |
 | `data/coverage/YYYY-MM-DD.json` | `collect/coverage.py` via the reforge driver: unit-test bitmaps per source file, reused for the same commit and compatible suite on a successful run (`--retest` recomputes). |
 | `data/changes/<date>.json` | `collect/change_coverage.py` compares a coverage commit to snapshots 7 and 28 days earlier. It needs a local Git clone and cached coverage only. |

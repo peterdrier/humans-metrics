@@ -28,7 +28,7 @@ class ReforgeCoverageCacheTests(unittest.TestCase):
         scratch = self.enterContext(TemporaryDirectory())
         self.tree = Path(scratch)
         self.cache = self.tree / f'{DATE}.json'
-        self.target = {**HUMANS_SETTINGS, 'gh': 'peterdrier/Humans'}
+        self.target = {**HUMANS_SETTINGS, 'gh': 'nobodies-collective/Humans'}
         self.enterContext(patch.object(reforgehist, 'T', self.target))
 
     def cache_doc(self):

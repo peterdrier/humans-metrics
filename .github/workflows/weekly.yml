@@ -27,7 +27,7 @@ jobs:
         run: python3 -m unittest discover -s tests
 
       - name: Clone Humans (full history)
-        run: git clone --quiet https://github.com/peterdrier/Humans.git ../Humans
+        run: git clone --quiet https://github.com/nobodies-collective/Humans.git ../Humans
 
       - name: Tools
         run: sudo apt-get install -y -q cloc

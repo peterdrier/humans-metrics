@@ -12,5 +12,17 @@ def load(path=None):
     t['start'] = str(t['start'])
     return t
 
+def repos(t):
+    """(owner/repo, first day, last day) for each GitHub repo that served the target;
+    None is open-ended. A move day belongs to both repos."""
+    moved = t.get('moved')
+    if not moved:
+        return [(t['gh'], None, None)]
+    on = str(moved['on'])
+    return [(moved['from'], None, on), (t['gh'], on, None)]
+
+def repos_on(t, day):
+    return [r for r, first, last in repos(t) if (first is None or day >= first) and (last is None or day <= last)]
+
 def add_arg(ap):
     ap.add_argument('--target', help='target file (default targets/humans.yml)')

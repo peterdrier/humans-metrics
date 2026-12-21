@@ -95,12 +95,16 @@ def day_record(day, runs):
                 reruns=reruns, events=dict(events), workflows=summaries)
 
 
-def collect(repo, outdir, start, end):
+def collect(repos, outdir, start, end):
+    """repos: owner/repo, or a function from an ISO day to the repos that served it."""
+    if isinstance(repos, str):
+        repos = (lambda repo: lambda day: [repo])(repos)
     records = []
     day = start
     while day <= end:
         start_time = dt.datetime.combine(day, dt.time.min)
-        runs = runs_in_range(repo, start_time, start_time + DAY - SECOND)
+        runs = [run for repo in repos(day.isoformat())
+                for run in runs_in_range(repo, start_time, start_time + DAY - SECOND)]
         record = day_record(day.isoformat(), runs)
         records.append(record)
         print(f"  {day}: {record['runs']} runs", file=sys.stderr)
@@ -141,7 +145,7 @@ def main():
     else:
         have = sorted(outdir.glob('????-??-??.json'))
         start = dt.date.fromisoformat(have[-1].stem if have else target['start'])
-    collect(args.gh or target['gh'], outdir, start, end)
+    collect(args.gh or (lambda day: tgt.repos_on(target, day)), outdir, start, end)
 
 
 if __name__ == '__main__':

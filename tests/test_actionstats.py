@@ -133,6 +133,17 @@ class ActionStatsTests(unittest.TestCase):
             self.assertEqual(list(outdir.iterdir()), [saved])
             self.assertEqual(saved.read_text(encoding='utf-8'), '{"runs": 1}')
 
+    def test_move_day_sums_both_repos(self):
+        target = {'gh': 'new/repo', 'moved': {'from': 'old/repo', 'on': '2026-12-02'}}
+        with tempfile.TemporaryDirectory() as temp:
+            outdir = Path(temp)
+            fetch = lambda repo, start, end: [workflow_run(start.date().isoformat())] * (1 if repo == 'old/repo' else 10)
+            with patch.object(actionstats, 'runs_in_range', side_effect=fetch):
+                actionstats.collect(lambda day: actionstats.tgt.repos_on(target, day), outdir,
+                                    date(2026, 12, 1), date(2026, 12, 3))
+            runs = {p.stem: json.loads(p.read_bytes())['runs'] for p in outdir.glob('*.json')}
+            self.assertEqual(runs, {'2026-12-01': 1, '2026-12-02': 11, '2026-12-03': 10})
+
 
 if __name__ == '__main__':
     unittest.main()
