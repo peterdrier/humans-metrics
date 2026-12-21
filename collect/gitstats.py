@@ -70,7 +70,7 @@ def main():
     a = ap.parse_args()
     t = tgt.load(a.target)
     outdir = os.path.join(a.out, 'git'); os.makedirs(outdir, exist_ok=True)
-    d_to = a.d_to or git(a.repo, 'log', '-1', '--format=%cd', '--date=format-local:%Y-%m-%d', a.ref).strip()
+    d_to = a.d_to or min(git(a.repo, 'log', '-1', '--format=%cd', '--date=format-local:%Y-%m-%d', a.ref).strip(), tgt.last_full_day())
     if not a.d_from:
         have = sorted(f[:-5] for f in os.listdir(outdir) if f.endswith('.json'))
         a.d_from = (dt.date.fromisoformat(have[-1]) + dt.timedelta(days=1)).isoformat() if have else t['start']

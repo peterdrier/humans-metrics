@@ -74,7 +74,7 @@ def main():
     kind = Kinds({**DEFAULT, **(t.get('churn') or {})})
     outdir = os.path.join(a.out, 'churn'); os.makedirs(outdir, exist_ok=True)
     have = {} if a.redo else {f[:-5]: json.load(open(os.path.join(outdir, f)))['commit'] for f in sorted(os.listdir(outdir)) if f.endswith('.json')}
-    d_to = git(a.repo, 'log', '-1', '--format=%cd', '--date=format-local:%Y-%m-%d', a.ref).strip()
+    d_to = min(git(a.repo, 'log', '-1', '--format=%cd', '--date=format-local:%Y-%m-%d', a.ref).strip(), tgt.last_full_day())
     days = day_commits(a.repo, a.ref, t['start'], d_to)
     before = [have[d] for d in sorted(have)]   # every earlier snapshot: their history is already counted
     for d, sha in days.items():

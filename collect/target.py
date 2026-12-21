@@ -1,5 +1,5 @@
 """Loads a target file (targets/humans.yml by default); see that file for the keys."""
-import os, yaml
+import datetime as dt, os, yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT = os.path.join(ROOT, 'targets', 'humans.yml')
@@ -23,6 +23,10 @@ def repos(t):
 
 def repos_on(t, day):
     return [r for r, first, last in repos(t) if (first is None or day >= first) and (last is None or day <= last)]
+
+def last_full_day():
+    """Yesterday in UTC. Records are never recollected, so a day still in progress must wait."""
+    return (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)).isoformat()
 
 def add_arg(ap):
     ap.add_argument('--target', help='target file (default targets/humans.yml)')

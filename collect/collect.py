@@ -188,7 +188,7 @@ def main():
     t = tgt.load(a.target)
     stats_dir = os.path.join(a.out, 'stats'); os.makedirs(stats_dir, exist_ok=True)
     reforge_dir = os.path.join(a.out, 'reforge'); os.makedirs(reforge_dir, exist_ok=True)
-    d_to = a.d_to or dt.date.today().isoformat()
+    d_to = a.d_to or tgt.last_full_day()
     probe = reforge_dir if a.reforge_only else stats_dir
     have = sorted(f[:-5] for f in os.listdir(probe) if f.endswith('.json'))
     if a.d_from: d_from = a.d_from
