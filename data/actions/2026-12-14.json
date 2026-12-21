@@ -1,0 +1,180 @@
+{
+ "date": "2026-12-14",
+ "collector_version": 2,
+ "runs": 134,
+ "conclusions": {
+  "success": 68,
+  "startup_failure": 34,
+  "skipped": 26,
+  "cancelled": 4,
+  "failure": 2
+ },
+ "reruns": 0,
+ "events": {
+  "schedule": 3,
+  "workflow_run": 4,
+  "issue_comment": 39,
+  "pull_request": 35,
+  "pull_request_target": 46,
+  "push": 4,
+  "dynamic": 3
+ },
+ "workflows": {
+  "Build and Test": {
+   "runs": 16,
+   "failure": 2,
+   "success": 9,
+   "conclusions": {
+    "success": 9,
+    "cancelled": 2,
+    "startup_failure": 3,
+    "failure": 2
+   },
+   "duration_samples": 16,
+   "duration_p50_s": 434,
+   "duration_p90_s": 483,
+   "duration_s": 5066
+  },
+  "E2E Tests (QA)": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 49,
+   "duration_p90_s": 49,
+   "duration_s": 49
+  },
+  "Flag PRs with merge conflicts": {
+   "runs": 15,
+   "failure": 0,
+   "success": 12,
+   "conclusions": {
+    "success": 12,
+    "startup_failure": 3
+   },
+   "duration_samples": 15,
+   "duration_p50_s": 8,
+   "duration_p90_s": 62,
+   "duration_s": 225
+  },
+  "Label PRs that could merge themselves": {
+   "runs": 34,
+   "failure": 0,
+   "success": 9,
+   "conclusions": {
+    "startup_failure": 11,
+    "skipped": 13,
+    "success": 9,
+    "cancelled": 1
+   },
+   "duration_samples": 34,
+   "duration_p50_s": 1,
+   "duration_p90_s": 10,
+   "duration_s": 130
+  },
+  "Label PRs with EF migrations": {
+   "runs": 13,
+   "failure": 0,
+   "success": 10,
+   "conclusions": {
+    "success": 10,
+    "startup_failure": 3
+   },
+   "duration_samples": 13,
+   "duration_p50_s": 16,
+   "duration_p90_s": 21,
+   "duration_s": 175
+  },
+  "PR Surface Report": {
+   "runs": 7,
+   "failure": 0,
+   "success": 4,
+   "conclusions": {
+    "success": 4,
+    "startup_failure": 3
+   },
+   "duration_samples": 7,
+   "duration_p50_s": 366,
+   "duration_p90_s": 522,
+   "duration_s": 1780
+  },
+  "PR Surface Report Comment": {
+   "runs": 4,
+   "failure": 0,
+   "success": 4,
+   "conclusions": {
+    "success": 4
+   },
+   "duration_samples": 4,
+   "duration_p50_s": 9,
+   "duration_p90_s": 12,
+   "duration_s": 42
+  },
+  "Preview Database": {
+   "runs": 16,
+   "failure": 0,
+   "success": 13,
+   "conclusions": {
+    "success": 13,
+    "startup_failure": 3
+   },
+   "duration_samples": 16,
+   "duration_p50_s": 9,
+   "duration_p90_s": 12,
+   "duration_s": 130
+  },
+  "claude-review": {
+   "runs": 25,
+   "failure": 0,
+   "success": 4,
+   "conclusions": {
+    "startup_failure": 8,
+    "skipped": 13,
+    "success": 4
+   },
+   "duration_samples": 25,
+   "duration_p50_s": 1,
+   "duration_p90_s": 59,
+   "duration_s": 374
+  },
+  "github_actions in /. - Update #1789638270": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 54,
+   "duration_p90_s": 54,
+   "duration_s": 54
+  },
+  "npm_and_yarn in /tests/e2e - Update #1789638269": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 59,
+   "duration_p90_s": 59,
+   "duration_s": 59
+  },
+  "nuget in /. - Update #1789638250": {
+   "runs": 1,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "cancelled": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 3308,
+   "duration_p90_s": 3308,
+   "duration_s": 3308
+  }
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "date": "2026-12-18",
+ "collector_version": 2,
+ "runs": 107,
+ "conclusions": {
+  "success": 61,
+  "cancelled": 6,
+  "startup_failure": 15,
+  "skipped": 25
+ },
+ "reruns": 1,
+ "events": {
+  "push": 9,
+  "pull_request": 27,
+  "pull_request_target": 24,
+  "schedule": 3,
+  "workflow_run": 3,
+  "issue_comment": 41
+ },
+ "workflows": {
+  "Build and Test": {
+   "runs": 11,
+   "failure": 0,
+   "success": 9,
+   "conclusions": {
+    "success": 9,
+    "cancelled": 2
+   },
+   "duration_samples": 11,
+   "duration_p50_s": 467,
+   "duration_p90_s": 512,
+   "duration_s": 4291
+  },
+  "E2E Tests (QA)": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 45,
+   "duration_p90_s": 45,
+   "duration_s": 45
+  },
+  "Flag PRs with merge conflicts": {
+   "runs": 10,
+   "failure": 0,
+   "success": 10,
+   "conclusions": {
+    "success": 10
+   },
+   "duration_samples": 10,
+   "duration_p50_s": 12,
+   "duration_p90_s": 25,
+   "duration_s": 157
+  },
+  "Label PRs that could merge themselves": {
+   "runs": 29,
+   "failure": 0,
+   "success": 6,
+   "conclusions": {
+    "success": 6,
+    "startup_failure": 9,
+    "skipped": 12,
+    "cancelled": 2
+   },
+   "duration_samples": 29,
+   "duration_p50_s": 1,
+   "duration_p90_s": 12,
+   "duration_s": 117
+  },
+  "Label PRs with EF migrations": {
+   "runs": 7,
+   "failure": 0,
+   "success": 7,
+   "conclusions": {
+    "success": 7
+   },
+   "duration_samples": 7,
+   "duration_p50_s": 22,
+   "duration_p90_s": 39,
+   "duration_s": 176
+  },
+  "PR Surface Report": {
+   "runs": 3,
+   "failure": 0,
+   "success": 3,
+   "conclusions": {
+    "success": 3
+   },
+   "duration_samples": 3,
+   "duration_p50_s": 546,
+   "duration_p90_s": 551,
+   "duration_s": 1529
+  },
+  "PR Surface Report Comment": {
+   "runs": 3,
+   "failure": 0,
+   "success": 3,
+   "conclusions": {
+    "success": 3
+   },
+   "duration_samples": 3,
+   "duration_p50_s": 15,
+   "duration_p90_s": 16,
+   "duration_s": 44
+  },
+  "Preview Database": {
+   "runs": 11,
+   "failure": 0,
+   "success": 11,
+   "conclusions": {
+    "success": 11
+   },
+   "duration_samples": 11,
+   "duration_p50_s": 9,
+   "duration_p90_s": 13,
+   "duration_s": 111
+  },
+  "Proxmox opened refs/pull/3212/merge 311a1a7a4faa70e002ed46fd98ce11f21661581c": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 258,
+   "duration_p90_s": 258,
+   "duration_s": 258
+  },
+  "Proxmox opened refs/pull/3213/merge fc9ca32f4c0f7451f5077659755f8cdfff3190be": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 222,
+   "duration_p90_s": 222,
+   "duration_s": 222
+  },
+  "Proxmox opened refs/pull/3214/merge f807d6c1a46f68621c968d3948eb0f61083caa26": {
+   "runs": 1,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "cancelled": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 62,
+   "duration_p90_s": 62,
+   "duration_s": 62
+  },
+  "Proxmox push refs/heads/main 2a2e4c0de94811547579cf6d021b4def40eb7e9a": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 267,
+   "duration_p90_s": 267,
+   "duration_s": 267
+  },
+  "Proxmox push refs/heads/main bde010748f7366045edbb74de8a909e8e8202d49": {
+   "runs": 1,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "cancelled": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 15,
+   "duration_p90_s": 15,
+   "duration_s": 15
+  },
+  "Proxmox push refs/heads/main cf3837782a763a290a3e1c89ef5ceeb604e27b26": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 219,
+   "duration_p90_s": 219,
+   "duration_s": 219
+  },
+  "Proxmox synchronize refs/pull/3212/merge 1f341e8697c534d8a70b29abfb4509a3da122e0c": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 226,
+   "duration_p90_s": 226,
+   "duration_s": 226
+  },
+  "Proxmox synchronize refs/pull/3212/merge f4ae5d8b730f588d60015e04a00b3ede8e22222b": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 230,
+   "duration_p90_s": 230,
+   "duration_s": 230
+  },
+  "Proxmox synchronize refs/pull/3214/merge 248bd5808cd9356a2f035d085ddc890461ad600f": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 247,
+   "duration_p90_s": 247,
+   "duration_s": 247
+  },
+  "Proxmox synchronize refs/pull/3214/merge 4a84e0703375e0c542bb5acbb330e2b659ede81e": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 230,
+   "duration_p90_s": 230,
+   "duration_s": 230
+  },
+  "claude-review": {
+   "runs": 22,
+   "failure": 0,
+   "success": 3,
+   "conclusions": {
+    "startup_failure": 6,
+    "skipped": 13,
+    "success": 3
+   },
+   "duration_samples": 22,
+   "duration_p50_s": 1,
+   "duration_p90_s": 62,
+   "duration_s": 257
+  }
+ }
+}

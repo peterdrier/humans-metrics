@@ -1,0 +1,33 @@
+{
+ "bytes": 1134267906,
+ "categories": {
+  "camps": {
+   "bytes": 155574150,
+   "count": 86
+  },
+  "containers": {
+   "bytes": 78283869,
+   "count": 56
+  },
+  "expense-attachments": {
+   "bytes": 884088620,
+   "count": 1379
+  },
+  "issues": {
+   "bytes": 4609989,
+   "count": 13
+  },
+  "profile-pictures": {
+   "bytes": 329932,
+   "count": 3
+  },
+  "surveys": {
+   "bytes": 11381346,
+   "count": 19
+  }
+ },
+ "collected_on": "2026-12-21",
+ "collector_version": 1,
+ "count": 1556,
+ "date": "2026-12-17"
+}

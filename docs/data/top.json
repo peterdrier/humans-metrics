@@ -1,40 +1,40 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-20",
   "version": "0.38.0",
   "classes": [
     {"name": "Service", "section": "Finance", "lines": 3452, "methods": 119, "risk": 80},
     {"name": "TicketCheckoutService", "section": "Tickets", "lines": 2918, "methods": 115, "risk": 76},
-    {"name": "TeamService", "section": "Teams", "lines": 2619, "methods": 107, "risk": 93},
-    {"name": "AssemblyVoteService", "section": "Governance", "lines": 2516, "methods": 103, "risk": 76},
-    {"name": "WorkgroupService", "section": "Workgroups", "lines": 2094, "methods": 104, "risk": 63},
-    {"name": "CampService", "section": "Camps", "lines": 2086, "methods": 76, "risk": 66},
-    {"name": "ShiftManagementService", "section": "Shifts", "lines": 1836, "methods": 69, "risk": 71},
-    {"name": "ExpenseReportService", "section": "Expenses", "lines": 1518, "methods": 62, "risk": 68},
-    {"name": "Service", "section": "Store", "lines": 1507, "methods": 57, "risk": 70},
-    {"name": "ShiftSignupService", "section": "Shifts", "lines": 1231, "methods": 60, "risk": 70}
+    {"name": "TeamService", "section": "Teams", "lines": 2643, "methods": 109, "risk": 94},
+    {"name": "AssemblyVoteService", "section": "Governance", "lines": 2610, "methods": 105, "risk": 76},
+    {"name": "WorkgroupService", "section": "Workgroups", "lines": 2096, "methods": 104, "risk": 63},
+    {"name": "CampService", "section": "Camps", "lines": 2074, "methods": 75, "risk": 65},
+    {"name": "ShiftManagementService", "section": "Shifts", "lines": 1850, "methods": 71, "risk": 71},
+    {"name": "Service", "section": "Store", "lines": 1516, "methods": 58, "risk": 70},
+    {"name": "ExpenseReportService", "section": "Expenses", "lines": 1500, "methods": 61, "risk": 68},
+    {"name": "ShiftSignupService", "section": "Shifts", "lines": 1241, "methods": 59, "risk": 69}
   ],
   "risk": [
-    {"name": "TeamService", "section": "Teams", "lines": 2619, "methods": 107, "risk": 93},
+    {"name": "TeamService", "section": "Teams", "lines": 2643, "methods": 109, "risk": 94},
     {"name": "Service", "section": "Finance", "lines": 3452, "methods": 119, "risk": 80},
-    {"name": "AssemblyVoteService", "section": "Governance", "lines": 2516, "methods": 103, "risk": 76},
+    {"name": "AssemblyVoteService", "section": "Governance", "lines": 2610, "methods": 105, "risk": 76},
     {"name": "TicketCheckoutService", "section": "Tickets", "lines": 2918, "methods": 115, "risk": 76},
-    {"name": "UserService", "section": "Users", "lines": 1171, "methods": 47, "risk": 74},
-    {"name": "ShiftManagementService", "section": "Shifts", "lines": 1836, "methods": 69, "risk": 71},
+    {"name": "UserService", "section": "Users", "lines": 1171, "methods": 47, "risk": 73},
+    {"name": "ShiftManagementService", "section": "Shifts", "lines": 1850, "methods": 71, "risk": 71},
     {"name": "CachingUserService", "section": "Users", "lines": 656, "methods": 48, "risk": 71},
     {"name": "UserEmailService", "section": "Users", "lines": 863, "methods": 36, "risk": 71},
-    {"name": "CachingCampService", "section": "Camps", "lines": 825, "methods": 69, "risk": 70},
+    {"name": "CachingCampService", "section": "Camps", "lines": 811, "methods": 68, "risk": 70},
     {"name": "EventService", "section": "Events", "lines": 870, "methods": 64, "risk": 70}
   ],
   "methods": [
-    {"name": "ShiftManagerTool.ManageAsync", "section": "Shifts", "cyclomatic": 119, "classLines": 165},
-    {"name": "StatementLedger.Build", "section": "Finance", "cyclomatic": 67, "classLines": 388},
+    {"name": "ShiftManagerTool.ManageAsync", "section": "Shifts", "cyclomatic": 112, "classLines": 154},
     {"name": "TicketCheckoutService.StartCheckoutAsync", "section": "Tickets", "cyclomatic": 66, "classLines": 2918},
-    {"name": "TaxWorksheet.Classify", "section": "Finance", "cyclomatic": 56, "classLines": 265},
     {"name": "Service.BookOneTransferAsync", "section": "Finance", "cyclomatic": 53, "classLines": 3452},
+    {"name": "StatementLedger.Build", "section": "Finance", "cyclomatic": 51, "classLines": 408},
     {"name": "SurveyDefinitionValidation.ValidateQuestionConfiguration", "section": "Surveys", "cyclomatic": 41, "classLines": 309},
-    {"name": "AnthropicClient.StreamAsync", "section": "LLMs", "cyclomatic": 39, "classLines": 361},
     {"name": "FinanceOverviewService.GetStatementsAsync", "section": "Finance", "cyclomatic": 38, "classLines": 608},
     {"name": "SurveyChangeDescription.DescribeSurveyChanges", "section": "Surveys", "cyclomatic": 38, "classLines": 94},
-    {"name": "RoleManagerTool.ManageAsync", "section": "Roles", "cyclomatic": 36, "classLines": 70}
+    {"name": "TaxWorksheet.Build", "section": "Finance", "cyclomatic": 37, "classLines": 277},
+    {"name": "Service.RecordAdminPaymentAsync", "section": "Store", "cyclomatic": 35, "classLines": 1516},
+    {"name": "ProfileCardViewComponent.InvokeAsync", "section": "Users", "cyclomatic": 35, "classLines": 125}
   ]
 }

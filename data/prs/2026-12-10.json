@@ -4,17 +4,17 @@
  "opened": 25,
  "lanes": {
   "automation": {
+   "closed": 5,
+   "bot_comments": 13,
    "merged": 2,
    "lines": 1854,
    "files": 111,
-   "human_comments": 8,
-   "bot_comments": 13,
    "reviews": 2,
    "changes_requested": 0,
-   "closed": 5,
+   "human_comments": 8,
    "ttm_hours": [
-    14.9,
-    12.4
+    12.4,
+    14.9
    ]
   },
   "other": {
@@ -30,24 +30,24 @@
    "human_comments": 42,
    "ttm_hours": [
     265.3,
-    22.7,
-    22.7,
+    1.5,
+    0.2,
+    0.2,
     1.2,
+    1.1,
+    0.7,
+    0.7,
+    16.5,
+    22.7,
+    0.4,
+    22.7,
+    15.3,
     18.3,
     3.9,
     3.8,
-    2.2,
     0.3,
-    15.3,
-    16.5,
-    0.4,
-    0.7,
-    0.7,
-    1.1,
-    1.5,
-    1.2,
-    0.2,
-    0.2
+    2.2,
+    1.2
    ]
   }
  },

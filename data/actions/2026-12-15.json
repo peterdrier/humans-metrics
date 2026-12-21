@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-15",
+ "collector_version": 2,
+ "runs": 153,
+ "conclusions": {
+  "success": 83,
+  "failure": 2,
+  "startup_failure": 34,
+  "skipped": 23,
+  "cancelled": 11
+ },
+ "reruns": 0,
+ "events": {
+  "push": 14,
+  "schedule": 1,
+  "pull_request": 38,
+  "pull_request_target": 48,
+  "issue_comment": 46,
+  "dynamic": 1,
+  "workflow_run": 5
+ },
+ "workflows": {
+  "Build and Test": {
+   "runs": 23,
+   "failure": 2,
+   "success": 12,
+   "conclusions": {
+    "success": 12,
+    "failure": 2,
+    "startup_failure": 3,
+    "cancelled": 6
+   },
+   "duration_samples": 23,
+   "duration_p50_s": 426,
+   "duration_p90_s": 542,
+   "duration_s": 7095
+  },
+  "Flag PRs with merge conflicts": {
+   "runs": 22,
+   "failure": 0,
+   "success": 18,
+   "conclusions": {
+    "success": 18,
+    "startup_failure": 3,
+    "cancelled": 1
+   },
+   "duration_samples": 22,
+   "duration_p50_s": 9,
+   "duration_p90_s": 65,
+   "duration_s": 516
+  },
+  "Label PRs that could merge themselves": {
+   "runs": 40,
+   "failure": 0,
+   "success": 11,
+   "conclusions": {
+    "success": 11,
+    "startup_failure": 14,
+    "skipped": 11,
+    "cancelled": 4
+   },
+   "duration_samples": 40,
+   "duration_p50_s": 2,
+   "duration_p90_s": 12,
+   "duration_s": 204
+  },
+  "Label PRs with EF migrations": {
+   "runs": 15,
+   "failure": 0,
+   "success": 12,
+   "conclusions": {
+    "success": 12,
+    "startup_failure": 3
+   },
+   "duration_samples": 15,
+   "duration_p50_s": 17,
+   "duration_p90_s": 24,
+   "duration_s": 240
+  },
+  "PR Surface Report": {
+   "runs": 4,
+   "failure": 0,
+   "success": 4,
+   "conclusions": {
+    "success": 4
+   },
+   "duration_samples": 4,
+   "duration_p50_s": 420,
+   "duration_p90_s": 558,
+   "duration_s": 1814
+  },
+  "PR Surface Report Comment": {
+   "runs": 5,
+   "failure": 0,
+   "success": 4,
+   "conclusions": {
+    "success": 4,
+    "startup_failure": 1
+   },
+   "duration_samples": 5,
+   "duration_p50_s": 11,
+   "duration_p90_s": 14,
+   "duration_s": 46
+  },
+  "Preview Database": {
+   "runs": 19,
+   "failure": 0,
+   "success": 17,
+   "conclusions": {
+    "success": 17,
+    "startup_failure": 2
+   },
+   "duration_samples": 19,
+   "duration_p50_s": 9,
+   "duration_p90_s": 14,
+   "duration_s": 182
+  },
+  "claude-review": {
+   "runs": 24,
+   "failure": 0,
+   "success": 4,
+   "conclusions": {
+    "skipped": 12,
+    "startup_failure": 8,
+    "success": 4
+   },
+   "duration_samples": 24,
+   "duration_p50_s": 1,
+   "duration_p90_s": 84,
+   "duration_s": 379
+  },
+  "nuget in / for Chaff - Update #1793054607": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 2163,
+   "duration_p90_s": 2163,
+   "duration_s": 2163
+  }
+ }
+}

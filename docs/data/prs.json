@@ -3737,7 +3737,7 @@
         "reviews": 3,
         "changes_requested": 0,
         "closed": 1,
-        "ttm_hours": [12.1, 11.9, 14.1, 8.8, 0.4, 0.4, 0.3, 1.8, 2.1, 2.3, 1.2, 1.1, 0.5]
+        "ttm_hours": [12.1, 11.9, 14.1, 8.8, 0.4, 0.4, 0.3, 0.5, 1.1, 1.2, 2.3, 2.1, 1.8]
       }
     },
     "gate": {"review_comments": 0, "merges": 0},
@@ -3757,7 +3757,7 @@
         "changes_requested": 0,
         "bot_comments": 12,
         "human_comments": 7,
-        "ttm_hours": [10.2, 10.9, 0.2, 0.2, 10.5]
+        "ttm_hours": [10.5, 10.9, 10.2, 0.2, 0.2]
       }
     },
     "gate": {},
@@ -3777,7 +3777,7 @@
         "bot_comments": 78,
         "reviews": 5,
         "changes_requested": 0,
-        "ttm_hours": [0.3, 2.4, 0.2, 0.1, 15.6, 21.0, 18.3, 18.2, 17.1, 37.9, 16.8, 16.9, 16.9, 17.0, 17.0, 17.0, 18.9, 4.2, 16.2, 0.2, 2.0]
+        "ttm_hours": [37.9, 21.0, 18.9, 2.0, 17.0, 17.0, 17.0, 16.9, 16.9, 16.8, 17.1, 18.2, 0.2, 18.3, 16.2, 15.6, 4.2, 0.1, 2.4, 0.3, 0.2]
       }
     },
     "gate": {},
@@ -3789,15 +3789,15 @@
     "opened": 25,
     "lanes": {
       "automation": {
+        "closed": 5,
+        "bot_comments": 13,
         "merged": 2,
         "lines": 1854,
         "files": 111,
-        "human_comments": 8,
-        "bot_comments": 13,
         "reviews": 2,
         "changes_requested": 0,
-        "closed": 5,
-        "ttm_hours": [14.9, 12.4]
+        "human_comments": 8,
+        "ttm_hours": [12.4, 14.9]
       },
       "other": {"closed": 2},
       "peter": {
@@ -3808,7 +3808,7 @@
         "changes_requested": 0,
         "bot_comments": 70,
         "human_comments": 42,
-        "ttm_hours": [265.3, 22.7, 22.7, 1.2, 18.3, 3.9, 3.8, 2.2, 0.3, 15.3, 16.5, 0.4, 0.7, 0.7, 1.1, 1.5, 1.2, 0.2, 0.2]
+        "ttm_hours": [265.3, 1.5, 0.2, 0.2, 1.2, 1.1, 0.7, 0.7, 16.5, 22.7, 0.4, 22.7, 15.3, 18.3, 3.9, 3.8, 0.3, 2.2, 1.2]
       }
     },
     "gate": {"review_comments": 0, "merges": 0},
@@ -3827,17 +3827,17 @@
         "bot_comments": 36,
         "reviews": 2,
         "changes_requested": 0,
-        "ttm_hours": [0.1, 0.1, 0.1, 0.2, 0.2, 0.8, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.1, 0.1, 11.0, 6.1]
+        "ttm_hours": [11.0, 6.1, 0.1, 0.1, 0.3, 0.2, 0.2, 0.8, 0.2, 0.2, 0.2, 0.2, 0.2, 0.1, 0.2, 0.2, 0.1, 0.1, 0.1]
       },
       "peter": {
         "merged": 27,
         "lines": 60259,
         "files": 1961,
+        "human_comments": 43,
+        "bot_comments": 95,
         "reviews": 6,
         "changes_requested": 0,
-        "bot_comments": 95,
-        "human_comments": 43,
-        "ttm_hours": [8.2, 0.4, 0.8, 0.4, 25.6, 0.2, 7.4, 0.3, 0.7, 0.6, 0.6, 0.8, 2.7, 2.4, 2.2, 1.9, 3.1, 1.8, 2.3, 1.2, 0.2, 1.2, 0.8, 0.9, 11.2, 10.5, 0.5]
+        "ttm_hours": [25.6, 10.5, 11.2, 0.5, 0.9, 1.2, 2.3, 0.8, 7.4, 8.2, 1.2, 3.1, 2.7, 0.2, 1.8, 2.4, 2.2, 1.9, 0.8, 0.6, 0.6, 0.7, 0.3, 0.8, 0.2, 0.4, 0.4]
       }
     },
     "gate": {},
@@ -3854,7 +3854,7 @@
         "files": 260,
         "human_comments": 27,
         "bot_comments": 49,
-        "ttm_hours": [1.1, 0.9, 6.6, 0.2, 0.2, 0.2, 2.3, 0.2, 0.3, 0.2, 0.2, 0.2, 0.1, 0.2, 0.2, 0.2, 0.0, 0.1]
+        "ttm_hours": [0.1, 0.2, 0.0, 0.2, 0.2, 0.1, 0.2, 0.2, 2.3, 0.2, 0.3, 0.2, 0.2, 0.2, 0.2, 6.6, 0.9, 1.1]
       },
       "other": {
         "merged": 4,
@@ -3876,46 +3876,46 @@
         "changes_requested": 0,
         "closed": 1,
         "ttm_hours": [
-          0.9,
-          0.2,
-          4.5,
-          4.6,
-          3.7,
-          4.2,
-          3.4,
-          3.6,
-          14.3,
-          3.5,
-          4.2,
-          10.4,
-          2.1,
-          9.7,
-          0.2,
-          0.2,
-          2.8,
-          0.3,
-          0.2,
-          0.8,
-          0.6,
-          0.7,
-          0.9,
-          1.8,
           8.2,
-          2.6,
-          0.3,
-          1.3,
-          1.4,
-          1.8,
-          1.6,
-          1.6,
-          1.9,
-          8.5,
-          1.4,
-          1.5,
-          2.6,
           7.9,
+          8.5,
           8.2,
-          0.1
+          2.6,
+          1.9,
+          2.6,
+          1.5,
+          1.4,
+          1.6,
+          1.8,
+          1.6,
+          1.4,
+          1.3,
+          2.8,
+          1.8,
+          0.1,
+          0.9,
+          0.3,
+          0.7,
+          0.6,
+          0.8,
+          0.3,
+          0.2,
+          9.7,
+          14.3,
+          0.2,
+          0.2,
+          10.4,
+          4.2,
+          3.5,
+          2.1,
+          3.6,
+          4.6,
+          4.5,
+          3.4,
+          4.2,
+          3.7,
+          0.9,
+          0.2
         ]
       }
     },
@@ -3928,10 +3928,10 @@
     "opened": 8,
     "lanes": {
       "automation": {"merged": 1, "lines": 247, "files": 16, "reviews": 1, "changes_requested": 0, "bot_comments": 5, "human_comments": 4, "ttm_hours": [15.2]},
-      "peter": {"merged": 4, "lines": 31297, "files": 820, "human_comments": 4, "bot_comments": 15, "ttm_hours": [0.0, 13.9, 10.5, 0.2]}
+      "peter": {"merged": 4, "lines": 31297, "files": 820, "human_comments": 4, "bot_comments": 15, "ttm_hours": [13.9, 10.5, 0.2, 0.0]}
     },
     "gate": {},
-    "bots": {"chatgpt-codex-connector[bot]": 10, "github-actions[bot]": 10}
+    "bots": {"github-actions[bot]": 10, "chatgpt-codex-connector[bot]": 10}
   },
   {
     "date": "2026-12-14",
@@ -3943,5 +3943,66 @@
     },
     "gate": {},
     "bots": {"chatgpt-codex-connector[bot]": 4, "github-actions[bot]": 2}
+  },
+  {
+    "date": "2026-12-15",
+    "collector_version": 1,
+    "opened": 4,
+    "lanes": {
+      "automation": {"merged": 2, "lines": 19849, "files": 288, "human_comments": 4, "bot_comments": 4, "ttm_hours": [26.0, 15.9]},
+      "other": {"closed": 1, "bot_comments": 1, "human_comments": 2},
+      "peter": {"merged": 3, "lines": 1753, "files": 44, "reviews": 10, "changes_requested": 0, "bot_comments": 19, "human_comments": 13, "ttm_hours": [26.3, 22.6, 2.7]}
+    },
+    "gate": {"review_comments": 1, "merges": 1},
+    "bots": {"github-actions[bot]": 14, "chatgpt-codex-connector[bot]": 10}
+  },
+  {"date": "2026-12-16", "collector_version": 1, "opened": 7, "lanes": {}, "gate": {}, "bots": {}},
+  {
+    "date": "2026-12-17",
+    "collector_version": 1,
+    "opened": 3,
+    "lanes": {
+      "automation": {"merged": 4, "lines": 2680, "files": 101, "human_comments": 12, "bot_comments": 8, "ttm_hours": [74.7, 73.6, 59.4, 39.8]},
+      "other": {"merged": 1, "lines": 283, "files": 4, "bot_comments": 2, "human_comments": 3, "ttm_hours": [105.6]},
+      "peter": {
+        "merged": 12,
+        "lines": 3639,
+        "files": 253,
+        "human_comments": 26,
+        "bot_comments": 64,
+        "reviews": 14,
+        "changes_requested": 0,
+        "ttm_hours": [94.9, 94.2, 41.1, 21.3, 16.1, 0.4, 63.6, 29.7, 36.1, 28.7, 28.6, 5.7]
+      }
+    },
+    "gate": {"review_comments": 2, "merges": 3},
+    "bots": {"chatgpt-codex-connector[bot]": 31, "github-actions[bot]": 43}
+  },
+  {
+    "date": "2026-12-18",
+    "collector_version": 1,
+    "opened": 3,
+    "lanes": {
+      "automation": {"merged": 2, "lines": 1043, "files": 83, "human_comments": 7, "bot_comments": 7, "ttm_hours": [11.1, 5.5]},
+      "peter": {"merged": 1, "lines": 78, "files": 7, "human_comments": 1, "bot_comments": 4, "ttm_hours": [8.4]}
+    },
+    "gate": {},
+    "bots": {"github-actions[bot]": 5, "chatgpt-codex-connector[bot]": 6}
+  },
+  {
+    "date": "2026-12-19",
+    "collector_version": 1,
+    "opened": 4,
+    "lanes": {"peter": {"closed": 4, "human_comments": 7, "bot_comments": 11, "merged": 1, "lines": 5, "files": 1, "ttm_hours": [0.5]}},
+    "gate": {},
+    "bots": {"chatgpt-codex-connector[bot]": 6, "github-actions[bot]": 5}
+  },
+  {
+    "date": "2026-12-20",
+    "collector_version": 1,
+    "opened": 4,
+    "lanes": {"peter": {"closed": 4, "human_comments": 11, "bot_comments": 9, "reviews": 1, "changes_requested": 0}},
+    "gate": {},
+    "bots": {"chatgpt-codex-connector[bot]": 6, "github-actions[bot]": 3}
   }
 ]

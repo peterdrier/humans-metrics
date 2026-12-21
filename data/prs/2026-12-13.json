@@ -22,16 +22,16 @@
    "human_comments": 4,
    "bot_comments": 15,
    "ttm_hours": [
-    0.0,
     13.9,
     10.5,
-    0.2
+    0.2,
+    0.0
    ]
   }
  },
  "gate": {},
  "bots": {
-  "chatgpt-codex-connector[bot]": 10,
-  "github-actions[bot]": 10
+  "github-actions[bot]": 10,
+  "chatgpt-codex-connector[bot]": 10
  }
 }

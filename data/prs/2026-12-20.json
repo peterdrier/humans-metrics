@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-20",
+ "collector_version": 1,
+ "opened": 4,
+ "lanes": {
+  "peter": {
+   "closed": 4,
+   "human_comments": 11,
+   "bot_comments": 9,
+   "reviews": 1,
+   "changes_requested": 0
+  }
+ },
+ "gate": {},
+ "bots": {
+  "chatgpt-codex-connector[bot]": 6,
+  "github-actions[bot]": 3
+ }
+}
