@@ -46,7 +46,7 @@ The overview loads a single summary. Switch between 7 and 28 days, then open a s
 
 Code snapshots carry a commit and collector version. API records use their own observation dates. This lets you rerun one producer without editing the others.
 
-For a [monthly backfill in Claude Cloud](BACKFILL.md#monthly-backfill-in-claude-cloud), say **“Backfill with 4 workers.”** Choose any positive worker count. Each worker handles one calendar month at a time using cached coverage, Reforge snapshots and Git. The coordinator verifies the combined results, rebuilds the site and opens one PR. Run `python3 collect/backfill.py --plan` to see the months without writing data. [Reforge rescoring](BACKFILL.md#reforge-history) is a separate operation.
+For a [monthly backfill in Claude Cloud](BACKFILL.md#monthly-backfill-in-claude-cloud), say **“Backfill with 4 workers.”** Choose any positive worker count. Each worker handles one calendar month at a time using cached coverage, Reforge snapshots and Git. The coordinator verifies the combined results, rebuilds the site and pushes once to `main`. Run `python3 collect/backfill.py --plan` to see the months without writing data. [Reforge rescoring](BACKFILL.md#reforge-history) is a separate operation.
 
 ## Running it
 

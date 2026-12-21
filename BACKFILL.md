@@ -4,7 +4,7 @@
 
 Give Claude Cloud a prompt such as **“Backfill with 4 workers.”** Replace
 4 with the maximum number of workers to run at once. The coordinator owns
-setup, month assignments, retries, verification and one pull request.
+setup, month assignments, retries, verification and one push to `main`.
 
 The default job rebuilds **changed-line coverage, code survival and hidden
 coupling**. It reads the full Humans Git history and the committed coverage
@@ -93,8 +93,7 @@ failed test dates and incomplete graphs, without filling them with zeroes.
 Review the staged paths. Leave raw inputs, token caches and the weekly
 schedule untouched. If `main` gained new inputs during the run, integrate
 them, refresh the affected months and repeat verification and the site build.
-Commit and push the coordinator branch, then open or update **one PR against
-`main`**. Return its link, months completed, counts, gaps and test results.
+Commit and push **once, straight to `main`**, with no PR. Return the commit link, months completed, counts, gaps and test results.
 If the generated files already match `main`, report that outcome.
 
 ## Reforge history
