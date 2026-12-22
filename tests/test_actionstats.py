@@ -134,7 +134,7 @@ class ActionStatsTests(unittest.TestCase):
             self.assertEqual(saved.read_text(encoding='utf-8'), '{"runs": 1}')
 
     def test_move_day_sums_both_repos(self):
-        target = {'gh': 'new/repo', 'moved': {'from': 'old/repo', 'on': '2026-12-02'}}
+        target = {'gh': 'new/repo', 'moved': {'from': 'old/repo', 'date': '2026-12-02'}}
         with tempfile.TemporaryDirectory() as temp:
             outdir = Path(temp)
             fetch = lambda repo, start, end: [workflow_run(start.date().isoformat())] * (1 if repo == 'old/repo' else 10)

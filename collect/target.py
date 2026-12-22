@@ -18,7 +18,7 @@ def repos(t):
     moved = t.get('moved')
     if not moved:
         return [(t['gh'], None, None)]
-    on = str(moved['on'])
+    on = str(moved['date'])
     return [(moved['from'], None, on), (t['gh'], on, None)]
 
 def repos_on(t, day):

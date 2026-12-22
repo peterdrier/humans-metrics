@@ -5,7 +5,7 @@ name: Humans
 title: Humans Codebase Timeline
 eyebrow: Nobodies Humans
 gh: nobodies-collective/Humans
-moved: {from: peterdrier/Humans, on: '2026-12-19'}   # PRs and Actions runs before the move day come from the old repo
+moved: {from: peterdrier/Humans, date: '2026-12-19'}   # PRs and Actions runs before the move day come from the old repo
 start: '2026-02-04'
 code_ext: [.cs, .cshtml, .resx, .js]
 section_re: 'src/(?:Sections/)?(?:Humans|Profiles)\.([^/]+)/'   # file path -> section, for the top lists
