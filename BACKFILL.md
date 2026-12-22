@@ -139,6 +139,10 @@ because something should be measured differently, and every record names the
 version it was scored with (`reforge --version` shows it up front), so the
 page shows which days still need a rescore.
 
+To rescore recent days, run the **Weekly collection** workflow with
+`rescore_from`; it counts tokens with the repository secret. Since December
+2026 the API refuses the key from cloud sessions (403), so check it there first.
+
 The cloud runner strips `ANTHROPIC_API_KEY` from sessions; the environment
 carries it as `TOKEN_COUNTER_ANTHROPIC_API_KEY`, mapped only for the reforge command
 as above. Never print it.
