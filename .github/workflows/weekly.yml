@@ -21,7 +21,7 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Test metric calculations
         run: python3 -m unittest discover -s tests
@@ -33,7 +33,7 @@ jobs:
         run: sudo apt-get install -y -q cloc
 
       - name: .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           global-json-file: ../Humans/global.json
       - name: Install reforge and dotnet-coverage
@@ -99,4 +99,5 @@ jobs:
           if git diff --cached --quiet; then echo "no new days"; exit 0; fi
           LAST=$(ls data/stats | tail -1 | sed 's/.json//')
           git commit -m "collect: through $LAST"
+          git pull --rebase origin main   # main may have moved during a long run
           git push
