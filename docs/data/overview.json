@@ -16,18 +16,18 @@
     "7": {
       "score": {
         "points": [
-          {"date": "2026-12-14", "loc": 228431, "score": 96414, "surf": 24242, "impl": 72172},
-          {"date": "2026-12-15", "loc": 228902, "score": 96726, "surf": 24196, "impl": 72530},
-          {"date": "2026-12-17", "loc": 229264, "score": 96500, "surf": 24207, "impl": 72293},
-          {"date": "2026-12-18", "loc": 229233, "score": 96484, "surf": 24091, "impl": 72393},
-          {"date": "2026-12-19", "loc": 228513, "score": 95062, "surf": 24045, "impl": 71017},
-          {"date": "2026-12-20", "loc": 228363, "score": 94664, "surf": 23933, "impl": 70731},
-          {"date": "2026-12-21", "loc": 230877, "score": 96584, "surf": 24490, "impl": 72094}
+          {"date": "2026-12-14", "loc": 228431, "score": 96430, "surf": 24242, "impl": 72188},
+          {"date": "2026-12-15", "loc": 228902, "score": 96680, "surf": 24196, "impl": 72484},
+          {"date": "2026-12-17", "loc": 229264, "score": 96527, "surf": 24207, "impl": 72320},
+          {"date": "2026-12-18", "loc": 229233, "score": 96380, "surf": 24091, "impl": 72289},
+          {"date": "2026-12-19", "loc": 228513, "score": 95010, "surf": 24045, "impl": 70965},
+          {"date": "2026-12-20", "loc": 228363, "score": 94625, "surf": 23933, "impl": 70692},
+          {"date": "2026-12-21", "loc": 230877, "score": 96548, "surf": 24490, "impl": 72058}
         ],
-        "moves": [{"section": "Teams", "delta": -925}, {"section": "Finance", "delta": 412}, {"section": "Store", "delta": 283}],
+        "moves": [{"section": "Teams", "delta": -941}, {"section": "Store", "delta": 262}, {"section": "Finance", "delta": 253}],
         "rules": [
           {"name": "methodComplexity", "delta": -423},
-          {"name": "sectionSize", "delta": 285},
+          {"name": "sectionSize", "delta": 379},
           {"name": "methodCount", "delta": 222},
           {"name": "internalWiderThanUse", "delta": -208}
         ]
@@ -90,21 +90,39 @@
     "28": {
       "score": {
         "points": [
-          {"date": "2026-12-13", "loc": 228442, "score": 96440, "surf": 24244, "impl": 72196},
-          {"date": "2026-12-14", "loc": 228431, "score": 96414, "surf": 24242, "impl": 72172},
-          {"date": "2026-12-15", "loc": 228902, "score": 96726, "surf": 24196, "impl": 72530},
-          {"date": "2026-12-17", "loc": 229264, "score": 96500, "surf": 24207, "impl": 72293},
-          {"date": "2026-12-18", "loc": 229233, "score": 96484, "surf": 24091, "impl": 72393},
-          {"date": "2026-12-19", "loc": 228513, "score": 95062, "surf": 24045, "impl": 71017},
-          {"date": "2026-12-20", "loc": 228363, "score": 94664, "surf": 23933, "impl": 70731},
-          {"date": "2026-12-21", "loc": 230877, "score": 96584, "surf": 24490, "impl": 72094}
+          {"date": "2026-11-23", "loc": 214584, "score": 85338, "surf": 21739, "impl": 63599},
+          {"date": "2026-11-24", "loc": 214599, "score": 85435, "surf": 21747, "impl": 63688},
+          {"date": "2026-11-26", "loc": 216144, "score": 86177, "surf": 21836, "impl": 64341},
+          {"date": "2026-11-27", "loc": 218074, "score": 87008, "surf": 21897, "impl": 65111},
+          {"date": "2026-11-28", "loc": 216818, "score": 87592, "surf": 22642, "impl": 64950},
+          {"date": "2026-11-29", "loc": 216345, "score": 87243, "surf": 22471, "impl": 64772},
+          {"date": "2026-11-30", "loc": 216823, "score": 87759, "surf": 22491, "impl": 65268},
+          {"date": "2026-12-01", "loc": 217712, "score": 88603, "surf": 22463, "impl": 66140},
+          {"date": "2026-12-02", "loc": 218608, "score": 88711, "surf": 22432, "impl": 66279},
+          {"date": "2026-12-03", "loc": 218264, "score": 88283, "surf": 22115, "impl": 66168},
+          {"date": "2026-12-04", "loc": 218311, "score": 88293, "surf": 22115, "impl": 66178},
+          {"date": "2026-12-05", "loc": 219704, "score": 89231, "surf": 22391, "impl": 66840},
+          {"date": "2026-12-06", "loc": 220609, "score": 89938, "surf": 22449, "impl": 67489},
+          {"date": "2026-12-07", "loc": 221674, "score": 90635, "surf": 22817, "impl": 67818},
+          {"date": "2026-12-08", "loc": 221400, "score": 90451, "surf": 22805, "impl": 67646},
+          {"date": "2026-12-09", "loc": 221568, "score": 90521, "surf": 22885, "impl": 67636},
+          {"date": "2026-12-10", "loc": 223184, "score": 91584, "surf": 22869, "impl": 68715},
+          {"date": "2026-12-12", "loc": 228434, "score": 96434, "surf": 24243, "impl": 72191},
+          {"date": "2026-12-13", "loc": 228442, "score": 96439, "surf": 24244, "impl": 72195},
+          {"date": "2026-12-14", "loc": 228431, "score": 96430, "surf": 24242, "impl": 72188},
+          {"date": "2026-12-15", "loc": 228902, "score": 96680, "surf": 24196, "impl": 72484},
+          {"date": "2026-12-17", "loc": 229264, "score": 96527, "surf": 24207, "impl": 72320},
+          {"date": "2026-12-18", "loc": 229233, "score": 96380, "surf": 24091, "impl": 72289},
+          {"date": "2026-12-19", "loc": 228513, "score": 95010, "surf": 24045, "impl": 70965},
+          {"date": "2026-12-20", "loc": 228363, "score": 94625, "surf": 23933, "impl": 70692},
+          {"date": "2026-12-21", "loc": 230877, "score": 96548, "surf": 24490, "impl": 72058}
         ],
-        "moves": [{"section": "Teams", "delta": -924}, {"section": "Finance", "delta": 412}, {"section": "Store", "delta": 283}],
+        "moves": [{"section": "Finance", "delta": 2215}, {"section": "Governance", "delta": 2007}, {"section": "Analyzers", "delta": 1176}],
         "rules": [
-          {"name": "methodComplexity", "delta": -426},
-          {"name": "sectionSize", "delta": 259},
-          {"name": "methodCount", "delta": 222},
-          {"name": "internalWiderThanUse", "delta": -210}
+          {"name": "methodComplexity", "delta": 2637},
+          {"name": "methodCount", "delta": 2370},
+          {"name": "sectionSize", "delta": 2316},
+          {"name": "crossSectionFullService", "delta": 1652}
         ]
       },
       "ci": {
@@ -136,17 +154,17 @@
         "unattributed": 261
       },
       "edges": {
-        "start": "2026-12-13",
+        "start": "2026-11-23",
         "end": "2026-12-21",
-        "before": 282,
+        "before": 262,
         "after": 281,
-        "added": 2,
-        "removed": 3,
-        "newEdges": [[8, "Finance", "Store"], [5, "Roles", "Google"]],
-        "growth": [[13, "Rideshare", "Settings"], [10, "Finance", "Holded"], [7, "CityPlanning", "Camps"]],
+        "added": 51,
+        "removed": 32,
+        "newEdges": [[71, "Agent", "LLMs"], [18, "MailingList", "Shifts"], [17, "MailingList", "Tickets"]],
+        "growth": [[130, "Finance", "Holded"], [57, "Tasks", "Teams"], [48, "Shifts", "Teams"]],
         "mutual": 25,
         "gained": [["Finance", "Store"]],
-        "lost": [["Camps", "CityPlanning"]]
+        "lost": [["Auth", "Notifications"], ["Budget", "Tickets"], ["Camps", "CityPlanning"], ["Consent", "Governance"], ["Finance", "Tickets"], ["Roles", "Teams"]]
       },
       "prs": {
         "start": "2026-11-23",
@@ -474,8 +492,8 @@
   },
   "version": "0.38.0",
   "config": "8a164fa8",
-  "tokens": "mixed",
+  "tokens": "exact",
   "failed": ["2026-12-11"],
-  "scoreBase": "2026-12-13",
-  "ruleBase": "2026-12-13"
+  "scoreBase": "2026-11-21",
+  "ruleBase": "2026-11-21"
 }

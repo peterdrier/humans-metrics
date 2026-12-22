@@ -4111,5 +4111,5 @@
     "gate": {"review_comments": 0, "merges": 4},
     "bots": {"chatgpt-codex-connector[bot]": 60, "github-actions[bot]": 84, "dependabot[bot]": 2}
   },
-  {"date": "2026-12-22", "collector_version": 1, "opened": 2, "lanes": {}, "gate": {}, "bots": {}}
+  {"date": "2026-12-22", "collector_version": 1, "opened": 4, "lanes": {}, "gate": {}, "bots": {}}
 ]
