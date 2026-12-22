@@ -8,10 +8,12 @@ on:
       from:
         description: 'First day to (re)collect, YYYY-MM-DD (default: day after the last record)'
         required: false
+      rescore_from:
+        description: 'Redo reforge records from this day on, YYYY-MM-DD (about 15 minutes a day)'
+        required: false
 
 permissions:
   contents: write
-  id-token: write   # OIDC, exchanged for a spend-capped Anthropic token (exact token counts)
 
 concurrency:
   group: weekly-collection
@@ -41,38 +43,19 @@ jobs:
           dotnet tool install --global Reforge   # latest; each record names its version
           dotnet tool install --global dotnet-coverage
 
-      - name: Fetch GitHub OIDC token
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const token = await core.getIDToken('https://api.anthropic.com');
-            core.setSecret(token);
-            core.exportVariable('JWT', token);
-      - name: Exchange for an Anthropic access token
+      - name: Check the token counting key   # fail here rather than record estimated token counts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.TOKEN_COUNTER_ANTHROPIC_API_KEY }}
         run: |
-          set -euo pipefail
-          RESP=$(curl -sS https://api.anthropic.com/v1/oauth/token \
-            -H "content-type: application/json" \
-            --data @- <<JSON
-          {
-            "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
-            "assertion": "$JWT",
-            "federation_rule_id": "fdrl_01Kmh1ecpq4ZWWcaVGKZWupt",
-            "organization_id": "e424877b-343d-4f95-b2e8-b2323c1dea15",
-            "service_account_id": "svac_011WneCr5ocod9kpZYjt6U5z",
-            "workspace_id": "wrkspc_01MPUXHWxrSg7iYRa9wKMPSx"
-          }
-          JSON
-          )
-          echo "$RESP" | jq 'with_entries(if (.key | test("token$")) then .value = "<redacted>" else . end)'
-          KEY=$(echo "$RESP" | jq -r '.access_token // empty')
-          if [ -z "$KEY" ]; then echo "no access token in response; tokens will be estimated"; exit 0; fi
-          echo "::add-mask::$KEY"
-          echo "ANTHROPIC_API_KEY=$KEY" >> "$GITHUB_ENV"
+          curl -sS --fail-with-body https://api.anthropic.com/v1/messages/count_tokens \
+            -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
+            -d '{"model":"claude-opus-5-5","messages":[{"role":"user","content":"hello"}]}'
 
       - name: Collect
         env:
           GITHUB_TOKEN: ${{ secrets.HUMANS_TOKEN || secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.TOKEN_COUNTER_ANTHROPIC_API_KEY }}
+          RESCORE_FROM: ${{ inputs.rescore_from }}
         run: |
           set -euo pipefail
           ARGS="--repo ../Humans --out data"
@@ -84,7 +67,7 @@ jobs:
           python3 collect/actionstats.py --out data
           python3 collect/filestats.py --out data || echo 'file stats unavailable; skipped'
           export PATH="$HOME/.dotnet/tools:$PATH"
-          python3 collect/reforgehist.py --repo ../Humans --out data --forward
+          python3 collect/reforgehist.py --repo ../Humans --out data --forward ${RESCORE_FROM:+--redo --from "$RESCORE_FROM"}
           python3 collect/change_coverage.py --repo ../Humans --out data
           python3 collect/evolution.py --repo ../Humans --out data
 
