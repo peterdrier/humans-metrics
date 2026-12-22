@@ -243,6 +243,7 @@
   ["2026-12-15", 219, "src/Sections/Humans.Shifts/Controllers/ShiftAdminController.cs", 36],
   ["2026-12-17", 219, "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", 10],
   ["2026-12-18", 219, "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", 10],
-  ["2026-12-19", 219, "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", 10],
-  ["2026-12-20", 219, "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", 10]
+  ["2026-12-19", 225, "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", 10],
+  ["2026-12-20", 225, "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", 10],
+  ["2026-12-21", 233, "src/Sections/Humans.Camps/Controllers/FreeCampingController.cs", 10]
 ]

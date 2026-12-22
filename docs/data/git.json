@@ -2067,18 +2067,26 @@
   },
   {
     "date": "2026-12-19",
-    "lanes": {"peter": {"prs": 1, "files": 1, "added": 5, "deleted": 0}},
-    "routines": {},
-    "models": {"Claude": 1},
-    "authors": 1,
-    "all_commits": 1
+    "lanes": {"automation": {"prs": 4, "files": 5, "added": 16, "deleted": 16}, "peter": {"prs": 41, "files": 2850, "added": 25950, "deleted": 26005}},
+    "routines": {"dependabot": 4},
+    "models": {"Claude": 11, "Claude Opus 5.5": 12, "Claude Fable 5.2": 5, "Claude Sonnet 5.5": 11, "Peter Drier": 1},
+    "authors": 2,
+    "all_commits": 46
   },
   {
     "date": "2026-12-20",
-    "lanes": {"other": {"prs": 1, "files": 2, "added": 16, "deleted": 0}},
+    "lanes": {"peter": {"prs": 17, "files": 302, "added": 2409, "deleted": 3241}},
     "routines": {},
-    "models": {"Claude Opus 5.5": 1},
+    "models": {"Claude Opus 5.5": 5, "Claude Fable 5.2": 1, "Claude Sonnet 5.5": 2, "Claude": 8},
     "authors": 1,
-    "all_commits": 1
+    "all_commits": 17
+  },
+  {
+    "date": "2026-12-21",
+    "lanes": {"automation": {"prs": 6, "files": 106, "added": 676, "deleted": 1228}, "peter": {"prs": 30, "files": 1074, "added": 20860, "deleted": 19822}},
+    "routines": {"dependabot": 4, "section-doctor": 1, "freshness-sweep": 1},
+    "models": {"Claude": 25, "Claude Sonnet 5.5": 3, "Claude Opus 5.5": 2, "Claude Code": 2},
+    "authors": 2,
+    "all_commits": 36
   }
 ]
