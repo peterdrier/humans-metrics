@@ -106,7 +106,7 @@ newest first. In each checkout run the following for its assigned dates.
 ls ../Humans || git clone https://github.com/nobodies-collective/Humans ../Humans   # the Humans Stats project checks it out; full history, not shallow
 dotnet tool install --global dotnet-coverage
 export PATH="$PATH:$HOME/.dotnet/tools"                            # for dotnet-coverage; appended so PATH reforge wins
-ANTHROPIC_API_KEY="$REFORGE_ANTHROPIC_API_KEY" \
+ANTHROPIC_API_KEY="$TOKEN_COUNTER_ANTHROPIC_API_KEY" \
   python3 collect/reforgehist.py --repo ../Humans --out data --from 2026-09-01 --to 2026-09-30
 ```
 
@@ -140,7 +140,7 @@ version it was scored with (`reforge --version` shows it up front), so the
 page shows which days still need a rescore.
 
 The cloud runner strips `ANTHROPIC_API_KEY` from sessions; the environment
-carries it as `REFORGE_ANTHROPIC_API_KEY`, mapped only for the reforge command
+carries it as `TOKEN_COUNTER_ANTHROPIC_API_KEY`, mapped only for the reforge command
 as above. Never print it.
 
 The driver walks the range newest first, skips days that already have a record,
