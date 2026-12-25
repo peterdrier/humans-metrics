@@ -5,7 +5,8 @@ name = "Contoso Portal"          # example; default is the repo folder's name
 # ref = "origin/main"            # default: origin/HEAD, else origin/main|master|develop, else HEAD
 # first_parent = true
 # start = "2014-01-01"           # default: the first commit
-# weekly_weeks = 52
+# weekly_weeks = 52           # 0: no monthly part, the weekly rhythm all the way back
+# step_weeks = 1               # 4: a snapshot every 4 weeks
 # week_day = "sunday"
 
 [sections]
@@ -30,12 +31,39 @@ rules = [                        # example
 
 [roslyn]
 # enabled = true
-# reforge_version = "0.34.0"
-# solution = "src/Contoso.sln"   # default: the biggest .slnx/.sln at the shallowest level
+# reforge_version = "0.36.0"
+# solution = "src/Contoso.sln"   # or a list, first that exists wins; default: the biggest .slnx/.sln at the shallowest level
 # by_assembly = true
 # score = false
-# health = true
-# tests = false                  # true: build + test + coverage per snapshot (slow; needs dotnet-coverage)
-# test_filter = "FullyQualifiedName!~Integration"
+# health = true                  # top lists + coupling/cohesion, risk histogram, per-section risk, per-file table
+# surface = true                 # reforge surface-score --allow-degraded: score by rule, service edges (about +90 s on a large solution)
+# cycles = true                  # reforge cycles --suggest, only when the snapshot has cycles (about +50 s on a large solution)
+# cycles_top = 10
 # stop_after_failures = 3
 # timeout_minutes = 60
+# (roslyn.tests / roslyn.test_filter are retired: see [coverage])
+
+[churn]
+# hotspot_weeks = 12             # top files by changed lines over this window (code and test files present at the snapshot)
+# hotspots = 20
+# bus_factor_weeks = 52          # authors covering half the changed lines, per section (bots left out; counts only)
+# age = true                     # share of lines by last-modified age (git blame, sampled within the budget)
+# age_seconds = 30
+# age_workers = 4
+# bot = '\[bot\]|dependabot|renovate|...'   # regex on "name email"; see rh/config.py for the full default
+# ai = '^(claude|copilot|codex|cursor|...)\b' # regex on a co-author / author name
+# ai_email = '@anthropic\.com|@openai\.com|copilot@users\.noreply|...'
+
+[coverage]
+# enabled = true                 # only snapshots whose solution has SDK-style test projects run; others record `skipped`
+# every = 1                      # N: every Nth snapshot (counted from the oldest) plus the latest
+# configuration = "Debug"
+# include = []                   # regexes on test project names that always run (beat exclude)
+# exclude = ['(^|[._])(Integration|E2E|EndToEnd|Acceptance|Functional|UI|Selenium|Playwright|Automation|Load|Perf|Performance|Smoke|Contract)(Tests?|Specs?)?($|[._])']
+# exclude_packages = ['^(DotNet\.)?Testcontainers', '^Microsoft\.Playwright', '^Selenium\.', ...]
+# assembly_exclude = ['Mocks', 'Simulator']             # example: production sections left out of the denominator
+# filter = ""                    # dotnet test --filter for every project
+# build_timeout_minutes = 30
+# project_timeout_minutes = 15
+# hang_timeout = "5m"
+# stop_after_failures = 3
