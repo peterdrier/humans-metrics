@@ -17,6 +17,7 @@ check them against the new data after a rerun. For a new release, delete `dup*.j
 | `prs2.py` | Pull requests: author, merge, and opening time inferred from numbering |
 | `people.py`, `blame.py` | Weekly activity, and who last changed each line |
 | `build.py` | Writes the page data |
+| `tokens.py` | Exact Claude token counts per file version, run by the "T3 Code token counts" action into `tokens.txt` |
 
 Groups: Theo; the team, which is the repository's own `.github/TRIAGE_EXEMPTIONS.td`; regulars, meaning anyone else
 with 100 commits on main; everyone else. Bots are left out.

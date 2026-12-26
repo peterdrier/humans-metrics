@@ -1,0 +1,36 @@
+name: T3 Code token counts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: t3code-tokens
+  cancel-in-progress: false
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Clone T3 Code
+        run: |
+          mkdir -p "$RUNNER_TEMP/t3" && cd "$RUNNER_TEMP/t3"
+          git clone --quiet https://github.com/pingdotgg/t3code.git
+          curl -fsS https://registry.npmjs.org/t3 > npm-t3.json
+      - name: Count
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.TOKEN_COUNTER_ANTHROPIC_API_KEY }}
+        run: T3_HOME="$RUNNER_TEMP/t3" python3 t3code/tokens.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "humans-metrics bot"
+          git config user.email "noreply@github.com"
+          git add t3code/tokens.txt
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "t3code: exact token counts"
+          git pull --rebase origin main
+          git push
