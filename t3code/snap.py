@@ -26,7 +26,10 @@ def kind(p):
     if TEST.search(p): return 'test'
     if TR.search(p): return 'i18n'
     return 'prod'
-if __name__=='__main__':
+if __name__=='__main__' and os.sys.argv[1:]==['own']:   # production JavaScript and TypeScript in any release, for own.js
+    o={s:p.rsplit('.',1)[-1].lower() for r in json.load(open('snaps.json')) for s,p in r.get('files',[]) if not skip(p) and kind(p)=='prod' and p.endswith(('.ts','.tsx','.mts','.cts','.js','.jsx','.mjs','.cjs'))}
+    json.dump(list(o.items()),open('own.todo.json','w'))
+elif __name__=='__main__':
     snaps=[];blobs={}
     for v in vers:
         t='v'+v

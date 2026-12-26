@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuilds docs/t3code/data.json. Needs git, python3, node and about 6 GB of disk. Caches live in $T3_HOME (default ~/t3).
+# Rebuilds docs/t3code/data.json and more.json. Needs git, python3, node and about 6 GB of disk. Caches live in $T3_HOME (default ~/t3).
 set -euo pipefail
 S=$(cd "$(dirname "$0")" && pwd); export T3_HOME=${T3_HOME:-$HOME/t3} PYTHONPATH=$S PYTHONDONTWRITEBYTECODE=1
 URL=https://github.com/pingdotgg/t3code
@@ -23,3 +23,9 @@ python3 "$S/agg.py" & python3 "$S/daily.py" agg & python3 "$S/em.py" & python3 "
 python3 "$S/prs2.py"
 python3 "$S/blame.py"                          # slow, resumes where it stopped; delete blame.jsonl for a new release
 python3 "$S/build.py" "$S/../docs/t3code/data.json"
+# second level: function lengths without nested functions, modules, lint rules, pull request branches
+python3 "$S/snap.py" own; node "$S/own.js"
+python3 "$S/modules.py" & python3 "$S/prmsgs.py" & wait
+[ -d ../lint/node_modules/oxlint ] || npm install --silent --no-save --prefix ../lint oxlint@1.99 @oxlint/plugins@1.99 effect@4
+python3 "$S/lint.py"                           # slow the first time, about a minute per release
+python3 "$S/level2.py" "$S/../docs/t3code/more.json"   # stops if a file has no count in tokens.txt: run the token action first
