@@ -3,7 +3,7 @@ const R=process.env.T3_HOME+'/t3code';
 if(isMainThread){
   const b=Object.entries(JSON.parse(fs.readFileSync('./blobs.json')));const N=3;let left=N;
   let done=new Set();if(fs.existsSync('./an.jsonl'))for(const l of fs.readFileSync('./an.jsonl','utf8').split('\n'))if(l)done.add(JSON.parse(l).h);
-  const todo=b.filter(x=>!done.has(x[0]));console.log('todo',todo.length);
+  const todo=b.filter(x=>!done.has(x[0]));console.log('todo',todo.length);if(!todo.length)process.exit();
   for(let i=0;i<N;i++){const w=new Worker(__filename,{workerData:{i,l:todo.filter((_,k)=>k%N==i)},resourceLimits:{maxOldGenerationSizeMb:3000}});w.on('error',e=>console.log('ERR',e));w.on('exit',()=>{if(!--left){for(let j=0;j<N;j++){fs.appendFileSync('./an.jsonl',fs.readFileSync(`./an.${j}`));}console.log('ok')}})}
 }else{
   const ts=require('typescript');const {i,l}=workerData;const out=fs.createWriteStream(`./an.${i}`);
