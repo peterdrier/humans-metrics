@@ -13,30 +13,108 @@
   <h1 id="title">Repo history</h1>
   <p class="lede" id="lede"></p>
   <div class="tiles" id="tiles"></div>
-  <p class="callout" id="roslynNote"></p>
+  <div id="alerts"></div>
 </header>
-<nav class="controls">
-  <span>Measure size in</span>
-  <button data-measure="tokens" class="on">Tokens</button>
-  <button data-measure="lines">Lines</button>
-  <span class="hint" id="measureHint"></span>
+<nav class="controls" id="controls">
+  <div class="ctl"><span>Range</span>
+    <button data-range="all" class="on">All</button><button data-range="5y">5 years</button><button data-range="1y">1 year</button><button data-range="roslyn" id="rangeRoslyn">Roslyn era</button></div>
+  <div class="ctl"><span>Size in</span><button data-measure="tokens">Tokens</button><button data-measure="lines">Lines</button></div>
+  <div class="toc" id="toc"></div>
 </nav>
+<p class="hint wrap" id="measureHint"></p>
 <main>
-  <section><h2>Size by kind</h2><p class="sub">Every text file at each snapshot, split by what it is. Generated code (migrations, designer files) is shown in lines only; it is not token-counted.</p><div class="chart"><canvas id="cKinds"></canvas></div></section>
-  <section><h2>Comment share of code</h2><p class="sub">cloc comment lines over comment plus code lines, production code only.</p><div class="chart short"><canvas id="cComment"></canvas></div></section>
-  <section><h2>Sections</h2><p class="sub">Production plus test code per section, largest seven at the latest snapshot; the rest fold into Other.</p><div class="chart"><canvas id="cSections"></canvas></div></section>
-  <section><h2>Target frameworks</h2><p class="sub">Projects per target framework family. A multi-targeting project counts once per framework.</p><div class="chart short"><canvas id="cFrameworks"></canvas></div></section>
-  <section><h2>Churn per week</h2><p class="sub">Lines added and deleted by the commits between snapshots, per week (monthly snapshots are divided by their length). Generated and vendored files are left out.</p><div class="chart short"><canvas id="cChurn"></canvas></div></section>
-  <div class="pair">
-    <section><h2>Commits per week</h2><div class="chart short"><canvas id="cCommits"></canvas></div></section>
-    <section><h2>Active authors per period</h2><div class="chart short"><canvas id="cAuthors"></canvas></div></section>
-  </div>
-  <section id="roslynSec"><h2>Roslyn coverage of the code</h2><p class="sub">Share of the C# lines cloc counts that reforge could load at each snapshot. Bars: ok (80% and up), partial, failed; no bar means the snapshot was not tried.</p><div class="chart short"><canvas id="cSeen"></canvas></div>
-    <div class="grid" id="roslynGrid"></div>
+  <section id="progress" hidden><h2>Backfill progress</h2>
+    <p class="sub" id="progSub"></p>
+    <div id="progNow"></div>
+    <div id="progBars" class="progbars"></div>
+    <div id="progStrip" class="progstrip"></div>
+    <p class="sub" id="progLegend"></p>
   </section>
-  <section><h2>Sections at the latest snapshot</h2><div class="tablewrap"><table id="tSections"></table></div></section>
-  <section id="topSec"><h2>Largest and most complex, latest Roslyn snapshot</h2><p class="sub" id="topSub"></p><div class="tables3" id="tTop"></div></section>
-  <section id="asmSec"><h2>Projects, latest Roslyn snapshot</h2><div class="tablewrap"><table id="tAsm"></table></div></section>
+  <section id="look"><h2>Where to look now</h2>
+    <p class="sub" id="lookSub"></p>
+    <div class="tables2" id="movers"></div>
+    <h3>Most entangled file per project</h3>
+    <p class="sub">The file with the highest reach (files it depends on, directly or through others) in each project's reforge top five, with composition roots and wiring left out: <code>Program.cs</code>, <code>Startup.cs</code>, bootstrappers, <code>*ServiceCollectionExtensions*</code>, DI modules, and files with a fan-out of 1 or less.</p>
+    <div class="tablewrap tall"><table id="tEntangled"></table></div>
+    <div id="topBlock"><h3>Largest, most complex and riskiest, latest Roslyn snapshot</h3><p class="sub" id="topSub"></p><div class="tables3" id="tTop"></div></div>
+  </section>
+
+  <section id="size"><h2>Size and growth</h2>
+    <h3>Size by kind</h3><p class="sub">Every text file at each snapshot, split by what it is. Generated code (migrations, designer files) is shown in lines only; it is not token-counted.</p>
+    <div class="chart"><canvas id="cKinds"></canvas></div>
+    <div class="grid">
+      <div><h3>Languages</h3><p class="sub">cloc language of production and test code; the largest seven, the rest fold into Other.</p><div class="chart"><canvas id="cLangs"></canvas></div></div>
+      <div><h3>Net growth per week</h3><p class="sub">The diff between consecutive snapshots, lines added minus deleted, per week of the period. Generated files left out.</p><div class="chart"><canvas id="cNet"></canvas></div></div>
+      <div><h3>Test to code ratio</h3><p class="sub">Test size over production size in the selected measure, all languages. Reforge's C# line ratio where Roslyn ran.</p><div class="chart"><canvas id="cRatio"></canvas></div></div>
+      <div><h3>Comment share of code</h3><p class="sub">cloc comment lines over comment plus code lines, production code only.</p><div class="chart"><canvas id="cComment"></canvas></div></div>
+    </div>
+  </section>
+
+  <section id="sections"><h2>Sections</h2>
+    <p class="sub">Production plus test code per section (project folder), largest seven at the latest snapshot; the rest fold into Other.</p>
+    <div class="chart"><canvas id="cSections"></canvas></div>
+    <h3>Sections at the latest snapshot</h3><p class="sub">Only sections with code or test lines.</p>
+    <div class="tablewrap tall sticky1"><table id="tSections"></table></div>
+  </section>
+
+  <section id="dotnet"><h2>.NET shape</h2>
+    <h3>Target frameworks</h3><p class="sub">Projects per target framework family. A multi-targeting project counts once per framework.</p>
+    <div class="chart short"><canvas id="cFrameworks"></canvas></div>
+    <div class="grid" id="xDotnet"></div>
+  </section>
+
+  <section id="activity"><h2>Activity</h2>
+    <h3>Churn per week</h3><p class="sub">Lines added and deleted by the commits between snapshots, per week (monthly snapshots are divided by their length). Generated and vendored files are left out.</p>
+    <div class="chart short"><canvas id="cChurn"></canvas></div>
+    <div class="grid">
+      <div><h3>Commits per week</h3><p class="sub">Non-merge commits between snapshots, per week.</p><div class="chart"><canvas id="cCommits"></canvas></div></div>
+      <div><h3>Active authors per period</h3><p class="sub">Distinct author e-mails between snapshots (a week, or a month before the weekly run).</p><div class="chart"><canvas id="cAuthors"></canvas></div></div>
+    </div>
+    <div class="grid" id="xActivity"></div>
+  </section>
+
+  <section id="structure"><h2>Structure (Roslyn, whole solution)</h2>
+    <p class="sub" id="structSub"></p>
+    <h3>Roslyn load coverage</h3><p class="sub">reforge's C# lines over the C# lines cloc counts. Dashed lines at 80% and 105%: outside them the two counts disagree enough to compare with care. No bar: not tried.</p>
+    <div class="chart short"><canvas id="cSeen"></canvas></div>
+    <div class="grid" id="roslynGrid"></div>
+    <div class="grid" id="xStructure"></div>
+  </section>
+
+  <section id="projects"><h2>Per project</h2>
+    <div class="picker"><label for="projFilter">Project</label>
+      <input id="projFilter" type="search" placeholder="Filter…" autocomplete="off">
+      <select id="projSel"></select>
+      <span class="hint" id="projInfo"></span></div>
+    <div class="tiles small" id="projTiles"></div>
+    <div class="grid" id="projGrid"></div>
+    <h3>Top files by reach, latest snapshot</h3><p class="sub">reforge's five files with the highest reach in this project. Fan-out: files it uses directly.</p>
+    <div class="tablewrap"><table id="tProjFiles"></table></div>
+  </section>
+
+  <section id="table"><h2>Projects table</h2>
+    <p class="sub" id="tableSub"></p>
+    <div class="ctl colsets" id="colsets"></div>
+    <div class="tablewrap tall sticky1"><table id="tAsm"></table></div>
+    <div class="grid two">
+      <div><h3>Score by project</h3><p class="sub">Largest 25 by reforge score, split into implementation and surface.</p><div class="chart auto" id="wScoreBars"><canvas id="cScoreBars"></canvas></div></div>
+      <div><h3>Test token ratio by project</h3><p class="sub">reforge's test-to-production token ratio (from its token estimate), projects with tests only.</p><div class="chart auto" id="wRatioBars"><canvas id="cRatioBars"></canvas></div></div>
+    </div>
+  </section>
+
+  <section id="coverage" hidden><h2>Tests and coverage</h2>
+    <p class="sub" id="covSub"></p>
+    <div class="grid" id="covGrid"></div>
+  </section>
+
+  <section id="diag"><h2>Diagnostics</h2>
+    <div class="grid">
+      <div><h3>Roslyn run cost per snapshot</h3><p class="sub">Seconds per step of the Roslyn producer.</p><div class="chart"><canvas id="cCost"></canvas></div></div>
+      <div><h3>Branches walked and events</h3><p class="sub">The ref each snapshot's commit came from (config <code>ref</code> and <code>ref_until</code>), plus the events marked on the charts as dashed lines.</p><div class="tablewrap"><table id="tRefs"></table></div></div>
+    </div>
+    <h3>Every snapshot</h3>
+    <div class="tablewrap tall"><table id="tSnaps"></table></div>
+  </section>
 </main>
 <footer id="foot"></footer>
 <script type="module" src="app.js"></script>
