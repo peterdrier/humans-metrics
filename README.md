@@ -8,6 +8,8 @@ so git-based days are unchanged; PRs and Actions runs before the move come from 
 
 GitHub Pages serves [the dashboard](docs/index.html) from `docs/` on `main`. Open it over HTTP so it can load the JSON files.
 
+A separate one-page side project on T3 Code's releases lives at [`docs/t3code/`](docs/t3code/index.html); its scripts and notes are in [`t3code/`](t3code/README.md).
+
 ## Reading the dashboard
 
 The overview loads a single summary. Switch between 7 and 28 days, then open a section for its score, coverage and size history. **Files** links directly to the first uncovered changed line at the measured commit. The historical charts load by topic. **Data sources** lists the last observation for each producer and explains missing measurements.

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3 Code by the numbers</title>
+<meta name="description" content="63 releases of T3 Code measured: size, contributors, pull requests, and whether the fight against slop worked.">
+<meta property="og:title" content="T3 Code deleted half its tests. Twice.">
+<meta property="og:description" content="63 releases, 23,623 commits and 43,972 pull requests, measured. What the fight against slop changed, and what it did not.">
+<meta property="og:image" content="https://peterdrier.github.io/humans-metrics/t3code/card.png">
+<meta property="og:url" content="https://peterdrier.github.io/humans-metrics/t3code/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#fff;--ink:#191919;--mut:#666;--grid:#e6e6e6;--rule:#d2d2d2;--panel:#f5f5f5;--red:#c8321d;--line:#c8321d;--theo:#257de0;--team:#f47230;--regular:#00b894;--other:#f2a600;--tip:#191919;--tipink:#fff;--soft:#b5b5b5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191919;--ink:#efefef;--mut:#a3a3a3;--grid:#303030;--rule:#444;--panel:#222;--red:#a32715;--line:#ff7a62;--theo:#338ced;--team:#e76624;--regular:#00a888;--other:#d28e05;--tip:#efefef;--tipink:#191919;--soft:#6a6a6a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#191919;--ink:#efefef;--mut:#a3a3a3;--grid:#303030;--rule:#444;--panel:#222;--red:#a32715;--line:#ff7a62;--theo:#338ced;--team:#e76624;--regular:#00a888;--other:#d28e05;--tip:#efefef;--tipink:#191919;--soft:#6a6a6a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--soft)}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--theo);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+header{background:var(--red);color:#fff;padding:28px 0 0}
+header .src{font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header a{text-decoration-color:rgba(255,255,255,.6)}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1;margin:44px 0 20px;letter-spacing:-.035em;max-width:13ch}
+header .lede{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:36em}
+#hero{margin-top:12px}
+header .note{font-size:14px;padding:10px 0 22px}
+.figs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding:32px 0 8px}
+.figs b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.figs span{font-size:15px;color:var(--mut);line-height:1.35;display:block;margin-top:4px}
+section{padding:72px 0 0}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;max-width:22ch}
+.intro{max-width:42em;margin-top:16px}
+.grp{margin-top:44px;padding-top:14px;border-top:2px solid var(--ink)}
+.grp>h3{font-size:24px;line-height:1.2}.grp>p{color:var(--mut);max-width:44em;margin-top:4px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin-top:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:32px}
+.c h4{margin:0;font-size:18px;line-height:1.25;font-weight:700}
+.c .u{font-size:14px;color:var(--mut);margin-top:2px;line-height:1.4}
+.c .n{font-size:15px;line-height:1.45;margin-top:8px}
+.ch{position:relative;margin-top:10px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:inherit;font-size:13px;fill:var(--mut)}
+svg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .ink{fill:var(--ink);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--tip);color:var(--tipink);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;white-space:nowrap;opacity:0;top:0;left:0;z-index:5}
+.tip b{display:block}.tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--mut);text-align:right;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left;padding-left:0}
+td.l,th.l{text-align:left}
+details{margin-top:28px;border-top:1px solid var(--rule);padding-top:14px}summary{cursor:pointer;font-weight:700}
+.how{max-width:46em}.how p{margin-top:14px}.how h2{margin-bottom:4px}
+footer.w{padding-top:56px;padding-bottom:64px;color:var(--mut);font-size:15px}
+.files{margin-top:36px}.files td:first-child{overflow-wrap:anywhere}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.w{padding:0 18px}.g3,.g2{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,1fr);gap:20px}section{padding-top:56px}h1{margin-top:32px}}
+</style></head><body>
+<header><div class="w">
+<div class="src"><span>Unofficial measurements of <a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a>, v0.0.2 to v0.1.18</span><span>Data to 26 December 2026</span></div>
+<h1>T3 Code deleted half its tests. Twice.</h1>
+<p class="lede">The first purge grew back in five weeks. Since the second, test code has only grown as fast as the product. That is one of the results of the project's fight against slop. Here are the others, including what has not moved.</p>
+<div class="ch" id="hero"></div>
+<p class="note">Test cases on main, counted in the source, every day since the first release. Purges: <a href="https://github.com/pingdotgg/t3code/pull/22557">#22557</a> and <a href="https://github.com/pingdotgg/t3code/pull/49319">#49319</a>, both by Theo.</p>
+</div></header>
+<main class="w">
+<div class="figs">
+<div><b>63</b><span>full releases in 42 weeks</span></div>
+<div><b>1.73M</b><span>lines of production code, 34 times the first release</span></div>
+<div><b>23,623</b><span>commits on main</span></div>
+<div><b>43,972</b><span>pull requests, about half merged</span></div>
+<div><b>1,870</b><span>people with a commit on main</span></div>
+</div>
+
+<section id="slop">
+<h2>What got a rule moved. What got no rule did not.</h2>
+<p class="intro">The project now has 31 lint rules of its own, 25 of them written since October, plus two test purges, a review bot and contribution limits. There is even a rule against the sparkles icon, because "Sparkles says 'AI', not what the control does." Vertical lines below mark the day a change landed.</p>
+
+<div class="grp"><h3>Dropped, and stayed down</h3><p>Rates are per 1,000 lines of production TypeScript and JavaScript, so growth alone cannot move them.</p>
+<div class="g3">
+<div class="c"><h4>Hand-written memoization fell 87%</h4><p class="u">useMemo and useCallback calls per 1,000 lines</p><div class="ch" id="memo"></div><p class="n"><a href="https://github.com/pingdotgg/t3code/pull/20292">React Compiler rule</a>, 16 October. 3.08 before, 0.39 now. It ticked up in December when a second mobile app was merged.</p></div>
+<div class="c"><h4>React effects fell by almost half</h4><p class="u">useEffect and useLayoutEffect calls per 1,000 lines</p><div class="ch" id="eff"></div><p class="n"><a href="https://github.com/pingdotgg/t3code/pull/24964">A budget per file</a>, 25 October, then <a href="https://github.com/pingdotgg/t3code/pull/26161">a stated reason for each effect</a>. 1.20 before, 0.66 now, up from 0.54 in early December.</p></div>
+<div class="c"><h4>Em dashes in the product: 68, 5, 9</h4><p class="u">Em dashes in text strings, count, without scripts</p><div class="ch" id="em"></div><p class="n"><a href="https://github.com/pingdotgg/t3code/pull/23799">"No more em dashes in product copy"</a>, 22 October, with a rule to back it. This page has none either.</p></div>
+</div></div>
+
+<div class="grp"><h3>Dropped, then grew back</h3><p>A cleanup always works on the day. These three show what happened next.</p>
+<div class="g3">
+<div class="c"><h4>Comments are halfway back</h4><p class="u">Comments as a share of production lines, %</p><div class="ch" id="cm"></div><p class="n"><a href="https://github.com/pingdotgg/t3code/pull/19559">49,646 lines pruned</a> on 16 October along with a rule against low-value comments. 6.8% before, 2.4% after, 4.6% now.</p></div>
+<div class="c"><h4>Tests grew back once. Not twice, so far</h4><p class="u">Lines of test code per line of production code</p><div class="ch" id="ratio"></div><p class="n">In the 20 days after purge one, test code grew 48% and the product 18%. After purge two it was 19% and 21%. <a href="https://github.com/pingdotgg/t3code/pull/53201">Story tests and a ban on new mocks</a> came six days after the second. The second mobile app, merged the day before, flatters the drop a little.</p></div>
+<div class="c"><h4>Mocks outlived both purges</h4><p class="u">Mock calls per 1,000 lines of test code</p><div class="ch" id="mock"></div><p class="n">The purges cut tests with mocks and tests without at about the same rate. New mocks were <a href="https://github.com/pingdotgg/t3code/pull/53201">banned on 11 December</a>, so it is early to judge: 6.4 then, 6.2 now.</p></div>
+</div></div>
+
+<div class="grp"><h3>Has not improved, and has no rule</h3><p>None of the 31 rules limits how long a function is, how tangled it is, or how big a file gets.</p>
+<div class="g3">
+<div class="c"><h4>Long functions: flat from day one</h4><p class="u">Functions over 100 lines, per 1,000 lines</p><div class="ch" id="f100"></div><p class="n">2.02 at the first release, 1.96 now. A codebase 34 times larger with the same habit.</p></div>
+<div class="c"><h4>Tangled functions: up 2.6 times</h4><p class="u">Functions with complexity over 30, per 1,000 lines</p><div class="ch" id="cx30"></div><p class="n">Complexity counts the branches inside one function. 0.20 at the first release, 0.51 now, and it rose through every purge.</p></div>
+<div class="c"><h4>Big files hold 38% of the code</h4><p class="u">Share of production code in files over 1,000 lines, %</p><div class="ch" id="big"></div><p class="n">It dipped to 28% in July, then went back. 316 files are over the line today.</p></div>
+</div>
+<div class="files"><div class="sc"><table id="files"></table></div></div>
+</div>
+
+<div class="grp"><h3>Two more, for credit</h3>
+<div class="g2">
+<div class="c"><h4>Copy and paste has been falling since June</h4><p class="u">Duplicated lines in production TypeScript, % at each release</p><div class="ch" id="dup"></div><div class="key"><span><i style="background:var(--line)"></i>All code</span><span><i style="background:var(--soft)"></i>Without the second mobile app</span></div><p class="n">1.91% in June, 0.57% now. The jump in December is one thing: a second mobile app being tried beside the first. With it included, the figure is 1.21%.</p></div>
+<div class="c"><h4>Almost no <code>any</code></h4><p class="u">Uses of the any type per 1,000 lines</p><div class="ch" id="any"></div><p class="n">44 in the whole product. There were 40 in October, when the code was a third of the size. The other escape hatch did grow: non-null assertions (<code>!</code>) went from 0.3 to 2.4 per 1,000 lines.</p></div>
+</div></div>
+</section>
+
+<section id="prs">
+<h2>4,500 pull requests in one week, and strangers get merged faster</h2>
+<p class="intro">On 11 November CONTRIBUTING.md began asking outsiders for <a href="https://github.com/pingdotgg/t3code/pull/34797">bug fixes only</a>, and the next day people without a vouch were <a href="https://github.com/pingdotgg/t3code/pull/34555">limited to three open pull requests</a>. The number arriving did not fall. What changed is how quickly they land.</p>
+<div class="c" style="margin-top:32px"><h4>Pull requests opened each week</h4><div class="key k4"></div><div class="ch" id="op"></div></div>
+<div class="g2">
+<div class="c"><h4>Merged within 48 hours: 8% to 42%</h4><p class="u">Pull requests from everyone else, by week opened, %</p><div class="ch" id="m48"></div><p class="n">The climb starts the week the limits arrived. The timing fits, but it does not prove the limits did it.</p></div>
+<div class="c"><h4>Fixes took over from features</h4><p class="u">Share of commits titled fix or feat, by week, %</p><div class="ch" id="ty"></div><p class="n">About one commit in seven was a feature in early October. In December it is about one in thirty.</p></div>
+</div></section>
+
+<section id="people">
+<h2>It did not start as Theo's solo project</h2>
+<p class="intro">Of the first 100 commits, Julius Marminge made 67 and Theo 33. From mid March to mid July Theo barely committed, and Julius carried it. Since then the team has filled out, but Julius still accounts for four in five of its commits. In December the busiest group is neither of them: it is eleven regulars who are not on the team list.</p>
+<div class="c" style="margin-top:32px"><h4>Share of commits each week</h4><div class="key k4"></div><div class="ch" id="sh"></div></div>
+<div class="c" style="margin-top:44px"><h4>The same weeks, person by person</h4><p class="u">Theo, the team, and everyone else with at least 100 commits. Darker means more commits that week. Total on the right.</p><div class="ch" id="heat"></div></div>
+<div class="c" style="margin-top:44px"><h4 id="ownh">Who last touched the code that ships today</h4><p class="u">Lines in v0.1.18, by author of the last change to each line</p><div class="key k4"></div><div class="ch" id="own"></div><p class="n">Regulars made 42% of this month's commits and last touched 9% of the production code. The code is also young. Four in five production lines were last touched since 1 October.</p></div>
+</section>
+
+<section id="size">
+<h2>From 51 thousand lines to 1.73 million</h2>
+<p class="intro">The first release was a web app, a server and a thin desktop shell. Mobile did not exist. It is now as large as the server, partly because two mobile apps live side by side. The step in shared packages in October is when the coding agents and git hosts got packages of their own.</p>
+<div class="c" style="margin-top:28px"><p class="u">Lines of production code at each release. All six share one scale.</p><div class="g3" id="parts" style="margin-top:16px"></div></div>
+<div class="c" style="margin-top:48px"><h4>96% of it is TypeScript</h4><p class="u" id="langu">Lines at v0.1.18, production and tests</p><div class="ch" id="lang"></div></div>
+</section>
+
+<section id="releases">
+<h2>A full release every 4.7 days</h2>
+<p class="intro">The rhythm is uneven. Fourteen releases came within 12 hours of the one before. The longest gap was 28 days.</p>
+<div class="c" style="margin-top:28px"><h4>Days since the previous release</h4><div class="ch" id="gap"></div></div>
+<details><summary>All 63 releases as a table</summary><div class="sc"><table id="tbl"></table></div></details>
+</section>
+
+<section class="how" id="how">
+<h2>How this was measured</h2>
+<p><b>Releases.</b> The 63 full versions of <a href="https://www.npmjs.com/package/t3">t3 on npm</a>, dated by when they were published. Nightlies and previews are left out. 0.0.6, 0.0.18 and 0.0.41 have no git tag, so they have dates but no code figures.</p>
+<p><b>Lines.</b> Code lines only, without blanks and comments. Vendored libraries, generated files, translations, docs and assets are not counted. Tests are counted apart from production code.</p>
+<p><b>Groups.</b> Theo is Theo. The team is the other people in the repository's own <a href="https://github.com/pingdotgg/t3code/blob/main/.github/TRIAGE_EXEMPTIONS.td">team file</a>, which CONTRIBUTING.md points to, applied to the whole history. Regulars are anyone else with 100 or more commits on main. Everyone else is everyone else, and bots are left out. Some regulars may work closely with the team; the repository does not say.</p>
+<p><b>Pull requests.</b> Read from git, not from the GitHub API. Merges are exact. Opening times are worked out from the order of the numbers and can be slightly late, so the 48 hour share may be a little high. A pull request that was never merged is assigned to a person by its first commit; checked against merged ones, the group is right 98% of the time.</p>
+<p><b>Test cases.</b> Counted where they are written. A test that runs over a table of 50 inputs counts once.</p>
+<p><b>Cause.</b> A line on a chart shows when a change landed. A purge or a lint rule changes its number directly. For everything else, only the timing is shown.</p>
+</section>
+</main>
+<footer class="w">Made by Peter Drier's <a href="https://github.com/peterdrier/humans-metrics">humans-metrics</a> project. Not affiliated with T3 Code or Ping. Every number is in <a href="data.json">data.json</a>; the scripts are in <a href="https://github.com/peterdrier/humans-metrics/tree/main/t3code">the repository</a>.</footer>
+<script src="page.js"></script>
+</body></html>
