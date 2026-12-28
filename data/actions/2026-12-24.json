@@ -1,0 +1,631 @@
+{
+ "date": "2026-12-24",
+ "collector_version": 2,
+ "runs": 360,
+ "conclusions": {
+  "skipped": 66,
+  "success": 221,
+  "cancelled": 13,
+  "startup_failure": 57,
+  "failure": 3
+ },
+ "reruns": 0,
+ "events": {
+  "issue_comment": 124,
+  "pull_request_target": 94,
+  "workflow_run": 41,
+  "push": 24,
+  "pull_request": 73,
+  "schedule": 4
+ },
+ "workflows": {
+  "Board Tidy": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 157,
+   "duration_p90_s": 157,
+   "duration_s": 157
+  },
+  "Claude Review": {
+   "runs": 63,
+   "failure": 0,
+   "success": 11,
+   "conclusions": {
+    "skipped": 30,
+    "startup_failure": 22,
+    "success": 11
+   },
+   "duration_samples": 63,
+   "duration_p50_s": 1,
+   "duration_p90_s": 81,
+   "duration_s": 1154
+  },
+  "Deploy QA": {
+   "runs": 8,
+   "failure": 0,
+   "success": 3,
+   "conclusions": {
+    "success": 3,
+    "cancelled": 5
+   },
+   "duration_samples": 8,
+   "duration_p50_s": 507,
+   "duration_p90_s": 1314,
+   "duration_s": 5564
+  },
+  "E2E Tests": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 127,
+   "duration_p90_s": 127,
+   "duration_s": 127
+  },
+  "Integration Tests": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 579,
+   "duration_p90_s": 579,
+   "duration_s": 579
+  },
+  "Merge Conflicts": {
+   "runs": 40,
+   "failure": 0,
+   "success": 40,
+   "conclusions": {
+    "success": 40
+   },
+   "duration_samples": 40,
+   "duration_p50_s": 12,
+   "duration_p90_s": 53,
+   "duration_s": 872
+  },
+  "PR": {
+   "runs": 31,
+   "failure": 2,
+   "success": 26,
+   "conclusions": {
+    "success": 26,
+    "cancelled": 3,
+    "failure": 2
+   },
+   "duration_samples": 31,
+   "duration_p50_s": 404,
+   "duration_p90_s": 499,
+   "duration_s": 12425
+  },
+  "PR Labels": {
+   "runs": 104,
+   "failure": 0,
+   "success": 33,
+   "conclusions": {
+    "skipped": 36,
+    "success": 33,
+    "startup_failure": 35
+   },
+   "duration_samples": 104,
+   "duration_p50_s": 1,
+   "duration_p90_s": 16,
+   "duration_s": 662
+  },
+  "PR Preview": {
+   "runs": 50,
+   "failure": 1,
+   "success": 49,
+   "conclusions": {
+    "success": 49,
+    "failure": 1
+   },
+   "duration_samples": 50,
+   "duration_p50_s": 28,
+   "duration_p90_s": 40,
+   "duration_s": 1409
+  },
+  "Post Surface Report": {
+   "runs": 11,
+   "failure": 0,
+   "success": 11,
+   "conclusions": {
+    "success": 11
+   },
+   "duration_samples": 11,
+   "duration_p50_s": 13,
+   "duration_p90_s": 19,
+   "duration_s": 159
+  },
+  "Proxmox opened refs/pull/1502/merge 2f0fffc3f11b29e4a73874ebb45778d6310fddb4": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 232,
+   "duration_p90_s": 232,
+   "duration_s": 232
+  },
+  "Proxmox opened refs/pull/1503/merge fe07272653fabf3907e13e26bea0c30369bfe647": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 19,
+   "duration_p90_s": 19,
+   "duration_s": 19
+  },
+  "Proxmox opened refs/pull/1504/merge 3080cabdf62cbe425f1795d919d9de8f4b5f4716": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 232,
+   "duration_p90_s": 232,
+   "duration_s": 232
+  },
+  "Proxmox opened refs/pull/1505/merge 60263cd997857e4c8e1ccbfc5b6a025c2cdee272": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 241,
+   "duration_p90_s": 241,
+   "duration_s": 241
+  },
+  "Proxmox opened refs/pull/1506/merge 07504dad3a29163133f6a78e6964cb707ee2f7f2": {
+   "runs": 1,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "cancelled": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 58,
+   "duration_p90_s": 58,
+   "duration_s": 58
+  },
+  "Proxmox opened refs/pull/1507/merge 16d76e4ceeb8dc921584d16a542a1097c0359f47": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 222,
+   "duration_p90_s": 222,
+   "duration_s": 222
+  },
+  "Proxmox opened refs/pull/1508/merge 53b9eeb35c2170ba56d063265ea504b044faaf2d": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 241,
+   "duration_p90_s": 241,
+   "duration_s": 241
+  },
+  "Proxmox opened refs/pull/1509/merge e98b605dd25369df4e736407fe9eacf25056a90b": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 252,
+   "duration_p90_s": 252,
+   "duration_s": 252
+  },
+  "Proxmox opened refs/pull/1510/merge f05132aa3cb1438203fce1e2759ae612d1ce77d6": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 16,
+   "duration_p90_s": 16,
+   "duration_s": 16
+  },
+  "Proxmox opened refs/pull/1511/merge 78467c4a4727e2ba481e96bde2372472fec6b1be": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 224,
+   "duration_p90_s": 224,
+   "duration_s": 224
+  },
+  "Proxmox opened refs/pull/1512/merge 91b3dcf345d10c31a4f521223844b6f8db737fb4": {
+   "runs": 1,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "cancelled": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 212,
+   "duration_p90_s": 212,
+   "duration_s": 212
+  },
+  "Proxmox push refs/heads/main 13089e311bfa943ae69d469ab1d7cc9b9dac1d15": {
+   "runs": 1,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "cancelled": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 70,
+   "duration_p90_s": 70,
+   "duration_s": 70
+  },
+  "Proxmox push refs/heads/main 2dc2dffb70afcee4ff485e63fc7d35ef9dca619c": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 275,
+   "duration_p90_s": 275,
+   "duration_s": 275
+  },
+  "Proxmox push refs/heads/main 588669e9a9e308025b3668e2c0fb4992eb487d6f": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 254,
+   "duration_p90_s": 254,
+   "duration_s": 254
+  },
+  "Proxmox push refs/heads/main 86a3bc6556f5bca1a2ce16066b6743102f7376d0": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 18,
+   "duration_p90_s": 18,
+   "duration_s": 18
+  },
+  "Proxmox push refs/heads/main 98b4e2b62ecf2813c096e5550c17f3ff36bd6c51": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 243,
+   "duration_p90_s": 243,
+   "duration_s": 243
+  },
+  "Proxmox push refs/heads/main b6af8bdecad7c43d09e378331540ffc7c7c071d1": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 246,
+   "duration_p90_s": 246,
+   "duration_s": 246
+  },
+  "Proxmox push refs/heads/main c5f6ad98b9760a08c1678257fb9ca2e8c8166723": {
+   "runs": 1,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "cancelled": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 79,
+   "duration_p90_s": 79,
+   "duration_s": 79
+  },
+  "Proxmox push refs/heads/main feafe4bfdf3c54f8eb010e9755c9946b72136bb1": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 244,
+   "duration_p90_s": 244,
+   "duration_s": 244
+  },
+  "Proxmox synchronize refs/pull/1376/merge d27c8a5e0f7c837767802c82ab17500ff32459f0": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 14,
+   "duration_p90_s": 14,
+   "duration_s": 14
+  },
+  "Proxmox synchronize refs/pull/1499/merge bf4bd53c60923ffd43bc91d237d42560eebe13f7": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 15,
+   "duration_p90_s": 15,
+   "duration_s": 15
+  },
+  "Proxmox synchronize refs/pull/1500/merge be0ee66127c57671bf250817bcfb1ff3b8d4a4c1": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 32,
+   "duration_p90_s": 32,
+   "duration_s": 32
+  },
+  "Proxmox synchronize refs/pull/1501/merge c0126f27b874a9fbd9d76df848076a9f2768ba84": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 14,
+   "duration_p90_s": 14,
+   "duration_s": 14
+  },
+  "Proxmox synchronize refs/pull/1502/merge 15432803baab774d182f41e362c6b9158678e0c7": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 226,
+   "duration_p90_s": 226,
+   "duration_s": 226
+  },
+  "Proxmox synchronize refs/pull/1504/merge 9a6511f13c0417864cbc0a13cacf70d1e3b3c9f2": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 231,
+   "duration_p90_s": 231,
+   "duration_s": 231
+  },
+  "Proxmox synchronize refs/pull/1505/merge 2fc0311650a247a98525521502fdacab397fe206": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 223,
+   "duration_p90_s": 223,
+   "duration_s": 223
+  },
+  "Proxmox synchronize refs/pull/1505/merge 47935538d7b35f373e8e3fab5ccb18d62ca10701": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 228,
+   "duration_p90_s": 228,
+   "duration_s": 228
+  },
+  "Proxmox synchronize refs/pull/1505/merge 9866390da60f7767b59824f38db5f18ad09b8ae7": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 15,
+   "duration_p90_s": 15,
+   "duration_s": 15
+  },
+  "Proxmox synchronize refs/pull/1506/merge 2cd457d19efdc49033b60578be3216bc095ab176": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 237,
+   "duration_p90_s": 237,
+   "duration_s": 237
+  },
+  "Proxmox synchronize refs/pull/1506/merge e03c2a43010099e7289a7a51a53d688f1b3a66cd": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 246,
+   "duration_p90_s": 246,
+   "duration_s": 246
+  },
+  "Proxmox synchronize refs/pull/1508/merge 5435046fd2c721608f33213c33b71213f18caf12": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 263,
+   "duration_p90_s": 263,
+   "duration_s": 263
+  },
+  "Proxmox synchronize refs/pull/1508/merge 656e3152e5c4e16ddc80c347c184b48c5e6a10f3": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 254,
+   "duration_p90_s": 254,
+   "duration_s": 254
+  },
+  "Proxmox synchronize refs/pull/1508/merge a828f98f88185b8248dc6cae5dbe4ef1f44a9bd4": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 17,
+   "duration_p90_s": 17,
+   "duration_s": 17
+  },
+  "Proxmox synchronize refs/pull/1508/merge b5410fe75e948d1afe2c21937e8952d68ce4d6b5": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 18,
+   "duration_p90_s": 18,
+   "duration_s": 18
+  },
+  "Proxmox synchronize refs/pull/1509/merge 6c871ddd66003e63df5b8244fb7b4c4d771a8ac7": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 252,
+   "duration_p90_s": 252,
+   "duration_s": 252
+  },
+  "Proxmox synchronize refs/pull/1509/merge 72795f5630b3bceb1b533a6fcb0f1f22fb46a19e": {
+   "runs": 1,
+   "failure": 0,
+   "success": 0,
+   "conclusions": {
+    "cancelled": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 107,
+   "duration_p90_s": 107,
+   "duration_s": 107
+  },
+  "Proxmox synchronize refs/pull/1509/merge 8aa98130672bc642a23384f2eaa6a3bb5855c4d1": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 259,
+   "duration_p90_s": 259,
+   "duration_s": 259
+  },
+  "Proxmox synchronize refs/pull/1509/merge d330e8d4e0a938af145b50b854d003f0efaf0f2d": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 271,
+   "duration_p90_s": 271,
+   "duration_s": 271
+  },
+  "Proxmox synchronize refs/pull/1512/merge 31e9ec970adc1a086cb0e1b4270ee8658b82cd89": {
+   "runs": 1,
+   "failure": 0,
+   "success": 1,
+   "conclusions": {
+    "success": 1
+   },
+   "duration_samples": 1,
+   "duration_p50_s": 245,
+   "duration_p90_s": 245,
+   "duration_s": 245
+  },
+  "Surface Report": {
+   "runs": 11,
+   "failure": 0,
+   "success": 11,
+   "conclusions": {
+    "success": 11
+   },
+   "duration_samples": 11,
+   "duration_p50_s": 458,
+   "duration_p90_s": 541,
+   "duration_s": 5087
+  }
+ }
+}

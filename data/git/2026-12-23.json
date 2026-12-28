@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-23",
+ "commit": "df431696b",
+ "collector_version": 1,
+ "lanes": {
+  "automation": {
+   "prs": 2,
+   "files": 52,
+   "added": 557,
+   "deleted": 445
+  },
+  "peter": {
+   "prs": 11,
+   "files": 246,
+   "added": 3542,
+   "deleted": 2559
+  }
+ },
+ "routines": {
+  "section-doctor": 1,
+  "freshness-sweep": 1
+ },
+ "models": {
+  "Claude": 11,
+  "Codex": 1
+ },
+ "authors": 1,
+ "all_commits": 13,
+ "hours": [
+  3,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  5,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

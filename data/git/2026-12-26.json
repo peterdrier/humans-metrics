@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-26",
+ "commit": "0c3b0881a",
+ "collector_version": 1,
+ "lanes": {
+  "peter": {
+   "prs": 27,
+   "files": 606,
+   "added": 7359,
+   "deleted": 3508
+  }
+ },
+ "routines": {},
+ "models": {
+  "Claude Opus 5.6": 16,
+  "Claude": 8,
+  "Peter Drier": 1,
+  "Claude Opus 5.5": 1
+ },
+ "authors": 1,
+ "all_commits": 27,
+ "hours": [
+  16,
+  5,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  5,
+  0,
+  0,
+  0,
+  0
+ ]
+}

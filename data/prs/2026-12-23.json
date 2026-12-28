@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-23",
+ "collector_version": 1,
+ "opened": 14,
+ "lanes": {
+  "automation": {
+   "merged": 3,
+   "lines": 2406,
+   "files": 92,
+   "human_comments": 13,
+   "bot_comments": 13,
+   "reviews": 3,
+   "changes_requested": 0,
+   "ttm_hours": [
+    12.2,
+    0.1,
+    10.4
+   ]
+  },
+  "peter": {
+   "merged": 10,
+   "lines": 4697,
+   "files": 206,
+   "bot_comments": 53,
+   "human_comments": 16,
+   "reviews": 2,
+   "changes_requested": 0,
+   "closed": 1,
+   "ttm_hours": [
+    51.7,
+    24.9,
+    21.2,
+    6.1,
+    8.7,
+    0.2,
+    0.5,
+    7.9,
+    7.6,
+    8.9
+   ]
+  }
+ },
+ "gate": {},
+ "bots": {
+  "github-actions[bot]": 38,
+  "chatgpt-codex-connector[bot]": 28
+ }
+}

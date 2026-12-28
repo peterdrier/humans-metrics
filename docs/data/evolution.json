@@ -9,5 +9,11 @@
   {"date": "2026-12-18", "survival7": [28047, 28972], "pairs7": 0, "survival28": [30944, 37527], "pairs28": 4},
   {"date": "2026-12-19", "survival7": [31757, 33493], "pairs7": 1, "survival28": [46829, 59991], "pairs28": 6},
   {"date": "2026-12-20", "survival7": [29200, 30874], "pairs7": 1, "survival28": [47404, 60801], "pairs28": 6},
-  {"date": "2026-12-21", "survival7": [27252, 29070], "pairs7": 1, "survival28": [51742, 64372], "pairs28": 3}
+  {"date": "2026-12-21", "survival7": [27252, 29070], "pairs7": 1, "survival28": [51742, 64372], "pairs28": 3},
+  {"date": "2026-12-22", "survival7": [29431, 30944], "pairs7": 1, "survival28": [53057, 65579], "pairs28": 3},
+  {"date": "2026-12-23", "survival7": [29360, 30944], "pairs7": 2, "survival28": [52829, 65579], "pairs28": 4},
+  {"date": "2026-12-24", "survival7": [23061, 24246], "pairs7": 1, "survival28": [52711, 65234], "pairs28": 4},
+  {"date": "2026-12-25", "survival7": [15610, 16359], "pairs7": 2, "survival28": [34673, 42086], "pairs28": 4},
+  {"date": "2026-12-26", "survival7": [12984, 13560], "pairs7": 1, "survival28": [24169, 28372], "pairs28": 6},
+  {"date": "2026-12-27", "survival7": [13333, 14221], "pairs7": 2, "survival28": [23669, 28295], "pairs28": 7}
 ]

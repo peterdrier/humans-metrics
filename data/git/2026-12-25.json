@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-25",
+ "commit": "a2dbdd8aa",
+ "collector_version": 1,
+ "lanes": {
+  "automation": {
+   "prs": 1,
+   "files": 31,
+   "added": 568,
+   "deleted": 203
+  },
+  "peter": {
+   "prs": 58,
+   "files": 992,
+   "added": 22389,
+   "deleted": 7432
+  }
+ },
+ "routines": {
+  "section-doctor": 1
+ },
+ "models": {
+  "Claude Code": 1,
+  "Claude": 31,
+  "Claude Opus 5.6": 25,
+  "Claude Sonnet 5.6": 1,
+  "Claude Fable 5.2": 1
+ },
+ "authors": 1,
+ "all_commits": 59,
+ "hours": [
+  0,
+  0,
+  0,
+  0,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  12,
+  23,
+  5,
+  8,
+  6,
+  0,
+  0,
+  0,
+  3
+ ]
+}
