@@ -7,14 +7,14 @@
    "merged": 3,
    "lines": 2406,
    "files": 92,
-   "human_comments": 13,
-   "bot_comments": 13,
    "reviews": 3,
    "changes_requested": 0,
+   "bot_comments": 13,
+   "human_comments": 13,
    "ttm_hours": [
+    10.4,
     12.2,
-    0.1,
-    10.4
+    0.1
    ]
   },
   "peter": {
@@ -23,20 +23,20 @@
    "files": 206,
    "bot_comments": 53,
    "human_comments": 16,
+   "closed": 1,
    "reviews": 2,
    "changes_requested": 0,
-   "closed": 1,
    "ttm_hours": [
     51.7,
     24.9,
     21.2,
-    6.1,
+    8.9,
     8.7,
-    0.2,
-    0.5,
     7.9,
     7.6,
-    8.9
+    0.5,
+    0.2,
+    6.1
    ]
   }
  },

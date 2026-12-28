@@ -10,8 +10,8 @@
    "human_comments": 5,
    "bot_comments": 8,
    "ttm_hours": [
-    10.2,
-    10.3
+    10.3,
+    10.2
    ]
   },
   "peter": {
@@ -24,12 +24,12 @@
    "human_comments": 20,
    "closed": 1,
    "ttm_hours": [
+    34.7,
     35.1,
     19.8,
-    34.7,
-    4.0,
+    0.8,
     0.0,
-    0.8
+    4.0
    ]
   }
  },
