@@ -2,25 +2,85 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Repo histories</title><link rel="stylesheet" href="style.css"></head>
 <body class="viz-root">
-<header><div class="eyebrow">Repo history</div><h1>All repos</h1><p class="lede">Latest snapshot of every repo under this folder. Click a column to sort, a name to open its page.</p></header>
-<main><section><div class="tablewrap"><table id="t"></table></div></section></main>
+<header><div class="eyebrow">Repo history</div><h1>All repos</h1>
+  <p class="lede">The latest snapshot of every repo under this folder. Click a column to sort; click a name to open that repo's page. – means no data, not zero.</p>
+  <div class="tiles" id="tiles"></div></header>
+<main><section>
+  <div class="picker"><label for="q">Repo</label><input id="q" type="search" placeholder="Filter…" autocomplete="off">
+    <div class="ctl colsets" id="sets"></div><span class="hint" id="info"></span></div>
+  <div class="tablewrap tall sticky1"><table id="t"></table></div>
+  <p class="hint">Score: reforge's total (implementation plus surface) at the latest Roslyn snapshot; Δ4 is the change over the last four Roslyn snapshots, Δ1y over 52 weeks.
+  Test : code compares test with production lines (cloc, all languages). Seen: reforge's C# lines over cloc's; outside 80–105% compare with care. * after tokens: some files were not token-counted.</p>
+</section></main>
 <script type="module">
 const rows = await fetch('portfolio.json').then(r => r.json());
-const fmt = n => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : Math.round(n).toLocaleString();
+const fmt = n => n == null ? '–' : Math.abs(n) >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.abs(n) >= 1e4 ? Math.round(n / 1e3) + 'k' : Math.round(n).toLocaleString();
+const pct = (n, d = 0) => n == null ? '–' : (100 * n).toFixed(d) + '%';
+const sgn = n => n == null ? '–' : (n > 0 ? '+' : n < 0 ? '−' : '±') + fmt(Math.abs(n));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const cols = [['Repo', r => r.name, r => `<a href="${esc(r.href)}">${esc(r.name)}</a>`], ['From', r => r.from], ['To', r => r.to],
-  ['Tokens', r => r.tokens, r => fmt(r.tokens) + (r.tokensMissing ? '*' : '')], ['Code tokens', r => r.codeTokens, r => fmt(r.codeTokens)],
-  ['Test : code', r => r.codeTokens ? r.testTokens / r.codeTokens : null, r => r.codeTokens ? (r.testTokens / r.codeTokens).toFixed(2) : '–'],
-  ['Comment share', r => r.commentShare, r => (100 * r.commentShare).toFixed(1) + '%'], ['Projects', r => r.projects],
-  ['Frameworks', r => Object.keys(r.frameworks || {}).join(' '), r => esc(Object.keys(r.frameworks || {}).sort().join(', '))],
-  ['Roslyn from', r => r.roslynFrom || '']];
-let by = 0, dir = 1;
+const rel = (d, n) => d != null && n ? d / (n - d) : null;
+const fams = r => Object.entries(r.families || {}).sort((a, b) => b[1] - a[1]);
+// [label, sort value, render, set]
+const C = [
+  ['Repo', r => r.name?.toLowerCase(), r => `<a href="${esc(r.href)}">${esc(r.name)}</a>`, 'all'],
+  ['Score', r => r.score, r => fmt(r.score), 'score'],
+  ['Implementation', r => r.scoreImplementation, r => fmt(r.scoreImplementation), 'score'],
+  ['Surface', r => r.scoreSurface, r => fmt(r.scoreSurface), 'score'],
+  ['Δ4', r => r.scoreDelta4, r => sgn(r.scoreDelta4), 'score'],
+  ['Δ4 %', r => rel(r.scoreDelta4, r.score), r => { const v = rel(r.scoreDelta4, r.score); return v == null ? '–' : (v >= 0 ? '+' : '') + (100 * v).toFixed(1) + '%'; }, 'score'],
+  ['Δ1y', r => r.scoreDelta52w, r => sgn(r.scoreDelta52w), 'score'],
+  ['Δ1y %', r => rel(r.scoreDelta52w, r.score), r => { const v = rel(r.scoreDelta52w, r.score); return v == null ? '–' : (v >= 0 ? '+' : '') + (100 * v).toFixed(1) + '%'; }, 'score'],
+  ['Cycles', r => r.cycles, r => fmt(r.cycles), 'score'],
+  ['Max reach', r => r.maxReach, r => fmt(r.maxReach), 'score'],
+  ['P95 cyclomatic', r => r.p95Cyclomatic, r => fmt(r.p95Cyclomatic), 'score'],
+  ['Tokens', r => r.tokens, r => fmt(r.tokens) + (r.tokensMissing ? '*' : ''), 'size'],
+  ['Code tokens', r => r.codeTokens, r => fmt(r.codeTokens), 'size'],
+  ['Code lines', r => r.codeLines, r => fmt(r.codeLines), 'size'],
+  ['Test lines', r => r.testLines, r => fmt(r.testLines), 'size'],
+  ['Projects', r => r.projects, r => fmt(r.projects), 'size'],
+  ['Test : code', r => r.testRatioLines, r => r.testRatioLines == null ? '–' : r.testRatioLines.toFixed(2), 'quality'],
+  ['Coverage', r => r.coverage, r => pct(r.coverage, 1), 'quality'],
+  ['Comment share', r => r.commentShare, r => pct(r.commentShare, 1), 'quality'],
+  ['Commits, 12 wk', r => r.commits12, r => fmt(r.commits12), 'activity'],
+  ['Last commit', r => r.lastCommit, r => esc(r.lastCommit?.slice(0, 10) ?? '–'), 'activity'],
+  ['.NET', r => fams(r)[0]?.[0], r => esc(fams(r).map(([f, n]) => `${f} (${n})`).join(', ') || '–'), 'platform'],
+  ['Legacy projects', r => r.legacy, r => fmt(r.legacy), 'platform'],
+  ['Roslyn', r => r.roslynStatus, r => esc(r.roslynStatus ?? '–'), 'platform'],
+  ['Seen', r => r.roslynSeen, r => { const s = r.roslynSeen; return s == null ? '–' : (s > 1.05 || s < 0.8) ? `<span data-tip="Outside 80–105%">${pct(s)}</span>` : pct(s); }, 'platform'],
+  ['Load failures', r => r.loadFailures, r => r.loadFailures ? `<b>${r.loadFailures}</b>` : fmt(r.loadFailures), 'platform'],
+  ['Roslyn from', r => r.roslynFrom, r => esc(r.roslynFrom ?? '–'), 'platform'],
+  ['From', r => r.from, r => esc(r.from), 'platform'],
+  ['To', r => r.to, r => esc(r.to), 'platform'],
+  ['Snapshots', r => r.snapshots, r => fmt(r.snapshots), 'platform'],
+];
+const SETS = [['all', 'All'], ['score', 'Score'], ['size', 'Size'], ['quality', 'Tests'], ['activity', 'Activity'], ['platform', 'Platform']];
+let set = 'all', by = 1, dir = -1, q = '';
+try { set = localStorage.getItem('pfSet') || 'all'; } catch {}
+
+const sum = k => { const v = rows.map(r => r[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+const tile = (b, l, d = '') => `<div class="tile"><span class="lbl">${l}</span><b>${b}</b>${d ? `<span class="d">${d}</span>` : ''}</div>`;
+const warn = rows.filter(r => r.loadFailures > 0 || (r.roslynSeen != null && (r.roslynSeen > 1.05 || r.roslynSeen < 0.8))).length;
+const noRos = rows.filter(r => r.score == null).length;
+document.getElementById('tiles').innerHTML = [
+  tile(rows.length, 'Repos'), tile(fmt(sum('score')), 'Total score', `${rows.length - noRos} with Roslyn data`),
+  tile(fmt(sum('codeLines')), 'Production lines'), tile(fmt(sum('testLines')), 'Test lines'),
+  tile(fmt(sum('projects')), 'Projects'), tile(warn, 'Roslyn caveats', 'load failures or odd Roslyn coverage'),
+].join('');
+
+const cmp = (a, b) => a == null ? (b == null ? 0 : 1) : b == null ? -1 : (a > b ? 1 : a < b ? -1 : 0);
 const draw = () => {
-  const rs = [...rows].sort((a, b) => dir * ((cols[by][1](a) ?? '') > (cols[by][1](b) ?? '') ? 1 : -1));
-  document.getElementById('t').innerHTML = `<thead><tr>${cols.map((c, i) => `<th data-i="${i}">${c[0]}</th>`).join('')}</tr></thead><tbody>` +
-    rs.map(r => `<tr>${cols.map(c => `<td>${c[2] ? c[2](r) : esc(c[1](r))}</td>`).join('')}</tr>`).join('') + '</tbody>';
-  document.querySelectorAll('th').forEach(th => th.onclick = () => { const i = +th.dataset.i; dir = by === i ? -dir : 1; by = i; draw(); });
+  const cols = C.map((c, i) => [c, i]).filter(([c, i]) => i === 0 || set === 'all' || c[3] === set);
+  if (!cols.some(([, i]) => i === by)) { by = cols[1]?.[1] ?? 0; dir = -1; }
+  const rs = rows.filter(r => !q || r.name?.toLowerCase().includes(q));
+  rs.sort((a, b) => { const va = C[by][1](a), vb = C[by][1](b); return va == null || vb == null ? cmp(va, vb) : dir * cmp(va, vb); });
+  document.getElementById('t').innerHTML = `<thead><tr>${cols.map(([c, i]) => `<th data-i="${i}" class="${i === by ? 'sorted' : ''}">${c[0]}${i === by ? (dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>` +
+    (rs.map(r => `<tr>${cols.map(([c]) => `<td>${c[2](r)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="empty">No repo matches.</td></tr>`) + '</tbody>';
+  document.querySelectorAll('#t th').forEach(th => th.onclick = () => { const i = +th.dataset.i; dir = by === i ? -dir : (i === 0 ? 1 : -1); by = i; draw(); });
+  document.getElementById('info').textContent = `${rs.length} of ${rows.length}`;
+  document.getElementById('sets').innerHTML = SETS.map(([k, l]) => `<button data-set="${k}" class="${k === set ? 'on' : ''}">${l}</button>`).join('');
+  document.querySelectorAll('#sets button').forEach(b => b.onclick = () => { set = b.dataset.set; try { localStorage.setItem('pfSet', set); } catch {} draw(); });
 };
+document.getElementById('q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
 draw();
 </script>
 </body>
